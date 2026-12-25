@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1276" viewBox="0 0 1640 1276" font-family="DejaVu Sans, Verdana, sans-serif"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#28252a"/></marker><marker id="arrow-l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#75557d"/></marker></defs><rect width="1640" height="1276" fill="#ffffff"/>
+<text x="30" y="44" font-size="26" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Farpoint on the network: what travels between Farstation and a host</text>
+<text x="30" y="70" font-size="14" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">Every connection, its protocol and port, and where it starts and lands. All of it stays on the LAN: no server in between, nothing on the internet.</text>
+<rect x="20" y="92" width="400" height="1000" rx="10" fill="#f8eef0" stroke="#d9d4cc"/>
+<text x="32" y="114" font-size="13" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">FARSTATION (client, office)</text>
+<rect x="436" y="92" width="768" height="1000" rx="10" fill="#f3f3f5" stroke="#d9d4cc"/>
+<text x="448" y="114" font-size="13" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">THE LAN (Ethernet, 1 Gb/s)</text>
+<rect x="1220" y="92" width="400" height="1000" rx="10" fill="#f6f3ee" stroke="#d9d4cc"/>
+<text x="1232" y="114" font-size="13" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">HOST (Linux or Windows workstation)</text>
+<text x="1190" y="114" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="end" xml:space="preserve">Farstation → host: upstream · host → Farstation: downstream</text>
+<rect x="40" y="128" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="50" y="149" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-chooser</text>
+<text x="50" y="168" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">the machine list: Available,</text>
+<text x="50" y="185" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">In use, Off or asleep;</text>
+<text x="50" y="202" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Add Machine finds new hosts</text>
+<rect x="1240" y="128" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="1250" y="149" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-host</text>
+<text x="1250" y="168" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">answers with its name, host key,</text>
+<text x="1250" y="185" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">MAC (for waking) and whether</text>
+<text x="1250" y="202" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">a session is running</text>
+<rect x="436" y="130" width="6" height="100" fill="#8d868c"/>
+<text x="456" y="148" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Discovery</text>
+<text x="456" y="166" font-size="12.5" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">UDP 47100, broadcast · plain text (nothing secret)</text>
+<defs><marker id="tm-8d868c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8d868c"/></marker></defs>
+<path d="M404,182 L1236,182" fill="none" stroke="#8d868c" stroke-width="2.6" stroke-dasharray="7 5" marker-start="url(#tm-8d868c)" marker-end="url(#tm-8d868c)"/>
+<text x="456" y="206" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">FARPOINT_DISCOVER v=2  →  FARPOINT_HOST name key mac state os</text>
+<text x="456" y="223" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">every few seconds while the machine list is open; answered mid-session too</text>
+<rect x="40" y="248" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="50" y="269" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-chooser / client</text>
+<text x="50" y="288" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Wake button, double-click on</text>
+<text x="50" y="305" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">a sleeping machine, or</text>
+<text x="50" y="322" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">farpoint-client --wake MAC</text>
+<rect x="1240" y="248" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="1250" y="269" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Ethernet adapter</text>
+<text x="1250" y="288" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">firmware, not software: wakes</text>
+<text x="1250" y="305" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">the PC from sleep or off</text>
+<text x="1250" y="322" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">(BIOS: ErP off, WoL on)</text>
+<rect x="436" y="250" width="6" height="100" fill="#8d868c"/>
+<text x="456" y="268" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Wake-on-LAN</text>
+<text x="456" y="286" font-size="12.5" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">UDP 9, broadcast · the magic packet (MAC × 16)</text>
+<defs><marker id="tm-8d868c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8d868c"/></marker></defs>
+<path d="M404,302 L1236,302" fill="none" stroke="#8d868c" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#tm-8d868c)"/>
+<text x="456" y="326" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">sent by Wake in the machine list, or by the client when the host doesn't answer</text>
+<text x="456" y="343" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">(the host's MAC comes from pairing and discovery)</text>
+<rect x="40" y="368" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="50" y="389" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-client</text>
+<text x="50" y="408" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">keyboard and mouse (evdev,</text>
+<text x="50" y="425" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">grabbed) → KEY, REL, WHEEL;</text>
+<text x="50" y="442" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">timing → PHASE; stats each second</text>
+<rect x="1240" y="368" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="1250" y="389" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-host session</text>
+<text x="1250" y="408" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">input → uinput (Linux) or</text>
+<text x="1250" y="425" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">SendInput (Windows); PHASE →</text>
+<text x="1250" y="442" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">the driver's vblank timing</text>
+<rect x="436" y="370" width="6" height="100" fill="#8d868c"/>
+<text x="456" y="388" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Control</text>
+<text x="456" y="406" font-size="12.5" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">TCP 47100 · TLS 1.3, certificates pinned at pairing · text lines</text>
+<defs><marker id="tm-8d868c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8d868c"/></marker></defs>
+<path d="M404,422 L1236,422" fill="none" stroke="#8d868c" stroke-width="2.6" marker-start="url(#tm-8d868c)" marker-end="url(#tm-8d868c)"/>
+<text x="456" y="446" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">setup: HELLO, MONITOR (EDID, mode)  →  WELCOME, STREAM, AUDIO, GO</text>
+<text x="456" y="463" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">KEY / REL / WHEEL input · PING/PONG clock · PHASE · STATS · KEYFRAME · MIC, CAM · BYE</text>
+<rect x="40" y="488" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="50" y="509" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-client</text>
+<text x="50" y="528" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">16 MB receive buffer → whole</text>
+<text x="50" y="545" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">frames → VA-API decode (Intel</text>
+<text x="50" y="562" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">UHD) → page flip before refresh</text>
+<rect x="1240" y="488" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="1250" y="509" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-host</text>
+<text x="1250" y="528" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">farpoint-drm / farpoint-idd frame</text>
+<text x="1250" y="545" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">→ VA-API (AMD) or NVENC</text>
+<text x="1250" y="562" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">(NVIDIA) H.264 → encrypt, send</text>
+<rect x="436" y="490" width="6" height="100" fill="#A47DAB"/>
+<text x="456" y="508" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Video, one stream per monitor</text>
+<text x="456" y="526" font-size="12.5" fill="#75557d" font-weight="bold" text-anchor="start" xml:space="preserve">UDP → Farstation port 47101 · AES-128-GCM · FPV1 header</text>
+<defs><marker id="tm-A47DAB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A47DAB"/></marker></defs>
+<path d="M1236,542 L404,542" fill="none" stroke="#A47DAB" stroke-width="2.6" marker-end="url(#tm-A47DAB)"/>
+<text x="456" y="566" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">H.264 frames cut into ≤ 1400-byte datagrams; no retransmission: a lost</text>
+<text x="456" y="583" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">packet drops the frame and the client asks for a keyframe (KEYFRAME loss)</text>
+<rect x="40" y="608" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="50" y="629" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-client</text>
+<text x="50" y="648" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Opus decode → PipeWire →</text>
+<text x="50" y="665" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">speakers or a Bluetooth</text>
+<text x="50" y="682" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">headset (sidebar switches them)</text>
+<rect x="1240" y="608" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="1250" y="629" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-host</text>
+<text x="1250" y="648" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Linux: PipeWire virtual sink</text>
+<text x="1250" y="665" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">"Farstation"; Windows: VAC</text>
+<text x="1250" y="682" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">cable 1 (WASAPI loopback)</text>
+<rect x="436" y="610" width="6" height="100" fill="#4f86b5"/>
+<text x="456" y="628" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Desktop sound</text>
+<text x="456" y="646" font-size="12.5" fill="#4f86b5" font-weight="bold" text-anchor="start" xml:space="preserve">UDP → port 47101 (beside the video) · AES-128-GCM · FPA1</text>
+<defs><marker id="tm-4f86b5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f86b5"/></marker></defs>
+<path d="M1236,662 L404,662" fill="none" stroke="#4f86b5" stroke-width="2.6" marker-end="url(#tm-4f86b5)"/>
+<text x="456" y="686" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Opus, 48 kHz stereo, 5 ms packets, each stamped with the host clock time</text>
+<text x="456" y="703" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">it was played: Farstation plays it in step with the picture</text>
+<rect x="40" y="728" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="50" y="749" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-client</text>
+<text x="50" y="768" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">PipeWire capture: headset,</text>
+<text x="50" y="785" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">USB or any Farstation mic</text>
+<text x="50" y="802" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve"></text>
+<rect x="1240" y="728" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="1250" y="749" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-host</text>
+<text x="1250" y="768" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Linux: PipeWire virtual source;</text>
+<text x="1250" y="785" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Windows: VAC cable 2, named</text>
+<text x="1250" y="802" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">"Farstation" (default input)</text>
+<rect x="436" y="730" width="6" height="100" fill="#4f86b5"/>
+<text x="456" y="748" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Microphone</text>
+<text x="456" y="766" font-size="12.5" fill="#4f86b5" font-weight="bold" text-anchor="start" xml:space="preserve">UDP → the host's session socket · AES-128-GCM · FPM1</text>
+<defs><marker id="tm-4f86b5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f86b5"/></marker></defs>
+<path d="M404,782 L1236,782" fill="none" stroke="#4f86b5" stroke-width="2.6" marker-end="url(#tm-4f86b5)"/>
+<text x="456" y="806" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Opus, 48 kHz mono, 10 ms packets; only while an application on the host</text>
+<text x="456" y="823" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">has the microphone open (the host sends MIC on=1 / on=0)</text>
+<rect x="40" y="848" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="50" y="869" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-client</text>
+<text x="50" y="888" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">V4L2 camera on Farstation;</text>
+<text x="50" y="905" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">frames passed on unchanged</text>
+<text x="50" y="922" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve"></text>
+<rect x="1240" y="848" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="1250" y="869" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-host</text>
+<text x="1250" y="888" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">decodes to YUYV → Linux:</text>
+<text x="1250" y="905" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">v4l2loopback camera; Windows:</text>
+<text x="1250" y="922" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Media Foundation virtual camera</text>
+<rect x="436" y="850" width="6" height="100" fill="#d08a32"/>
+<text x="456" y="868" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Webcam</text>
+<text x="456" y="886" font-size="12.5" fill="#d08a32" font-weight="bold" text-anchor="start" xml:space="preserve">TCP 47100 · a TLS connection of its own · FPC1 + JPEG</text>
+<defs><marker id="tm-d08a32" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d08a32"/></marker></defs>
+<path d="M404,902 L1236,902" fill="none" stroke="#d08a32" stroke-width="2.6" marker-end="url(#tm-d08a32)"/>
+<text x="456" y="926" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">"CAM w h fps", then the camera's own MJPEG frames (1280×720 at 30 fps);</text>
+<text x="456" y="943" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">only while an application uses the camera (CAM on=1 / on=0)</text>
+<rect x="40" y="968" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="50" y="989" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">usbip-host (kernel)</text>
+<text x="50" y="1008" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">takes the plugged-in device;</text>
+<text x="50" y="1025" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">↔ loopback ↔ farpoint-client</text>
+<text x="50" y="1042" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">(relay into TLS)</text>
+<rect x="1240" y="968" width="360" height="104" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="1250" y="989" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">vhci-hcd / usbip-win2</text>
+<text x="1250" y="1008" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">relay ↔ loopback ↔ virtual USB</text>
+<text x="1250" y="1025" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">port: the device appears</text>
+<text x="1250" y="1042" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">as if plugged into the PC</text>
+<rect x="436" y="970" width="6" height="100" fill="#5c9c5c"/>
+<text x="456" y="988" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Remote USB, one connection per device</text>
+<text x="456" y="1006" font-size="12.5" fill="#5c9c5c" font-weight="bold" text-anchor="start" xml:space="preserve">TCP 47100 · a TLS connection per device · USB/IP inside</text>
+<defs><marker id="tm-5c9c5c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5c9c5c"/></marker></defs>
+<path d="M404,1022 L1236,1022" fill="none" stroke="#5c9c5c" stroke-width="2.6" marker-start="url(#tm-5c9c5c)" marker-end="url(#tm-5c9c5c)"/>
+<text x="456" y="1046" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">"USB busid … id=vid:pid", then the kernels' own USB/IP bytes, relayed:</text>
+<text x="456" y="1063" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">plain USB/IP has no encryption or authentication, so Farpoint wraps it in TLS</text>
+<text x="30" y="1120" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Security</text>
+<text x="30" y="1140" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Pairing: the host's pairing code proves it once; then both sides pin each other's certificate (TLS 1.3, P-256). Media keys are derived from each session's TLS connection (key exporter), so video,</text>
+<text x="30" y="1157" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">sound, microphone and webcam are encrypted with keys that change every session. Discovery and Wake-on-LAN carry nothing secret.</text>
+<text x="30" y="1186" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Ports</text>
+<text x="30" y="1206" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Host: TCP 47100 (control, webcam, USB) and UDP 47100 (discovery) — the Arch, Debian and Fedora packages and the Windows installer open them. Farstation receives video and sound on UDP 47101.</text>
+<text x="30" y="1223" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Session video goes out from the host program itself (Windows: a firewall rule for the program). Nothing listens on Farstation except that session port.</text>
+<rect x="30" y="1248" width="18" height="10" fill="#A47DAB"/>
+<text x="54" y="1258" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">video</text>
+<rect x="113.0" y="1248" width="18" height="10" fill="#4f86b5"/>
+<text x="137.0" y="1258" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">sound, microphone</text>
+<rect x="284.8" y="1248" width="18" height="10" fill="#d08a32"/>
+<text x="308.8" y="1258" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">webcam</text>
+<rect x="375.20000000000005" y="1248" width="18" height="10" fill="#5c9c5c"/>
+<text x="399.20000000000005" y="1258" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">remote USB</text>
+<rect x="495.20000000000005" y="1248" width="18" height="10" fill="#8d868c"/>
+<text x="519.2" y="1258" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">control, discovery, wake (dashed: broadcast)</text></svg>

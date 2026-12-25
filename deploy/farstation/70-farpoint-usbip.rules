@@ -1,0 +1,4 @@
+# Farpoint: usbip-host must not keep a USB device outside a Farpoint session. (A device unplugged while
+# attached to the workstation leaves an entry in usbip-host's table that claims the next device plugged
+# into that port; during a session farpoint-client decides, otherwise farpoint-usb-guard gives it back.)
+ACTION=="bind", SUBSYSTEM=="usb", DRIVER=="usbip-host", RUN+="/usr/local/lib/farpoint/farpoint-usb-guard %k"

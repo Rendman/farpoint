@@ -1,0 +1,573 @@
+{
+  "schema": "farpoint.bench.inventory/1",
+  "role": "dev",
+  "collected_utc": "2026-11-25T00:07:07+00:00",
+  "collected_from": "local",
+  "system": {
+    "hostname_digest": "d158be41db87",
+    "os": {
+      "ID": "cachyos",
+      "NAME": "CachyOS Linux",
+      "VERSION_ID": null,
+      "PRETTY_NAME": "CachyOS",
+      "BUILD_ID": "rolling"
+    },
+    "kernel": "7.3.4-1-cachyos",
+    "kernel_cmdline_has": {
+      "amdgpu.": false,
+      "i915.": false,
+      "nomodeset": false,
+      "video=": false
+    },
+    "architecture": "x86_64",
+    "cpu_model": "AMD Ryzen 9 5900X 12-Core Processor",
+    "cpu_count": 24,
+    "memory_gib": 31.2,
+    "libc": "ldd (GNU libc) 2.44",
+    "python": "3.14.10"
+  },
+  "session": {
+    "xdg_session_type": "wayland",
+    "xdg_current_desktop": "KDE",
+    "running": [
+      "KWin (Wayland)",
+      "Xwayland"
+    ]
+  },
+  "gpus": [
+    {
+      "card": "card1",
+      "bus_id": "0000:09:00.0",
+      "pci_id": "1002:73bf",
+      "name": "VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 21 [Radeon RX 6800/6800 XT / 6900 XT] [1002:73bf] (rev c3)",
+      "kernel_driver": "amdgpu",
+      "module_version": null,
+      "boot_vga": true,
+      "render_nodes": [
+        "renderD128"
+      ],
+      "vaapi": {
+        "driver": "Mesa Gallium driver 26.2.6-arch3.1 for AMD Radeon RX 6800 (radeonsi, navi21, ACO, DRM 3.64, 7.3.4-1-cachyos)",
+        "decode": [
+          "AV1Profile0",
+          "H264ConstrainedBaseline",
+          "H264High",
+          "H264Main",
+          "HEVCMain",
+          "HEVCMain10",
+          "JPEGBaseline",
+          "MPEG2Main",
+          "MPEG2Simple",
+          "VC1Advanced",
+          "VC1Main",
+          "VC1Simple",
+          "VP9Profile0",
+          "VP9Profile2"
+        ],
+        "encode": [
+          "H264ConstrainedBaseline (EncSlice)",
+          "H264High (EncSlice)",
+          "H264Main (EncSlice)",
+          "HEVCMain (EncSlice)",
+          "HEVCMain10 (EncSlice)"
+        ]
+      }
+    }
+  ],
+  "gl": {
+    "tool": "eglinfo",
+    "renderers": [
+      "AMD Radeon RX 6800 (radeonsi, navi21, ACO, DRM 3.64, 7.3.4-1-cachyos)",
+      "llvmpipe (LLVM 23.1.4, 256 bits)"
+    ],
+    "versions": []
+  },
+  "vulkan": [
+    {
+      "apiVersion": "1.4.354",
+      "deviceType": "PHYSICAL_DEVICE_TYPE_DISCRETE_GPU",
+      "deviceName": "AMD Radeon RX 6800 (RADV NAVI21)",
+      "driverName": "radv",
+      "driverInfo": "Mesa 26.2.6-arch3.1"
+    },
+    {
+      "apiVersion": "1.4.354",
+      "deviceType": "PHYSICAL_DEVICE_TYPE_CPU",
+      "deviceName": "llvmpipe (LLVM 23.1.4, 256 bits)",
+      "driverName": "llvmpipe",
+      "driverInfo": "Mesa 26.2.6-arch3.1 (LLVM 23.1.4)"
+    }
+  ],
+  "connectors": [
+    {
+      "connector": "DP-1",
+      "card": "card1",
+      "connector_id": "524",
+      "status": "connected",
+      "enabled": "enabled",
+      "dpms": "On",
+      "modes": [
+        "2560x1440",
+        "1920x1080",
+        "1680x1050",
+        "1280x1024",
+        "1440x900",
+        "1280x960",
+        "1280x800",
+        "1152x864",
+        "1280x720",
+        "1024x768",
+        "800x600",
+        "720x576",
+        "720x480",
+        "640x480",
+        "720x400"
+      ],
+      "edid": {
+        "valid": true,
+        "bytes": 384,
+        "sha256": "7fd5a774c32e32eb",
+        "manufacturer": "DEL",
+        "product_code": 53663,
+        "serial_number_digest": "131480e7fed3",
+        "manufacture_week": 19,
+        "manufacture_year": 2026,
+        "edid_version": "1.4",
+        "extension_blocks": 2,
+        "checksum_ok": true,
+        "name": "AW2725DM",
+        "serial_string_digest": "71a6eb9f3481",
+        "preferred_timing": {
+          "width": 2560,
+          "height": 1440,
+          "pixel_clock_khz": 241500,
+          "refresh_hz": 59.951
+        }
+      }
+    },
+    {
+      "connector": "DP-2",
+      "card": "card1",
+      "connector_id": "536",
+      "status": "connected",
+      "enabled": "enabled",
+      "dpms": "On",
+      "modes": [
+        "2560x1440",
+        "1920x1080",
+        "1680x1050",
+        "1280x1024",
+        "1440x900",
+        "1280x960",
+        "1280x800",
+        "1152x864",
+        "1280x720",
+        "1024x768",
+        "800x600",
+        "720x576",
+        "720x480",
+        "640x480",
+        "720x400"
+      ],
+      "edid": {
+        "valid": true,
+        "bytes": 384,
+        "sha256": "c545b712aa856c05",
+        "manufacturer": "DEL",
+        "product_code": 53663,
+        "serial_number_digest": "bcd932cd76a4",
+        "manufacture_week": 19,
+        "manufacture_year": 2026,
+        "edid_version": "1.4",
+        "extension_blocks": 2,
+        "checksum_ok": true,
+        "name": "AW2725DM",
+        "serial_string_digest": "4ce9c9da92f1",
+        "preferred_timing": {
+          "width": 2560,
+          "height": 1440,
+          "pixel_clock_khz": 241500,
+          "refresh_hz": 59.951
+        }
+      }
+    },
+    {
+      "connector": "HDMI-A-1",
+      "card": "card1",
+      "connector_id": "545",
+      "status": "disconnected",
+      "enabled": "disabled",
+      "dpms": "Off",
+      "modes": [],
+      "edid": null
+    },
+    {
+      "connector": "HDMI-A-2",
+      "card": "card1",
+      "connector_id": "554",
+      "status": "disconnected",
+      "enabled": "disabled",
+      "dpms": "Off",
+      "modes": [],
+      "edid": null
+    },
+    {
+      "connector": "Writeback-1",
+      "card": "card1",
+      "connector_id": "562",
+      "status": "unknown",
+      "enabled": "disabled",
+      "dpms": "On",
+      "modes": [],
+      "edid": null
+    }
+  ],
+  "active_layout": {
+    "source": "kscreen-doctor",
+    "outputs": [
+      {
+        "connector": "DP-2",
+        "enabled": true,
+        "width": 2560,
+        "height": 1440,
+        "refresh_hz": 59.951,
+        "position": [
+          0,
+          0
+        ],
+        "scale": 1,
+        "rotation": 1,
+        "primary": false,
+        "vrr_policy": 0,
+        "hdr": false
+      },
+      {
+        "connector": "DP-1",
+        "enabled": true,
+        "width": 2560,
+        "height": 1440,
+        "refresh_hz": 59.951,
+        "position": [
+          2560,
+          0
+        ],
+        "scale": 1,
+        "rotation": 1,
+        "primary": true,
+        "vrr_policy": 0,
+        "hdr": false
+      }
+    ]
+  },
+  "network": [
+    {
+      "interface": "eno1",
+      "kind": "wired",
+      "driver": "r8169",
+      "operstate": "up",
+      "speed_mbps": 1000,
+      "duplex": "full",
+      "mtu": 1500,
+      "mac_digest": "a12111e14bc7"
+    },
+    {
+      "interface": "wlan0",
+      "kind": "wireless",
+      "driver": "rtw89_8852ce",
+      "operstate": "up",
+      "speed_mbps": null,
+      "duplex": null,
+      "mtu": 1500,
+      "mac_digest": "979b0981c999"
+    }
+  ],
+  "usb": {
+    "hid_and_hubs": [
+      {
+        "port_path": "1-7",
+        "vid_pid": "048d:5702",
+        "product": "ITE Device",
+        "manufacturer": "ITE Tech. Inc.",
+        "classes": [
+          "00",
+          "03"
+        ],
+        "speed_mbps": "12",
+        "serial_digest": null
+      },
+      {
+        "port_path": "3-2",
+        "vid_pid": "05e3:0610",
+        "product": "USB2.1 Hub",
+        "manufacturer": "GenesysLogic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "3-2.1",
+        "vid_pid": "05e3:0610",
+        "product": "USB2.1 Hub",
+        "manufacturer": "GenesysLogic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "3-2.1.1",
+        "vid_pid": "0bda:5409",
+        "product": "USB2.1 Hub",
+        "manufacturer": "Generic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "3-2.1.1.3",
+        "vid_pid": "0bda:1101",
+        "product": "HID Device",
+        "manufacturer": "Realtek",
+        "classes": [
+          "00",
+          "03"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "3-2.1.3",
+        "vid_pid": "0bda:5409",
+        "product": "USB2.1 Hub",
+        "manufacturer": "Generic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "3-2.1.3.3",
+        "vid_pid": "0bda:1101",
+        "product": "HID Device",
+        "manufacturer": "Realtek",
+        "classes": [
+          "00",
+          "03"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "3-2.1.4",
+        "vid_pid": "05e3:0610",
+        "product": "USB2.1 Hub",
+        "manufacturer": "GenesysLogic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "3-2.1.4.1",
+        "vid_pid": "05e3:0610",
+        "product": "USB2.0 Hub",
+        "manufacturer": null,
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "3-2.1.4.1.3",
+        "vid_pid": "1b1c:1b5c",
+        "product": "CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "manufacturer": "Corsair",
+        "classes": [
+          "00",
+          "03"
+        ],
+        "speed_mbps": "12",
+        "serial_digest": "6637af100b5a"
+      },
+      {
+        "port_path": "3-2.1.4.3",
+        "vid_pid": "1b1c:1b49",
+        "product": "CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "manufacturer": "Corsair",
+        "classes": [
+          "00",
+          "03"
+        ],
+        "speed_mbps": "12",
+        "serial_digest": "2db9ee81f593"
+      },
+      {
+        "port_path": "3-2.3",
+        "vid_pid": "1532:054a",
+        "product": "Razer Leviathan V2 X",
+        "manufacturer": "Razer",
+        "classes": [
+          "00",
+          "01",
+          "03"
+        ],
+        "speed_mbps": "12",
+        "serial_digest": "14bdcd6fd641"
+      },
+      {
+        "port_path": "3-4",
+        "vid_pid": "05e3:0610",
+        "product": "USB2.1 Hub",
+        "manufacturer": "GenesysLogic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "4-2",
+        "vid_pid": "05e3:0626",
+        "product": "USB3.1 Hub",
+        "manufacturer": "GenesysLogic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "5000",
+        "serial_digest": null
+      },
+      {
+        "port_path": "4-2.1",
+        "vid_pid": "05e3:0626",
+        "product": "USB3.1 Hub",
+        "manufacturer": "GenesysLogic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "5000",
+        "serial_digest": null
+      },
+      {
+        "port_path": "4-2.1.1",
+        "vid_pid": "0bda:0409",
+        "product": "USB3.2 Hub",
+        "manufacturer": "Generic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "5000",
+        "serial_digest": null
+      },
+      {
+        "port_path": "4-2.1.3",
+        "vid_pid": "0bda:0409",
+        "product": "USB3.2 Hub",
+        "manufacturer": "Generic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "5000",
+        "serial_digest": null
+      },
+      {
+        "port_path": "4-2.1.4",
+        "vid_pid": "05e3:0626",
+        "product": "USB3.1 Hub",
+        "manufacturer": "GenesysLogic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "5000",
+        "serial_digest": null
+      },
+      {
+        "port_path": "4-4",
+        "vid_pid": "05e3:0626",
+        "product": "USB3.1 Hub",
+        "manufacturer": "GenesysLogic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "5000",
+        "serial_digest": null
+      },
+      {
+        "port_path": "usb1",
+        "vid_pid": "1d6b:0002",
+        "product": "xHCI Host Controller",
+        "manufacturer": "Linux 7.3.4-1-cachyos xhci-hcd",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": "dbe52aae79f9"
+      },
+      {
+        "port_path": "usb2",
+        "vid_pid": "1d6b:0003",
+        "product": "xHCI Host Controller",
+        "manufacturer": "Linux 7.3.4-1-cachyos xhci-hcd",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "10000",
+        "serial_digest": "dbe52aae79f9"
+      },
+      {
+        "port_path": "usb3",
+        "vid_pid": "1d6b:0002",
+        "product": "xHCI Host Controller",
+        "manufacturer": "Linux 7.3.4-1-cachyos xhci-hcd",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": "8a31e70dc2f5"
+      },
+      {
+        "port_path": "usb4",
+        "vid_pid": "1d6b:0003",
+        "product": "xHCI Host Controller",
+        "manufacturer": "Linux 7.3.4-1-cachyos xhci-hcd",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "10000",
+        "serial_digest": "8a31e70dc2f5"
+      }
+    ],
+    "other_devices_count": 4,
+    "policy": "non-HID/non-hub devices are not identified (Horizon/VDI isolation)"
+  },
+  "tools": {
+    "vainfo": true,
+    "vulkaninfo": true,
+    "eglinfo": true,
+    "glxinfo": true,
+    "edid-decode": true,
+    "modetest": true,
+    "kscreen-doctor": true,
+    "xrandr": true,
+    "ethtool": true,
+    "ffmpeg": true,
+    "qemu-system-x86_64": true,
+    "sunshine": false,
+    "moonlight": false,
+    "gcc": true,
+    "g++": true,
+    "clang": true,
+    "make": true,
+    "ninja": true,
+    "cmake": false,
+    "pkg-config": true,
+    "iperf3": false
+  }
+}

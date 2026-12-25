@@ -1,0 +1,322 @@
+{
+  "video": "stream_03.mp4",
+  "meta": {
+    "width": 1080,
+    "height": 1920,
+    "rotation": -90,
+    "codec": "h264",
+    "nb_frames": 6605,
+    "r_frame_rate": 29.97002997002997,
+    "avg_frame_rate": 29.97454395026016,
+    "duration_s": 220.353644,
+    "capture_fps_tag": 240.0
+  },
+  "width": 960,
+  "rois": {
+    "patch": [
+      55,
+      935,
+      40,
+      45
+    ],
+    "clock": [
+      118,
+      958,
+      278,
+      42
+    ],
+    "press": 6336.02
+  },
+  "refresh_hz": 59.95,
+  "levels": {
+    "dark": 29.0,
+    "lit": 253.0,
+    "threshold": 85.0
+  },
+  "press_source": "audio",
+  "av_sync": {
+    "offset_frames": 5.22,
+    "drift_per_frame": 0.0,
+    "calibrated": false
+  },
+  "events": [
+    {
+      "trial": 1,
+      "photon_frame": 1705,
+      "press_frame_suggested": 1704,
+      "camera_fps": 214.37,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 1684.36,
+      "audio_snr": 19.7,
+      "sheet": "sheets/trial-01.png"
+    },
+    {
+      "trial": 2,
+      "photon_frame": 1969,
+      "press_frame_suggested": 1968,
+      "camera_fps": 239.8,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 1949.37,
+      "audio_snr": 17.7,
+      "sheet": "sheets/trial-02.png"
+    },
+    {
+      "trial": 3,
+      "photon_frame": 2217,
+      "press_frame_suggested": 2216,
+      "camera_fps": 239.8,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 2197.29,
+      "audio_snr": 12.1,
+      "sheet": "sheets/trial-03.png"
+    },
+    {
+      "trial": 4,
+      "photon_frame": 2473,
+      "press_frame_suggested": 2472,
+      "camera_fps": 239.8,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 2451.53,
+      "audio_snr": 17.3,
+      "sheet": "sheets/trial-04.png"
+    },
+    {
+      "trial": 5,
+      "photon_frame": 2729,
+      "press_frame_suggested": 2728,
+      "camera_fps": 214.75,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 2708.68,
+      "audio_snr": 18.5,
+      "sheet": "sheets/trial-05.png"
+    },
+    {
+      "trial": 6,
+      "photon_frame": 2977,
+      "press_frame_suggested": 2976,
+      "camera_fps": 239.8,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 2956.54,
+      "audio_snr": 18.3,
+      "sheet": "sheets/trial-06.png"
+    },
+    {
+      "trial": 7,
+      "photon_frame": 3245,
+      "press_frame_suggested": 3244,
+      "camera_fps": 239.8,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 3220.41,
+      "audio_snr": 17.7,
+      "sheet": "sheets/trial-07.png"
+    },
+    {
+      "trial": 8,
+      "photon_frame": 3489,
+      "press_frame_suggested": 3488,
+      "camera_fps": 239.8,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 3468.96,
+      "audio_snr": 18.5,
+      "sheet": "sheets/trial-08.png"
+    },
+    {
+      "trial": 9,
+      "photon_frame": 3717,
+      "press_frame_suggested": 3716,
+      "camera_fps": 239.8,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 3698.29,
+      "audio_snr": 15.9,
+      "sheet": "sheets/trial-09.png"
+    },
+    {
+      "trial": 10,
+      "photon_frame": 3961,
+      "press_frame_suggested": 3921,
+      "camera_fps": 239.8,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 3942.68,
+      "audio_snr": 16.3,
+      "sheet": "sheets/trial-10.png"
+    },
+    {
+      "trial": 11,
+      "photon_frame": 4181,
+      "press_frame_suggested": 4180,
+      "camera_fps": 239.8,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 4161.25,
+      "audio_snr": 17.7,
+      "sheet": "sheets/trial-11.png"
+    },
+    {
+      "trial": 12,
+      "photon_frame": 4421,
+      "press_frame_suggested": 4420,
+      "camera_fps": 239.8,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 4403.0,
+      "audio_snr": 13.9,
+      "sheet": "sheets/trial-12.png"
+    },
+    {
+      "trial": 13,
+      "photon_frame": 4661,
+      "press_frame_suggested": 4660,
+      "camera_fps": 239.8,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 4638.98,
+      "audio_snr": 20.3,
+      "sheet": "sheets/trial-13.png"
+    },
+    {
+      "trial": 14,
+      "photon_frame": 4901,
+      "press_frame_suggested": 4900,
+      "camera_fps": 221.35,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 4872.94,
+      "audio_snr": 12.3,
+      "sheet": "sheets/trial-14.png"
+    },
+    {
+      "trial": 15,
+      "photon_frame": 5133,
+      "press_frame_suggested": 5132,
+      "camera_fps": 228.38,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 5111.11,
+      "audio_snr": 12.7,
+      "sheet": "sheets/trial-15.png"
+    },
+    {
+      "trial": 16,
+      "photon_frame": 5377,
+      "press_frame_suggested": 5376,
+      "camera_fps": 239.8,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "sheet": "sheets/trial-16.png"
+    },
+    {
+      "trial": 17,
+      "photon_frame": 5621,
+      "press_frame_suggested": 5620,
+      "camera_fps": 239.8,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 5602.91,
+      "audio_snr": 18.5,
+      "sheet": "sheets/trial-17.png"
+    },
+    {
+      "trial": 18,
+      "photon_frame": 5865,
+      "press_frame_suggested": 5864,
+      "camera_fps": 243.86,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 5845.13,
+      "audio_snr": 18.3,
+      "sheet": "sheets/trial-18.png"
+    },
+    {
+      "trial": 19,
+      "photon_frame": 6109,
+      "press_frame_suggested": 6108,
+      "camera_fps": 235.87,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 6087.08,
+      "audio_snr": 16.3,
+      "sheet": "sheets/trial-19.png"
+    },
+    {
+      "trial": 20,
+      "photon_frame": 6361,
+      "press_frame_suggested": 6360,
+      "camera_fps": 239.8,
+      "camera_fps_source": "refresh clock",
+      "shake_at_photon": [
+        0,
+        0
+      ],
+      "press_frame_audio": 6336.02,
+      "audio_snr": 15.6,
+      "sheet": "sheets/trial-20.png"
+    }
+  ]
+}

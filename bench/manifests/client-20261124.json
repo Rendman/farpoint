@@ -1,0 +1,467 @@
+{
+  "schema": "farpoint.bench.inventory/1",
+  "role": "client",
+  "collected_utc": "2026-11-24T23:43:44+00:00",
+  "collected_from": "ssh",
+  "system": {
+    "hostname_digest": "fa988db29b51",
+    "os": {
+      "ID": "debian",
+      "NAME": "Debian GNU/Linux",
+      "VERSION_ID": "13",
+      "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+      "BUILD_ID": null
+    },
+    "kernel": "6.12.113+deb13-amd64",
+    "kernel_cmdline_has": {
+      "amdgpu.": false,
+      "i915.": false,
+      "nomodeset": false,
+      "video=": false
+    },
+    "architecture": "x86_64",
+    "cpu_model": "Intel(R) Celeron(R) N5105 @ 2.00GHz",
+    "cpu_count": 4,
+    "memory_gib": 7.5,
+    "libc": "ldd (Debian GLIBC 2.41-12+deb13u4) 2.41",
+    "python": "3.13.5"
+  },
+  "session": {
+    "xdg_session_type": "tty",
+    "xdg_current_desktop": {
+      "unknown": "not set in this environment"
+    },
+    "running": [
+      "LightDM",
+      "Marco (MATE)",
+      "Xorg server"
+    ]
+  },
+  "gpus": [
+    {
+      "card": "card0",
+      "bus_id": "0000:00:02.0",
+      "pci_id": "8086:4e61",
+      "name": "VGA compatible controller [0300]: Intel Corporation JasperLake [UHD Graphics] [8086:4e61] (rev 01)",
+      "kernel_driver": "i915",
+      "module_version": null,
+      "boot_vga": true,
+      "render_nodes": [
+        "renderD128"
+      ],
+      "vaapi": {
+        "unknown": "vainfo failed: Trying display: drm | Failed to open the given device!"
+      }
+    }
+  ],
+  "gl": {
+    "unknown": "eglinfo/glxinfo unavailable, failed, or reported no renderer"
+  },
+  "vulkan": {
+    "unknown": "vulkaninfo missing"
+  },
+  "connectors": [
+    {
+      "connector": "DP-1",
+      "card": "card0",
+      "connector_id": "243",
+      "status": "connected",
+      "enabled": "enabled",
+      "dpms": "On",
+      "modes": [
+        "2560x1440",
+        "1920x1080",
+        "1680x1050",
+        "1280x1024",
+        "1440x900",
+        "1280x960",
+        "1280x800",
+        "1152x864",
+        "1280x720",
+        "1024x768",
+        "800x600",
+        "720x576",
+        "720x480",
+        "640x480",
+        "720x400"
+      ],
+      "edid": {
+        "valid": true,
+        "bytes": 384,
+        "sha256": "c545b712aa856c05",
+        "manufacturer": "DEL",
+        "product_code": 53663,
+        "serial_number_digest": "bcd932cd76a4",
+        "manufacture_week": 19,
+        "manufacture_year": 2026,
+        "edid_version": "1.4",
+        "extension_blocks": 2,
+        "checksum_ok": true,
+        "name": "AW2725DM",
+        "serial_string_digest": "4ce9c9da92f1",
+        "preferred_timing": {
+          "width": 2560,
+          "height": 1440,
+          "pixel_clock_khz": 241500,
+          "refresh_hz": 59.951
+        }
+      }
+    },
+    {
+      "connector": "DP-2",
+      "card": "card0",
+      "connector_id": "261",
+      "status": "connected",
+      "enabled": "enabled",
+      "dpms": "On",
+      "modes": [
+        "2560x1440",
+        "1920x1080",
+        "1680x1050",
+        "1280x1024",
+        "1440x900",
+        "1280x960",
+        "1280x800",
+        "1152x864",
+        "1280x720",
+        "1024x768",
+        "800x600",
+        "720x576",
+        "720x480",
+        "640x480",
+        "720x400"
+      ],
+      "edid": {
+        "valid": true,
+        "bytes": 384,
+        "sha256": "7fd5a774c32e32eb",
+        "manufacturer": "DEL",
+        "product_code": 53663,
+        "serial_number_digest": "131480e7fed3",
+        "manufacture_week": 19,
+        "manufacture_year": 2026,
+        "edid_version": "1.4",
+        "extension_blocks": 2,
+        "checksum_ok": true,
+        "name": "AW2725DM",
+        "serial_string_digest": "71a6eb9f3481",
+        "preferred_timing": {
+          "width": 2560,
+          "height": 1440,
+          "pixel_clock_khz": 241500,
+          "refresh_hz": 59.951
+        }
+      }
+    },
+    {
+      "connector": "DP-3",
+      "card": "card0",
+      "connector_id": "272",
+      "status": "disconnected",
+      "enabled": "disabled",
+      "dpms": "Off",
+      "modes": [],
+      "edid": null
+    },
+    {
+      "connector": "HDMI-A-1",
+      "card": "card0",
+      "connector_id": "255",
+      "status": "disconnected",
+      "enabled": "disabled",
+      "dpms": "Off",
+      "modes": [],
+      "edid": null
+    },
+    {
+      "connector": "HDMI-A-2",
+      "card": "card0",
+      "connector_id": "268",
+      "status": "disconnected",
+      "enabled": "disabled",
+      "dpms": "Off",
+      "modes": [],
+      "edid": null
+    },
+    {
+      "connector": "HDMI-A-3",
+      "card": "card0",
+      "connector_id": "279",
+      "status": "disconnected",
+      "enabled": "disabled",
+      "dpms": "Off",
+      "modes": [],
+      "edid": null
+    }
+  ],
+  "active_layout": {
+    "unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"
+  },
+  "network": [
+    {
+      "interface": "enp1s0",
+      "kind": "wired",
+      "driver": "r8169",
+      "operstate": "up",
+      "speed_mbps": 1000,
+      "duplex": "full",
+      "mtu": 1500,
+      "mac_digest": "6de0815558f2"
+    },
+    {
+      "interface": "wlp0s20f3",
+      "kind": "wireless",
+      "driver": "iwlwifi",
+      "operstate": "down",
+      "speed_mbps": null,
+      "duplex": null,
+      "mtu": 1500,
+      "mac_digest": "5bbd8f57c04f"
+    }
+  ],
+  "usb": {
+    "hid_and_hubs": [
+      {
+        "port_path": "1-3",
+        "vid_pid": "05e3:0610",
+        "product": "USB2.1 Hub",
+        "manufacturer": "GenesysLogic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "1-3.1",
+        "vid_pid": "05e3:0610",
+        "product": "USB2.1 Hub",
+        "manufacturer": "GenesysLogic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "1-3.1.1",
+        "vid_pid": "0bda:5409",
+        "product": "USB2.1 Hub",
+        "manufacturer": "Generic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "1-3.1.1.3",
+        "vid_pid": "0bda:1101",
+        "product": "HID Device",
+        "manufacturer": "Realtek",
+        "classes": [
+          "00",
+          "03"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "1-3.1.3",
+        "vid_pid": "0bda:5409",
+        "product": "USB2.1 Hub",
+        "manufacturer": "Generic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "1-3.1.3.3",
+        "vid_pid": "0bda:1101",
+        "product": "HID Device",
+        "manufacturer": "Realtek",
+        "classes": [
+          "00",
+          "03"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "1-3.1.4",
+        "vid_pid": "05e3:0610",
+        "product": "USB2.1 Hub",
+        "manufacturer": "GenesysLogic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "1-3.1.4.1",
+        "vid_pid": "05e3:0610",
+        "product": "USB2.0 Hub",
+        "manufacturer": null,
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": null
+      },
+      {
+        "port_path": "1-3.1.4.1.3",
+        "vid_pid": "1b1c:1b5c",
+        "product": "CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "manufacturer": "Corsair",
+        "classes": [
+          "00",
+          "03"
+        ],
+        "speed_mbps": "12",
+        "serial_digest": "6637af100b5a"
+      },
+      {
+        "port_path": "1-3.1.4.3",
+        "vid_pid": "1b1c:1b49",
+        "product": "CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "manufacturer": "Corsair",
+        "classes": [
+          "00",
+          "03"
+        ],
+        "speed_mbps": "12",
+        "serial_digest": "2db9ee81f593"
+      },
+      {
+        "port_path": "1-3.3",
+        "vid_pid": "1532:054a",
+        "product": "Razer Leviathan V2 X",
+        "manufacturer": "Razer",
+        "classes": [
+          "00",
+          "01",
+          "03"
+        ],
+        "speed_mbps": "12",
+        "serial_digest": "14bdcd6fd641"
+      },
+      {
+        "port_path": "1-5",
+        "vid_pid": "046d:c31c",
+        "product": "USB Keyboard",
+        "manufacturer": "Logitech",
+        "classes": [
+          "00",
+          "03"
+        ],
+        "speed_mbps": "1.5",
+        "serial_digest": null
+      },
+      {
+        "port_path": "2-1",
+        "vid_pid": "05e3:0626",
+        "product": "USB3.1 Hub",
+        "manufacturer": "GenesysLogic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "5000",
+        "serial_digest": null
+      },
+      {
+        "port_path": "2-1.1",
+        "vid_pid": "05e3:0626",
+        "product": "USB3.1 Hub",
+        "manufacturer": "GenesysLogic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "5000",
+        "serial_digest": null
+      },
+      {
+        "port_path": "2-1.1.1",
+        "vid_pid": "0bda:0409",
+        "product": "USB3.2 Hub",
+        "manufacturer": "Generic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "5000",
+        "serial_digest": null
+      },
+      {
+        "port_path": "2-1.1.3",
+        "vid_pid": "0bda:0409",
+        "product": "USB3.2 Hub",
+        "manufacturer": "Generic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "5000",
+        "serial_digest": null
+      },
+      {
+        "port_path": "2-1.1.4",
+        "vid_pid": "05e3:0626",
+        "product": "USB3.1 Hub",
+        "manufacturer": "GenesysLogic",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "5000",
+        "serial_digest": null
+      },
+      {
+        "port_path": "usb1",
+        "vid_pid": "1d6b:0002",
+        "product": "xHCI Host Controller",
+        "manufacturer": "Linux 6.12.113+deb13-amd64 xhci-hcd",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "480",
+        "serial_digest": "e23b5701c6be"
+      },
+      {
+        "port_path": "usb2",
+        "vid_pid": "1d6b:0003",
+        "product": "xHCI Host Controller",
+        "manufacturer": "Linux 6.12.113+deb13-amd64 xhci-hcd",
+        "classes": [
+          "09"
+        ],
+        "speed_mbps": "10000",
+        "serial_digest": "e23b5701c6be"
+      }
+    ],
+    "other_devices_count": 3,
+    "policy": "non-HID/non-hub devices are not identified (Horizon/VDI isolation)"
+  },
+  "tools": {
+    "vainfo": true,
+    "vulkaninfo": false,
+    "eglinfo": true,
+    "glxinfo": true,
+    "edid-decode": false,
+    "modetest": false,
+    "kscreen-doctor": false,
+    "xrandr": true,
+    "ethtool": false,
+    "ffmpeg": false,
+    "qemu-system-x86_64": false,
+    "sunshine": false,
+    "moonlight": false,
+    "gcc": false,
+    "g++": false,
+    "clang": false,
+    "make": false,
+    "ninja": false,
+    "cmake": false,
+    "pkg-config": false,
+    "iperf3": false
+  }
+}

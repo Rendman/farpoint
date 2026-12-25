@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Farpoint: a monitor fed from afar -->
+  <rect x="6" y="20" width="40" height="28" rx="3" fill="#2b3a55"/>
+  <rect x="10" y="24" width="32" height="20" rx="1" fill="#5fa8f5"/>
+  <rect x="22" y="48" width="8" height="5" fill="#2b3a55"/>
+  <rect x="16" y="53" width="20" height="4" rx="2" fill="#2b3a55"/>
+  <circle cx="51" cy="17" r="3.5" fill="#f5a623"/>
+  <path d="M44 17A7 7 0 0 1 51 10" fill="none" stroke="#f5a623" stroke-width="3" stroke-linecap="round"/>
+  <path d="M38 17A13 13 0 0 1 51 4" fill="none" stroke="#f5a623" stroke-width="3" stroke-linecap="round"/>
+</svg>

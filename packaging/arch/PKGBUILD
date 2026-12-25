@@ -1,0 +1,53 @@
+# Farpoint host for Arch Linux (and CachyOS, Manjaro, EndeavourOS): builds from this checkout.
+#   cd packaging/arch && makepkg -si
+# See README.md beside this file.
+pkgname=farpoint-host
+pkgver=0.1.38
+pkgrel=1
+pkgdesc='Farpoint host: virtual monitors (farpoint-drm, DKMS) streamed to a Farstation thin client'
+arch=('x86_64')
+license=('GPL-3.0-or-later' 'GPL-2.0-or-later')   # GPL-2.0+: the farpoint-drm kernel module
+depends=('dkms' 'ffmpeg' 'libva' 'pipewire' 'opus' 'openssl' 'openssh' 'kmod' 'iproute2' 'zstd')
+makedepends=('gcc' 'make' 'pkgconf' 'git' 'libdrm')
+optdepends=('linux-headers: farpoint-drm for the stock kernel (one -headers package per installed kernel)'
+            'v4l2loopback-dkms: Farstation webcam on kernels without a v4l2loopback module'
+            'ufw: firewall rules are added automatically when UFW or firewalld is active'
+            'firewalld: see ufw'
+            'networkmanager: Wake-on-LAN is armed automatically on wired NetworkManager connections')
+backup=('etc/farpoint/host.conf')
+install=farpoint-host.install
+source=('farpoint-host.hook' 'farpoint-host-pairing.hook')
+sha256sums=('SKIP' 'SKIP')
+
+# The repository this directory lives in (packaging/arch -> ../..).
+_root=$(cd "$startdir/../.." && pwd)
+
+pkgver() {
+    printf '0.2.%s' "$(git -C "$_root" rev-list --count HEAD)"
+}
+
+build() {
+    # makepkg's CFLAGS/LDFLAGS (hardening) apply; the Makefile adds -Werror on top.
+    make -s -C "$_root/tools" OUT="$srcdir/build" "$srcdir/build/farpoint-host"
+}
+
+package() {
+    local d="$_root/deploy/host" drv="$_root/driver/linux"
+    install -Dm755 "$srcdir/build/farpoint-host" "$pkgdir/usr/bin/farpoint-host"
+    install -Dm644 "$_root/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm755 "$d/farpoint-host-setup" "$pkgdir/usr/bin/farpoint-host-setup"
+    for u in farpoint-host farpoint-monitors; do
+        sed 's|/usr/local/bin/farpoint-host|/usr/bin/farpoint-host|g' "$d/$u.service" |
+            install -Dm644 /dev/stdin "$pkgdir/usr/lib/systemd/system/$u.service"
+    done
+    install -Dm644 "$d/farpoint-drm.conf" "$pkgdir/usr/lib/modprobe.d/farpoint-drm.conf"
+    install -Dm644 "$d/farpoint-gpu-awake.rules" "$pkgdir/usr/lib/udev/rules.d/80-farpoint-gpu-awake.rules"
+    install -Dm644 "$d/host.conf" "$pkgdir/etc/farpoint/host.conf"
+    # DKMS source: Arch's dkms hook builds it for every kernel with headers, now and on kernel updates.
+    local src="$pkgdir/usr/src/farpoint-drm-$pkgver"
+    install -Dm644 "$drv/farpoint_drm.c" "$drv/farpoint_drm_uapi.h" "$drv/Kbuild" -t "$src"
+    sed -e "s/@VERSION@/$pkgver/" -e '/^CLEAN=/d' "$d/dkms.conf" | install -Dm644 /dev/stdin "$src/dkms.conf"
+    install -Dm644 "$srcdir/farpoint-host.hook" "$pkgdir/usr/share/libalpm/hooks/90-farpoint-host.hook"
+    install -Dm644 "$srcdir/farpoint-host-pairing.hook" "$pkgdir/usr/share/libalpm/hooks/95-farpoint-host-pairing.hook"
+    install -Dm644 "$_root/docs/install.md" "$pkgdir/usr/share/doc/$pkgname/install.md"
+}

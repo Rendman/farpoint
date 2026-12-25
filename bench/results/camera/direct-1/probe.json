@@ -1,0 +1,22 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "rotation": -90,
+  "codec": "h264",
+  "nb_frames": 5685,
+  "r_frame_rate": 30.0,
+  "avg_frame_rate": 30.017153161812665,
+  "duration_s": 189.391711,
+  "capture_fps_tag": 120.0,
+  "tags": {
+    "major_brand": "isom",
+    "minor_version": "131072",
+    "compatible_brands": "isomiso2mp41",
+    "creation_time": "2026-11-25T00:25:41.000000Z",
+    "com.android.capture.fps": "120.000000",
+    "com.android.manufacturer": "Google",
+    "com.android.model": "Pixel 10 Pro XL",
+    "language": "eng",
+    "handler_name": "VideoHandle"
+  }
+}

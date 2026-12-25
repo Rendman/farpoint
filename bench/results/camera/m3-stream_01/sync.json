@@ -1,0 +1,110 @@
+{
+  "stored_fps": 29.974576884274622,
+  "taps": [
+    {
+      "audio_frame": 303.82,
+      "snr": 3.3,
+      "tap": 1
+    },
+    {
+      "audio_frame": 346.12,
+      "snr": 3.6,
+      "tap": 2
+    },
+    {
+      "audio_frame": 606.57,
+      "snr": 53.4,
+      "tap": 3
+    },
+    {
+      "audio_frame": 733.33,
+      "snr": 2.9,
+      "tap": 4
+    },
+    {
+      "audio_frame": 866.09,
+      "snr": 38.0,
+      "tap": 5
+    },
+    {
+      "audio_frame": 1001.3,
+      "snr": 4.1,
+      "tap": 6
+    },
+    {
+      "audio_frame": 1299.22,
+      "snr": 3.5,
+      "tap": 7
+    },
+    {
+      "audio_frame": 1424.66,
+      "snr": 3.3,
+      "tap": 8
+    },
+    {
+      "audio_frame": 1528.46,
+      "snr": 3.8,
+      "tap": 9
+    },
+    {
+      "audio_frame": 1586.4,
+      "snr": 2.9,
+      "tap": 10
+    },
+    {
+      "audio_frame": 1892.0,
+      "snr": 6.9,
+      "tap": 11
+    },
+    {
+      "audio_frame": 1942.23,
+      "snr": 5.4,
+      "tap": 12
+    },
+    {
+      "audio_frame": 2012.58,
+      "snr": 3.8,
+      "tap": 13
+    },
+    {
+      "audio_frame": 2157.66,
+      "snr": 3.3,
+      "tap": 14
+    },
+    {
+      "audio_frame": 2219.65,
+      "snr": 4.4,
+      "tap": 15
+    },
+    {
+      "audio_frame": 2393.56,
+      "snr": 8.6,
+      "tap": 16
+    },
+    {
+      "audio_frame": 2439.51,
+      "snr": 7.2,
+      "tap": 17
+    },
+    {
+      "audio_frame": 2586.87,
+      "snr": 6.6,
+      "tap": 18
+    },
+    {
+      "audio_frame": 2856.37,
+      "snr": 3.1,
+      "tap": 19
+    },
+    {
+      "audio_frame": 2897.01,
+      "snr": 3.1,
+      "tap": 20
+    },
+    {
+      "audio_frame": 2998.15,
+      "snr": 3.4,
+      "tap": 21
+    }
+  ]
+}

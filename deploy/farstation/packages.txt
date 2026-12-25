@@ -1,0 +1,18 @@
+# Farpoint client runtime on Farstation (Debian 13). Read by install.sh and by the Farstation image
+# build (the firmware installs these; install.sh adds any missing on older firmware).
+libavcodec61
+libavutil59
+libswscale8
+libva2
+libva-drm2
+libdrm2
+intel-media-va-driver
+libopus0
+libssl3t64
+libpipewire-0.3-0t64
+python3-gi
+gir1.2-gtk-3.0
+pkexec
+libfreetype6
+fonts-dejavu-core
+zstd

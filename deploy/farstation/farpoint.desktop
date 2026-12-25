@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Farpoint
+GenericName=Remote workstation
+Comment=Choose a machine and use it on these monitors (Ctrl+Alt+Shift+Esc ends the session)
+Exec=farpoint-chooser
+Icon=farpoint
+Terminal=false
+Categories=Network;RemoteAccess;
+Keywords=remote;workstation;desktop;

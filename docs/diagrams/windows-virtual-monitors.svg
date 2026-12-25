@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1080" viewBox="0 0 1640 1080" font-family="DejaVu Sans, Verdana, sans-serif"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#28252a"/></marker><marker id="arrow-l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#75557d"/></marker></defs><rect width="1640" height="1080" fill="#ffffff"/>
+<text x="30" y="44" font-size="26" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Windows host: how the virtual monitors work (farpoint-idd)</text>
+<text x="30" y="70" font-size="14" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">Windows 11 with an NVIDIA GPU. Windows sees plugged-in monitors; farpoint-idd copies each desktop image into shared textures that farpoint-host encodes.</text>
+<rect x="20" y="90" width="1290" height="330" rx="10" fill="#f6f3ee" stroke="#d9d4cc"/>
+<text x="32" y="112" font-size="13" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">USER SESSION (console)</text>
+<rect x="20" y="435" width="1290" height="380" rx="10" fill="#eef0f6" stroke="#d9d4cc"/>
+<text x="32" y="457" font-size="13" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">WINDOWS DISPLAY STACK</text>
+<rect x="20" y="830" width="1290" height="235" rx="10" fill="#f1f5ee" stroke="#d9d4cc"/>
+<text x="32" y="852" font-size="13" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">HARDWARE</text>
+<rect x="1330" y="90" width="290" height="975" rx="10" fill="#f8eef0" stroke="#d9d4cc"/>
+<text x="1342" y="112" font-size="13" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">FARSTATION (office)</text>
+<rect x="45" y="130" width="190" height="110" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="55" y="151" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Apps and games</text>
+<text x="55" y="170" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">draw with DirectX</text>
+<text x="55" y="187" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">(windows, fullscreen)</text>
+<rect x="270" y="120" width="380" height="280" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="280" y="141" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">DWM (Desktop Window Manager)</text>
+<text x="280" y="160" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Composes the desktop for each</text>
+<text x="280" y="177" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">monitor on the render GPU, only</text>
+<text x="280" y="194" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">when something changed, on a grid</text>
+<text x="280" y="211" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">of whole refresh periods (counted</text>
+<text x="280" y="228" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">from performance-counter zero).</text>
+<text x="280" y="245" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve"></text>
+<text x="280" y="262" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Sees "Generic Monitor" outputs</text>
+<text x="280" y="279" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">named like Farstation's monitors</text>
+<text x="280" y="296" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">(EDID), arranged by the host.</text>
+<rect x="680" y="120" width="610" height="280" rx="7" fill="#ffffff" stroke="#75557d" stroke-width="2"/>
+<rect x="680" y="120" width="610" height="28" rx="7" fill="#A47DAB"/><rect x="680" y="140" width="610" height="8" fill="#A47DAB"/>
+<text x="690" y="139" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-host.exe (SYSTEM, in the console session)</text>
+<text x="690" y="166" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">started by the FarpointHost service; follows the desktop (sign-in, UAC)</text>
+<text x="690" y="183" font-size="12" fill="#75557d" font-weight="bold" text-anchor="start" xml:space="preserve">Frame path</text>
+<text x="690" y="200" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">wait on the output's event, read the shared state (seqlock)</text>
+<text x="690" y="217" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">open the slot's texture by name (once per generation)</text>
+<text x="690" y="234" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">keyed mutex: AcquireSync → GPU copy into an encoder frame → ReleaseSync</text>
+<text x="690" y="251" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">NVENC encodes H.264 (under the device lock); AES-GCM; UDP</text>
+<text x="690" y="268" font-size="12" fill="#75557d" font-weight="bold" text-anchor="start" xml:space="preserve">Control (device interface, SYSTEM/Administrators only)</text>
+<text x="690" y="285" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">CONNECT / DISCONNECT: a monitor with the client's EDID and exact rate</text>
+<text x="690" y="302" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">SET_VSYNC: phase lock (the rate places the refresh grid)</text>
+<text x="690" y="319" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">arranges the displays; real displays off during a session</text>
+<rect x="45" y="475" width="220" height="315" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="55" y="496" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">IddCx</text>
+<text x="55" y="515" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Windows' Indirect</text>
+<text x="55" y="532" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Display class</text>
+<text x="55" y="549" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">extension: makes a</text>
+<text x="55" y="566" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">user-mode driver's</text>
+<text x="55" y="583" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">monitors look real;</text>
+<text x="55" y="600" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">calls the driver back</text>
+<text x="55" y="617" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">for modes, swap</text>
+<text x="55" y="634" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">chains and ioctls</text>
+<text x="55" y="651" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve"></text>
+<text x="55" y="668" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">UMDF framework: the</text>
+<text x="55" y="685" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">driver runs inside</text>
+<text x="55" y="702" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">WUDFHost.exe as</text>
+<text x="55" y="719" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">LOCAL SERVICE</text>
+<rect x="290" y="460" width="1000" height="340" rx="7" fill="#ffffff" stroke="#75557d" stroke-width="2"/>
+<rect x="290" y="460" width="1000" height="28" rx="7" fill="#A47DAB"/><rect x="290" y="480" width="1000" height="8" fill="#A47DAB"/>
+<text x="300" y="479" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint_idd.dll  (IddCx user-mode driver, device Root\FarpointIdd)</text>
+<rect x="305" y="503" width="290" height="280" rx="7" fill="#efe6f1" stroke="#9a9298" stroke-width="1.2"/>
+<text x="315" y="521" font-size="12" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Monitor 0</text>
+<text x="315" y="537" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">connected by the host's</text>
+<text x="315" y="552" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  CONNECT (client EDID, modes,</text>
+<text x="315" y="567" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  exact refresh num/den)</text>
+<text x="315" y="582" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">swap chain worker thread:</text>
+<text x="315" y="597" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  ReleaseAndAcquireBuffer →</text>
+<text x="315" y="612" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  the new desktop image (a GPU</text>
+<text x="315" y="627" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  surface) → GPU copy into a free</text>
+<text x="315" y="642" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  slot of 3 shared textures</text>
+<text x="315" y="657" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  (keyed mutex) → publish it in</text>
+<text x="315" y="672" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  the shared state → signal</text>
+<text x="315" y="687" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  the output's event</text>
+<text x="315" y="702" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">all slots busy: dropped; the</text>
+<text x="315" y="717" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">desktop never waits</text>
+<rect x="610" y="503" width="290" height="280" rx="7" fill="#efe6f1" stroke="#9a9298" stroke-width="1.2"/>
+<text x="620" y="521" font-size="12" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Monitor 1</text>
+<text x="620" y="537" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">connected by the host's</text>
+<text x="620" y="552" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  CONNECT (client EDID, modes,</text>
+<text x="620" y="567" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  exact refresh num/den)</text>
+<text x="620" y="582" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">swap chain worker thread:</text>
+<text x="620" y="597" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  ReleaseAndAcquireBuffer →</text>
+<text x="620" y="612" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  the new desktop image (a GPU</text>
+<text x="620" y="627" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  surface) → GPU copy into a free</text>
+<text x="620" y="642" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  slot of 3 shared textures</text>
+<text x="620" y="657" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  (keyed mutex) → publish it in</text>
+<text x="620" y="672" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  the shared state → signal</text>
+<text x="620" y="687" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  the output's event</text>
+<text x="620" y="702" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">all slots busy: dropped; the</text>
+<text x="620" y="717" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">desktop never waits</text>
+<rect x="915" y="503" width="360" height="280" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="925" y="521" font-size="12" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Shared objects (Global\)</text>
+<text x="925" y="537" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">FarpointIdd-State</text>
+<text x="925" y="552" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  file mapping; per output: gen, slot,</text>
+<text x="925" y="567" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  size, GPU LUID, refresh, times</text>
+<text x="925" y="582" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">FarpointIdd-Frame-N</text>
+<text x="925" y="597" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  event: a new frame is published</text>
+<text x="925" y="612" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">FarpointIdd-Tex-N-gen-slot</text>
+<text x="925" y="627" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  shared D3D11 textures (NT handles)</text>
+<text x="925" y="642" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  on the render GPU</text>
+<text x="925" y="657" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve"></text>
+<text x="925" y="672" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">the driver picks the NVIDIA GPU as render</text>
+<text x="925" y="687" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">adapter, so frames stay on the encoder's</text>
+<text x="925" y="702" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">GPU (no trip through system memory)</text>
+<rect x="45" y="870" width="960" height="175" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="55" y="891" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">NVIDIA GPU (render adapter)</text>
+<rect x="65" y="905" width="290" height="115" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="75" y="923" font-size="12" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">3D engine</text>
+<text x="75" y="939" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">DWM composes,</text>
+<text x="75" y="954" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">the driver copies</text>
+<rect x="380" y="905" width="290" height="115" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="390" y="923" font-size="12" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Shared textures</text>
+<text x="390" y="939" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">3 per monitor,</text>
+<text x="390" y="954" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">stay in video memory</text>
+<rect x="695" y="905" width="290" height="115" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="705" y="923" font-size="12" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">NVENC</text>
+<text x="705" y="939" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">H.264 (host,</text>
+<text x="705" y="954" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">h264_nvenc)</text>
+<rect x="1035" y="890" width="255" height="140" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="1045" y="911" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Network</text>
+<text x="1045" y="930" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Wired Ethernet</text>
+<text x="1045" y="947" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">(Wi-Fi works, less steady)</text>
+<rect x="1350" y="130" width="250" height="280" rx="7" fill="#ffffff" stroke="#75557d" stroke-width="2"/>
+<rect x="1350" y="130" width="250" height="28" rx="7" fill="#A47DAB"/><rect x="1350" y="150" width="250" height="8" fill="#A47DAB"/>
+<text x="1360" y="149" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-client</text>
+<text x="1360" y="176" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">the same client as for</text>
+<text x="1360" y="193" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Linux: decode (VA-API),</text>
+<text x="1360" y="210" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">page-flip each frame</text>
+<text x="1360" y="227" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">just before the real</text>
+<text x="1360" y="244" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">monitor's refresh</text>
+<text x="1360" y="261" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve"></text>
+<text x="1360" y="278" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">reports how early or</text>
+<text x="1360" y="295" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">late frames arrive</text>
+<text x="1360" y="312" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">(PHASE) every second</text>
+<rect x="1350" y="440" width="250" height="110" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="1360" y="461" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Real monitors</text>
+<text x="1360" y="480" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">on Farstation's desk</text>
+<rect x="1350" y="580" width="250" height="170" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="1360" y="601" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Back to the host</text>
+<text x="1360" y="620" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">keyboard and mouse</text>
+<text x="1360" y="637" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">(SendInput)</text>
+<text x="1360" y="654" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">microphone (VAC)</text>
+<text x="1360" y="671" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">webcam (virtual camera)</text>
+<text x="1360" y="688" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">USB (usbip-win2)</text>
+<path d="M235,185 L268,185" fill="none" stroke="#28252a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M155,402 L155,473" fill="none" stroke="#28252a" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M270,300 L155,300 L155,402" fill="none" stroke="#28252a" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="165" y="292" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">present</text>
+<path d="M265,640 L303,640" fill="none" stroke="#75557d" stroke-width="2.4" marker-end="url(#arrow-l)"/>
+<circle cx="284" cy="664" r="11" fill="#75557d"/>
+<text x="284" y="668.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">1</text>
+<path d="M595,640 L608,640" fill="none" stroke="#28252a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M900,640 L913,640" fill="none" stroke="#75557d" stroke-width="2.4" marker-end="url(#arrow-l)"/>
+<circle cx="906" cy="615" r="11" fill="#75557d"/>
+<text x="906" y="619.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">2</text>
+<path d="M1110,501 L1110,402" fill="none" stroke="#75557d" stroke-width="2.4" marker-end="url(#arrow-l)"/>
+<text x="1098" y="440" font-size="12" fill="#75557d" font-weight="normal" text-anchor="end" xml:space="preserve">event + state +</text>
+<text x="1098" y="455" font-size="12" fill="#75557d" font-weight="normal" text-anchor="end" xml:space="preserve">texture by name</text>
+<circle cx="1122" cy="455" r="11" fill="#75557d"/>
+<text x="1122" y="459.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">3</text>
+<path d="M1230,402 L1230,501" fill="none" stroke="#28252a" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="1242" y="455" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">ioctls</text>
+<path d="M1095,785 L1095,850 L840,850 L840,903" fill="none" stroke="#75557d" stroke-width="2.4" marker-end="url(#arrow-l)"/>
+<text x="1107" y="838" font-size="12" fill="#75557d" font-weight="normal" text-anchor="start" xml:space="preserve">host: GPU copy + NVENC</text>
+<circle cx="1083" cy="815" r="11" fill="#75557d"/>
+<text x="1083" y="819.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">4</text>
+<path d="M1290,260 L1316,260 L1316,875 L1200,875 L1200,888" fill="none" stroke="#75557d" stroke-width="2.4" marker-end="url(#arrow-l)"/>
+<path d="M1290,975 L1348,975 L1348,412" fill="none" stroke="#75557d" stroke-width="2.4" marker-end="url(#arrow-l)"/>
+<text x="1354" y="1005" font-size="12" fill="#75557d" font-weight="normal" text-anchor="start" xml:space="preserve">UDP</text>
+<text x="1354" y="1020" font-size="12" fill="#75557d" font-weight="normal" text-anchor="start" xml:space="preserve">H.264</text>
+<circle cx="1320" cy="955" r="11" fill="#75557d"/>
+<text x="1320" y="959.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">5</text>
+<path d="M1475,410 L1475,438" fill="none" stroke="#28252a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M1600,300 L1612,300 L1612,1052 L1160,1052 L1160,1032" fill="none" stroke="#28252a" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="1605" y="1072" font-size="12" fill="#28252a" font-weight="normal" text-anchor="end" xml:space="preserve">PHASE reports, input, audio, USB</text>
+<circle cx="1361" cy="782" r="11" fill="#75557d"/>
+<text x="1361" y="786.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">1</text>
+<text x="1380" y="786" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">DWM hands over an image</text>
+<circle cx="1361" cy="804" r="11" fill="#75557d"/>
+<text x="1361" y="808.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">2</text>
+<text x="1380" y="808" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">driver copies it to a slot</text>
+<circle cx="1361" cy="826" r="11" fill="#75557d"/>
+<text x="1361" y="830.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">3</text>
+<text x="1380" y="830" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">host finds it (event)</text>
+<circle cx="1361" cy="848" r="11" fill="#75557d"/>
+<text x="1361" y="852.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">4</text>
+<text x="1380" y="852" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">GPU copy + NVENC</text>
+<circle cx="1361" cy="870" r="11" fill="#75557d"/>
+<text x="1361" y="874.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">5</text>
+<text x="1380" y="874" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">sent to Farstation</text>
+<text x="1350" y="912" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">A host on Wi-Fi: ~18–24 ms</text>
+<text x="1350" y="928" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">from composition to screen.</text></svg>

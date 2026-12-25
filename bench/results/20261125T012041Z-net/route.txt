@@ -1,0 +1,1 @@
+dev route: FARSTATION-ADDRESS dev eth0 src DEV-ADDRESS uid 1000 

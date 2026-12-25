@@ -1,0 +1,352 @@
+{"t": 0.0082, "wall": "17:45:59", "event": "start", "connectors": {"card0-DP-1": {"status": "disconnected", "edid": null, "modes": ""}, "card0-DP-2": {"status": "disconnected", "edid": null, "modes": ""}, "card0-DP-3": {"status": "disconnected", "edid": null, "modes": ""}, "card0-HDMI-A-1": {"status": "disconnected", "edid": null, "modes": ""}, "card0-HDMI-A-2": {"status": "disconnected", "edid": null, "modes": ""}, "card0-HDMI-A-3": {"status": "disconnected", "edid": null, "modes": ""}}, "usb": {"1-5": "046d:c31c USB Keyboard", "usb1": "1d6b:0002 xHCI Host Controller", "usb2": "1d6b:0003 xHCI Host Controller"}, "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 6.2831, "wall": "17:46:05", "event": "connector_status", "connector": "card0-DP-2", "from": "disconnected", "to": "connected", "edid_retained": false, "modes_retained": null}
+{"t": 7.425, "wall": "17:46:06", "event": "connector_status", "connector": "card0-DP-1", "from": "disconnected", "to": "connected", "edid_retained": false, "modes_retained": false}
+{"t": 7.4251, "wall": "17:46:06", "event": "connector_detail", "connector": "card0-DP-2", "edid_from": "7fd5a774c32e32eb", "edid_to": "7fd5a774c32e32eb", "modes_changed": true}
+{"t": 7.4251, "wall": "17:46:06", "event": "usb_add", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 8.5866, "wall": "17:46:07", "event": "usb_add", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 8.5867, "wall": "17:46:07", "event": "usb_add", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 8.5867, "wall": "17:46:07", "event": "usb_add", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 8.5868, "wall": "17:46:07", "event": "usb_add", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 10.1755, "wall": "17:46:09", "event": "usb_add", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 10.1758, "wall": "17:46:09", "event": "usb_add", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 10.1759, "wall": "17:46:09", "event": "usb_add", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 10.1759, "wall": "17:46:09", "event": "usb_add", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 10.176, "wall": "17:46:09", "event": "usb_add", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 10.2474, "wall": "17:46:09", "event": "usb_add", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 10.2475, "wall": "17:46:09", "event": "usb_add", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 10.2476, "wall": "17:46:09", "event": "usb_add", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 10.2476, "wall": "17:46:09", "event": "usb_add", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 10.2476, "wall": "17:46:09", "event": "usb_add", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 10.2477, "wall": "17:46:09", "event": "usb_add", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 10.469, "wall": "17:46:09", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 12.3165, "wall": "17:46:11", "event": "connector_status", "connector": "card0-DP-1", "from": "connected", "to": "disconnected"}
+{"t": 12.3167, "wall": "17:46:11", "event": "connector_status", "connector": "card0-DP-2", "from": "connected", "to": "disconnected"}
+{"t": 12.3168, "wall": "17:46:11", "event": "usb_remove", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 12.3169, "wall": "17:46:11", "event": "usb_remove", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 12.317, "wall": "17:46:11", "event": "usb_remove", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 12.3171, "wall": "17:46:11", "event": "usb_remove", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 12.3173, "wall": "17:46:11", "event": "usb_remove", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 12.3174, "wall": "17:46:11", "event": "usb_remove", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 12.3175, "wall": "17:46:11", "event": "usb_remove", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 12.3176, "wall": "17:46:11", "event": "usb_remove", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 12.3176, "wall": "17:46:11", "event": "usb_remove", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 12.3177, "wall": "17:46:11", "event": "usb_remove", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 12.3178, "wall": "17:46:11", "event": "usb_remove", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 12.3179, "wall": "17:46:11", "event": "usb_remove", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 12.318, "wall": "17:46:11", "event": "usb_remove", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 12.3181, "wall": "17:46:11", "event": "usb_remove", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 12.3181, "wall": "17:46:11", "event": "usb_remove", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 12.3182, "wall": "17:46:11", "event": "usb_remove", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 15.3832, "wall": "17:46:14", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 20.2554, "wall": "17:46:19", "event": "connector_status", "connector": "card0-DP-2", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": null}
+{"t": 21.6754, "wall": "17:46:20", "event": "connector_status", "connector": "card0-DP-1", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": true}
+{"t": 21.6756, "wall": "17:46:20", "event": "connector_detail", "connector": "card0-DP-2", "edid_from": "7fd5a774c32e32eb", "edid_to": "7fd5a774c32e32eb", "modes_changed": true}
+{"t": 21.6756, "wall": "17:46:20", "event": "usb_add", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 22.4361, "wall": "17:46:21", "event": "usb_add", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 22.4362, "wall": "17:46:21", "event": "usb_add", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 22.4363, "wall": "17:46:21", "event": "usb_add", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 22.4363, "wall": "17:46:21", "event": "usb_add", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 23.3846, "wall": "17:46:22", "event": "usb_add", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 23.3847, "wall": "17:46:22", "event": "usb_add", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 23.3847, "wall": "17:46:22", "event": "usb_add", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 23.3848, "wall": "17:46:22", "event": "usb_add", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 24.0776, "wall": "17:46:23", "event": "usb_add", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 24.0778, "wall": "17:46:23", "event": "usb_add", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 24.0778, "wall": "17:46:23", "event": "usb_add", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 24.0778, "wall": "17:46:23", "event": "usb_add", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 24.0779, "wall": "17:46:23", "event": "usb_add", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 24.1484, "wall": "17:46:23", "event": "usb_add", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 24.1485, "wall": "17:46:23", "event": "usb_add", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 24.7544, "wall": "17:46:24", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 28.7166, "wall": "17:46:28", "event": "usb_remove", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 28.7168, "wall": "17:46:28", "event": "usb_remove", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 28.7169, "wall": "17:46:28", "event": "usb_remove", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 28.717, "wall": "17:46:28", "event": "usb_remove", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 28.7171, "wall": "17:46:28", "event": "usb_remove", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 28.7173, "wall": "17:46:28", "event": "usb_remove", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 28.7174, "wall": "17:46:28", "event": "usb_remove", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 28.7175, "wall": "17:46:28", "event": "usb_remove", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 28.7177, "wall": "17:46:28", "event": "usb_remove", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 28.7178, "wall": "17:46:28", "event": "usb_remove", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 28.7179, "wall": "17:46:28", "event": "usb_remove", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 28.718, "wall": "17:46:28", "event": "usb_remove", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 28.7181, "wall": "17:46:28", "event": "usb_remove", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 28.7182, "wall": "17:46:28", "event": "usb_remove", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 28.7183, "wall": "17:46:28", "event": "usb_remove", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 28.7782, "wall": "17:46:28", "event": "connector_status", "connector": "card0-DP-1", "from": "connected", "to": "disconnected"}
+{"t": 28.7785, "wall": "17:46:28", "event": "connector_status", "connector": "card0-DP-2", "from": "connected", "to": "disconnected"}
+{"t": 28.7786, "wall": "17:46:28", "event": "usb_remove", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 31.8339, "wall": "17:46:31", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 36.1477, "wall": "17:46:35", "event": "connector_status", "connector": "card0-DP-2", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": null}
+{"t": 36.3197, "wall": "17:46:35", "event": "connector_status", "connector": "card0-DP-1", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": true}
+{"t": 36.3198, "wall": "17:46:35", "event": "connector_detail", "connector": "card0-DP-2", "edid_from": "7fd5a774c32e32eb", "edid_to": "7fd5a774c32e32eb", "modes_changed": true}
+{"t": 36.3198, "wall": "17:46:35", "event": "usb_add", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 38.3365, "wall": "17:46:37", "event": "usb_add", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 38.3367, "wall": "17:46:37", "event": "usb_add", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 38.3367, "wall": "17:46:37", "event": "usb_add", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 38.3368, "wall": "17:46:37", "event": "usb_add", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 39.3012, "wall": "17:46:38", "event": "usb_add", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 39.3014, "wall": "17:46:38", "event": "usb_add", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 39.3066, "wall": "17:46:38", "event": "usb_add", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 39.3066, "wall": "17:46:38", "event": "usb_add", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 39.9618, "wall": "17:46:39", "event": "usb_add", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 39.9619, "wall": "17:46:39", "event": "usb_add", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 39.962, "wall": "17:46:39", "event": "usb_add", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 39.962, "wall": "17:46:39", "event": "usb_add", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 39.962, "wall": "17:46:39", "event": "usb_add", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 39.982, "wall": "17:46:39", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 40.0497, "wall": "17:46:39", "event": "usb_add", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 40.0499, "wall": "17:46:39", "event": "usb_add", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 42.6885, "wall": "17:46:41", "event": "usb_remove", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 42.6888, "wall": "17:46:41", "event": "usb_remove", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 42.6889, "wall": "17:46:41", "event": "usb_remove", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 42.6889, "wall": "17:46:41", "event": "usb_remove", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 42.689, "wall": "17:46:41", "event": "usb_remove", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 42.6891, "wall": "17:46:41", "event": "usb_remove", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 42.6893, "wall": "17:46:41", "event": "usb_remove", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 42.6894, "wall": "17:46:41", "event": "usb_remove", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 42.6894, "wall": "17:46:41", "event": "usb_remove", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 42.6895, "wall": "17:46:41", "event": "usb_remove", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 42.6896, "wall": "17:46:41", "event": "usb_remove", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 42.6897, "wall": "17:46:41", "event": "usb_remove", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 42.6898, "wall": "17:46:41", "event": "usb_remove", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 42.6899, "wall": "17:46:41", "event": "usb_remove", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 42.6899, "wall": "17:46:41", "event": "usb_remove", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 42.7498, "wall": "17:46:42", "event": "connector_status", "connector": "card0-DP-1", "from": "connected", "to": "disconnected"}
+{"t": 42.7501, "wall": "17:46:42", "event": "connector_status", "connector": "card0-DP-2", "from": "connected", "to": "disconnected"}
+{"t": 42.7502, "wall": "17:46:42", "event": "usb_remove", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 45.8035, "wall": "17:46:45", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 48.3114, "wall": "17:46:47", "event": "connector_status", "connector": "card0-DP-2", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": null}
+{"t": 49.7418, "wall": "17:46:49", "event": "connector_status", "connector": "card0-DP-1", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": true}
+{"t": 49.7419, "wall": "17:46:49", "event": "connector_detail", "connector": "card0-DP-2", "edid_from": "7fd5a774c32e32eb", "edid_to": "7fd5a774c32e32eb", "modes_changed": true}
+{"t": 49.7419, "wall": "17:46:49", "event": "usb_add", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 50.5042, "wall": "17:46:49", "event": "usb_add", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 50.5043, "wall": "17:46:49", "event": "usb_add", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 50.5044, "wall": "17:46:49", "event": "usb_add", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 50.5044, "wall": "17:46:49", "event": "usb_add", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 51.4652, "wall": "17:46:50", "event": "usb_add", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 51.4653, "wall": "17:46:50", "event": "usb_add", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 51.4706, "wall": "17:46:50", "event": "usb_add", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 51.4707, "wall": "17:46:50", "event": "usb_add", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 52.1912, "wall": "17:46:51", "event": "usb_add", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 52.1913, "wall": "17:46:51", "event": "usb_add", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 52.1914, "wall": "17:46:51", "event": "usb_add", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 52.1914, "wall": "17:46:51", "event": "usb_add", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 52.1915, "wall": "17:46:51", "event": "usb_add", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 52.2611, "wall": "17:46:51", "event": "usb_add", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 52.2612, "wall": "17:46:51", "event": "usb_add", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 52.7928, "wall": "17:46:52", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 54.2484, "wall": "17:46:53", "event": "connector_status", "connector": "card0-DP-1", "from": "connected", "to": "disconnected"}
+{"t": 54.2487, "wall": "17:46:53", "event": "connector_status", "connector": "card0-DP-2", "from": "connected", "to": "disconnected"}
+{"t": 54.2488, "wall": "17:46:53", "event": "usb_remove", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 54.2489, "wall": "17:46:53", "event": "usb_remove", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 54.249, "wall": "17:46:53", "event": "usb_remove", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 54.2491, "wall": "17:46:53", "event": "usb_remove", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 54.2492, "wall": "17:46:53", "event": "usb_remove", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 54.2493, "wall": "17:46:53", "event": "usb_remove", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 54.2494, "wall": "17:46:53", "event": "usb_remove", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 54.2495, "wall": "17:46:53", "event": "usb_remove", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 54.2495, "wall": "17:46:53", "event": "usb_remove", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 54.2496, "wall": "17:46:53", "event": "usb_remove", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 54.2497, "wall": "17:46:53", "event": "usb_remove", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 54.2498, "wall": "17:46:53", "event": "usb_remove", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 54.2499, "wall": "17:46:53", "event": "usb_remove", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 54.25, "wall": "17:46:53", "event": "usb_remove", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 54.25, "wall": "17:46:53", "event": "usb_remove", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 54.2501, "wall": "17:46:53", "event": "usb_remove", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 57.2974, "wall": "17:46:56", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 60.6272, "wall": "17:46:59", "event": "connector_status", "connector": "card0-DP-2", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": null}
+{"t": 62.0469, "wall": "17:47:01", "event": "connector_status", "connector": "card0-DP-1", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": true}
+{"t": 62.047, "wall": "17:47:01", "event": "connector_detail", "connector": "card0-DP-2", "edid_from": "7fd5a774c32e32eb", "edid_to": "7fd5a774c32e32eb", "modes_changed": true}
+{"t": 62.0471, "wall": "17:47:01", "event": "usb_add", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 62.7932, "wall": "17:47:02", "event": "usb_add", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 62.7933, "wall": "17:47:02", "event": "usb_add", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 62.7934, "wall": "17:47:02", "event": "usb_add", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 62.7934, "wall": "17:47:02", "event": "usb_add", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 63.7615, "wall": "17:47:03", "event": "usb_add", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 63.7616, "wall": "17:47:03", "event": "usb_add", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 63.7616, "wall": "17:47:03", "event": "usb_add", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 63.7617, "wall": "17:47:03", "event": "usb_add", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 64.5118, "wall": "17:47:03", "event": "usb_add", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 64.512, "wall": "17:47:03", "event": "usb_add", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 64.512, "wall": "17:47:03", "event": "usb_add", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 64.5121, "wall": "17:47:03", "event": "usb_add", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 64.5121, "wall": "17:47:03", "event": "usb_add", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 64.5834, "wall": "17:47:03", "event": "usb_add", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 64.5836, "wall": "17:47:03", "event": "usb_add", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 65.1204, "wall": "17:47:04", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 67.7765, "wall": "17:47:07", "event": "usb_remove", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 67.7767, "wall": "17:47:07", "event": "usb_remove", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 67.7768, "wall": "17:47:07", "event": "usb_remove", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 67.7769, "wall": "17:47:07", "event": "usb_remove", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 67.777, "wall": "17:47:07", "event": "usb_remove", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 67.7771, "wall": "17:47:07", "event": "usb_remove", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 67.7772, "wall": "17:47:07", "event": "usb_remove", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 67.7773, "wall": "17:47:07", "event": "usb_remove", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 67.7774, "wall": "17:47:07", "event": "usb_remove", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 67.7774, "wall": "17:47:07", "event": "usb_remove", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 67.7775, "wall": "17:47:07", "event": "usb_remove", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 67.7776, "wall": "17:47:07", "event": "usb_remove", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 67.7777, "wall": "17:47:07", "event": "usb_remove", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 67.7778, "wall": "17:47:07", "event": "usb_remove", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 67.7778, "wall": "17:47:07", "event": "usb_remove", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 67.8378, "wall": "17:47:07", "event": "connector_status", "connector": "card0-DP-1", "from": "connected", "to": "disconnected"}
+{"t": 67.838, "wall": "17:47:07", "event": "connector_status", "connector": "card0-DP-2", "from": "connected", "to": "disconnected"}
+{"t": 67.8381, "wall": "17:47:07", "event": "usb_remove", "port": "1-3", "device": "05e3:0610"}
+{"t": 70.8928, "wall": "17:47:10", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 78.0436, "wall": "17:47:17", "event": "connector_status", "connector": "card0-DP-2", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": null}
+{"t": 79.4558, "wall": "17:47:18", "event": "connector_status", "connector": "card0-DP-1", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": true}
+{"t": 79.4559, "wall": "17:47:18", "event": "connector_detail", "connector": "card0-DP-2", "edid_from": "7fd5a774c32e32eb", "edid_to": "7fd5a774c32e32eb", "modes_changed": true}
+{"t": 79.456, "wall": "17:47:18", "event": "usb_add", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 80.2333, "wall": "17:47:19", "event": "usb_add", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 80.2335, "wall": "17:47:19", "event": "usb_add", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 80.2335, "wall": "17:47:19", "event": "usb_add", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 80.2336, "wall": "17:47:19", "event": "usb_add", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 81.9046, "wall": "17:47:21", "event": "usb_add", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 81.9049, "wall": "17:47:21", "event": "usb_add", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 81.9049, "wall": "17:47:21", "event": "usb_add", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 81.905, "wall": "17:47:21", "event": "usb_add", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 81.975, "wall": "17:47:21", "event": "usb_add", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 81.9751, "wall": "17:47:21", "event": "usb_add", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 81.9752, "wall": "17:47:21", "event": "usb_add", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 81.9752, "wall": "17:47:21", "event": "usb_add", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 81.9752, "wall": "17:47:21", "event": "usb_add", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 81.9753, "wall": "17:47:21", "event": "usb_add", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 81.9753, "wall": "17:47:21", "event": "usb_add", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 82.4966, "wall": "17:47:21", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 84.6005, "wall": "17:47:23", "event": "usb_remove", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 84.6007, "wall": "17:47:23", "event": "usb_remove", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 84.6074, "wall": "17:47:23", "event": "usb_remove", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 84.6077, "wall": "17:47:23", "event": "usb_remove", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 84.608, "wall": "17:47:23", "event": "usb_remove", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 84.6081, "wall": "17:47:23", "event": "usb_remove", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 84.6083, "wall": "17:47:23", "event": "usb_remove", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 84.6084, "wall": "17:47:23", "event": "usb_remove", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 84.6085, "wall": "17:47:23", "event": "usb_remove", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 84.6087, "wall": "17:47:23", "event": "usb_remove", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 84.6088, "wall": "17:47:23", "event": "usb_remove", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 84.6089, "wall": "17:47:23", "event": "usb_remove", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 84.6091, "wall": "17:47:23", "event": "usb_remove", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 84.6092, "wall": "17:47:23", "event": "usb_remove", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 84.6093, "wall": "17:47:23", "event": "usb_remove", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 84.6693, "wall": "17:47:23", "event": "connector_status", "connector": "card0-DP-1", "from": "connected", "to": "disconnected"}
+{"t": 84.6695, "wall": "17:47:23", "event": "connector_status", "connector": "card0-DP-2", "from": "connected", "to": "disconnected"}
+{"t": 84.6696, "wall": "17:47:23", "event": "usb_remove", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 87.7231, "wall": "17:47:27", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 93.7369, "wall": "17:47:33", "event": "connector_status", "connector": "card0-DP-2", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": null}
+{"t": 95.1694, "wall": "17:47:34", "event": "connector_status", "connector": "card0-DP-1", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": true}
+{"t": 95.1696, "wall": "17:47:34", "event": "connector_detail", "connector": "card0-DP-2", "edid_from": "7fd5a774c32e32eb", "edid_to": "7fd5a774c32e32eb", "modes_changed": true}
+{"t": 95.1696, "wall": "17:47:34", "event": "usb_add", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 95.9322, "wall": "17:47:35", "event": "usb_add", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 95.9323, "wall": "17:47:35", "event": "usb_add", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 95.9323, "wall": "17:47:35", "event": "usb_add", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 95.9324, "wall": "17:47:35", "event": "usb_add", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 96.8913, "wall": "17:47:36", "event": "usb_add", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 96.8914, "wall": "17:47:36", "event": "usb_add", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 96.8914, "wall": "17:47:36", "event": "usb_add", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 96.8915, "wall": "17:47:36", "event": "usb_add", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 97.5585, "wall": "17:47:36", "event": "usb_add", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 97.5586, "wall": "17:47:36", "event": "usb_add", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 97.5586, "wall": "17:47:36", "event": "usb_add", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 97.5587, "wall": "17:47:36", "event": "usb_add", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 97.5587, "wall": "17:47:36", "event": "usb_add", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 97.6306, "wall": "17:47:36", "event": "usb_add", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 97.6307, "wall": "17:47:36", "event": "usb_add", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 98.1739, "wall": "17:47:37", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 99.5765, "wall": "17:47:38", "event": "usb_remove", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 99.5767, "wall": "17:47:38", "event": "usb_remove", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 99.5768, "wall": "17:47:38", "event": "usb_remove", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 99.5769, "wall": "17:47:38", "event": "usb_remove", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 99.577, "wall": "17:47:38", "event": "usb_remove", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 99.5771, "wall": "17:47:38", "event": "usb_remove", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 99.5772, "wall": "17:47:38", "event": "usb_remove", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 99.5773, "wall": "17:47:38", "event": "usb_remove", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 99.5774, "wall": "17:47:38", "event": "usb_remove", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 99.5775, "wall": "17:47:38", "event": "usb_remove", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 99.5776, "wall": "17:47:38", "event": "usb_remove", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 99.5777, "wall": "17:47:38", "event": "usb_remove", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 99.5777, "wall": "17:47:38", "event": "usb_remove", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 99.5778, "wall": "17:47:38", "event": "usb_remove", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 99.5779, "wall": "17:47:38", "event": "usb_remove", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 99.6377, "wall": "17:47:38", "event": "connector_status", "connector": "card0-DP-1", "from": "connected", "to": "disconnected"}
+{"t": 99.638, "wall": "17:47:38", "event": "connector_status", "connector": "card0-DP-2", "from": "connected", "to": "disconnected"}
+{"t": 99.6381, "wall": "17:47:38", "event": "usb_remove", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 102.7014, "wall": "17:47:42", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 249.1236, "wall": "17:50:08", "event": "connector_status", "connector": "card0-DP-2", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": null}
+{"t": 249.3045, "wall": "17:50:08", "event": "connector_status", "connector": "card0-DP-1", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": true}
+{"t": 249.3046, "wall": "17:50:08", "event": "connector_detail", "connector": "card0-DP-2", "edid_from": "7fd5a774c32e32eb", "edid_to": "7fd5a774c32e32eb", "modes_changed": true}
+{"t": 249.3047, "wall": "17:50:08", "event": "usb_add", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 251.324, "wall": "17:50:10", "event": "usb_add", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 251.3242, "wall": "17:50:10", "event": "usb_add", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 251.3242, "wall": "17:50:10", "event": "usb_add", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 251.3243, "wall": "17:50:10", "event": "usb_add", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 252.2931, "wall": "17:50:11", "event": "usb_add", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 252.2932, "wall": "17:50:11", "event": "usb_add", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 252.2933, "wall": "17:50:11", "event": "usb_add", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 252.2933, "wall": "17:50:11", "event": "usb_add", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 252.9815, "wall": "17:50:12", "event": "usb_add", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 252.9816, "wall": "17:50:12", "event": "usb_add", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 252.9817, "wall": "17:50:12", "event": "usb_add", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 252.9817, "wall": "17:50:12", "event": "usb_add", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 252.9817, "wall": "17:50:12", "event": "usb_add", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 252.9872, "wall": "17:50:12", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 253.0569, "wall": "17:50:12", "event": "usb_add", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 253.0571, "wall": "17:50:12", "event": "usb_add", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 254.7485, "wall": "17:50:14", "event": "usb_remove", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 254.7488, "wall": "17:50:14", "event": "usb_remove", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 254.7489, "wall": "17:50:14", "event": "usb_remove", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 254.749, "wall": "17:50:14", "event": "usb_remove", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 254.749, "wall": "17:50:14", "event": "usb_remove", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 254.7491, "wall": "17:50:14", "event": "usb_remove", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 254.7492, "wall": "17:50:14", "event": "usb_remove", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 254.7493, "wall": "17:50:14", "event": "usb_remove", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 254.7494, "wall": "17:50:14", "event": "usb_remove", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 254.7495, "wall": "17:50:14", "event": "usb_remove", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 254.7496, "wall": "17:50:14", "event": "usb_remove", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 254.7497, "wall": "17:50:14", "event": "usb_remove", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 254.7497, "wall": "17:50:14", "event": "usb_remove", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 254.7498, "wall": "17:50:14", "event": "usb_remove", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 254.7499, "wall": "17:50:14", "event": "usb_remove", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 254.81, "wall": "17:50:14", "event": "connector_status", "connector": "card0-DP-1", "from": "connected", "to": "disconnected"}
+{"t": 254.8102, "wall": "17:50:14", "event": "connector_status", "connector": "card0-DP-2", "from": "connected", "to": "disconnected"}
+{"t": 254.8103, "wall": "17:50:14", "event": "usb_remove", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 257.8688, "wall": "17:50:17", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 262.9669, "wall": "17:50:22", "event": "connector_status", "connector": "card0-DP-1", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": true}
+{"t": 262.967, "wall": "17:50:22", "event": "connector_status", "connector": "card0-DP-2", "from": "disconnected", "to": "connected", "edid_retained": true, "modes_retained": true}
+{"t": 262.9671, "wall": "17:50:22", "event": "usb_add", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 263.7281, "wall": "17:50:23", "event": "usb_add", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 263.7282, "wall": "17:50:23", "event": "usb_add", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 263.7283, "wall": "17:50:23", "event": "usb_add", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 263.7283, "wall": "17:50:23", "event": "usb_add", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 264.6778, "wall": "17:50:23", "event": "usb_add", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 264.6779, "wall": "17:50:23", "event": "usb_add", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 264.678, "wall": "17:50:23", "event": "usb_add", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 264.678, "wall": "17:50:23", "event": "usb_add", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 265.3745, "wall": "17:50:24", "event": "usb_add", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 265.3754, "wall": "17:50:24", "event": "usb_add", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 265.3755, "wall": "17:50:24", "event": "usb_add", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 265.3772, "wall": "17:50:24", "event": "usb_add", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 265.3775, "wall": "17:50:24", "event": "usb_add", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 265.4449, "wall": "17:50:24", "event": "usb_add", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 265.445, "wall": "17:50:24", "event": "usb_add", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 265.9797, "wall": "17:50:25", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 268.0203, "wall": "17:50:27", "event": "connector_status", "connector": "card0-DP-1", "from": "connected", "to": "disconnected"}
+{"t": 268.0206, "wall": "17:50:27", "event": "connector_status", "connector": "card0-DP-2", "from": "connected", "to": "disconnected"}
+{"t": 268.0208, "wall": "17:50:27", "event": "usb_remove", "port": "1-3", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 268.0209, "wall": "17:50:27", "event": "usb_remove", "port": "1-3.1", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 268.0212, "wall": "17:50:27", "event": "usb_remove", "port": "1-3.1.1", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 268.0277, "wall": "17:50:27", "event": "usb_remove", "port": "1-3.1.1.3", "device": "0bda:1101 HID Device"}
+{"t": 268.0279, "wall": "17:50:27", "event": "usb_remove", "port": "1-3.1.3", "device": "0bda:5409 USB2.1 Hub"}
+{"t": 268.0282, "wall": "17:50:27", "event": "usb_remove", "port": "1-3.1.3.3", "device": "0bda:1101 HID Device"}
+{"t": 268.0283, "wall": "17:50:27", "event": "usb_remove", "port": "1-3.1.4", "device": "05e3:0610 USB2.1 Hub"}
+{"t": 268.0285, "wall": "17:50:27", "event": "usb_remove", "port": "1-3.1.4.1", "device": "05e3:0610 USB2.0 Hub"}
+{"t": 268.0287, "wall": "17:50:27", "event": "usb_remove", "port": "1-3.1.4.1.3", "device": "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"}
+{"t": 268.0287, "wall": "17:50:27", "event": "usb_remove", "port": "1-3.1.4.3", "device": "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"}
+{"t": 268.0288, "wall": "17:50:27", "event": "usb_remove", "port": "1-3.3", "device": "1532:054a Razer Leviathan V2 X"}
+{"t": 268.029, "wall": "17:50:27", "event": "usb_remove", "port": "2-1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 268.029, "wall": "17:50:27", "event": "usb_remove", "port": "2-1.1", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 268.0291, "wall": "17:50:27", "event": "usb_remove", "port": "2-1.1.1", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 268.0293, "wall": "17:50:27", "event": "usb_remove", "port": "2-1.1.3", "device": "0bda:0409 USB3.2 Hub"}
+{"t": 268.0294, "wall": "17:50:27", "event": "usb_remove", "port": "2-1.1.4", "device": "05e3:0626 USB3.1 Hub"}
+{"t": 271.0865, "wall": "17:50:30", "event": "layout", "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}
+{"t": 300.0218, "wall": "17:50:59", "event": "stop", "connectors": {"card0-DP-1": {"status": "disconnected", "edid": null, "modes": ""}, "card0-DP-2": {"status": "disconnected", "edid": null, "modes": ""}, "card0-DP-3": {"status": "disconnected", "edid": null, "modes": ""}, "card0-HDMI-A-1": {"status": "disconnected", "edid": null, "modes": ""}, "card0-HDMI-A-2": {"status": "disconnected", "edid": null, "modes": ""}, "card0-HDMI-A-3": {"status": "disconnected", "edid": null, "modes": ""}}, "usb": {"1-5": "046d:c31c USB Keyboard", "usb1": "1d6b:0002 xHCI Host Controller", "usb2": "1d6b:0003 xHCI Host Controller"}, "layout": {"unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"}}

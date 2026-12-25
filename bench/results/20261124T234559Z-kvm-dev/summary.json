@@ -1,0 +1,825 @@
+{
+  "duration_s": 300.0772,
+  "connectors": {
+    "card1-DP-2": {
+      "disconnects": 9,
+      "reconnects": 9,
+      "first_sightings": 0,
+      "disconnected_s": [
+        6.62,
+        9.131,
+        7.138,
+        6.482,
+        7.752,
+        7.063,
+        6.408,
+        6.159,
+        7.081
+      ],
+      "edid_retained": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "modes_retained": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "identity_populated_after_s": [],
+      "all_edids_retained": true,
+      "all_modes_retained": true
+    },
+    "card1-DP-1": {
+      "disconnects": 9,
+      "reconnects": 9,
+      "first_sightings": 0,
+      "disconnected_s": [
+        5.648,
+        7.931,
+        6.1,
+        5.548,
+        6.713,
+        6.096,
+        5.393,
+        5.137,
+        6.127
+      ],
+      "edid_retained": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "modes_retained": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "identity_populated_after_s": [],
+      "all_edids_retained": true,
+      "all_modes_retained": true
+    }
+  },
+  "connectors_without_changes": [
+    "card1-HDMI-A-1",
+    "card1-HDMI-A-2"
+  ],
+  "arrivals": [
+    {
+      "t": 12.0248,
+      "other_displays_after_s": [
+        0.057
+      ],
+      "devices_after_s": {
+        "0bda:1101 HID Device": 2.094,
+        "1532:054a Razer Leviathan V2 X": 2.094,
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse": 3.586,
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard": 3.586
+      }
+    },
+    {
+      "t": 28.4091,
+      "other_displays_after_s": [
+        0.145
+      ],
+      "devices_after_s": {
+        "0bda:1101 HID Device": 2.062,
+        "1532:054a Razer Leviathan V2 X": 2.062,
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse": 3.617,
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard": 3.617
+      }
+    },
+    {
+      "t": 42.4493,
+      "other_displays_after_s": [
+        0.055
+      ],
+      "devices_after_s": {
+        "0bda:1101 HID Device": 2.007,
+        "1532:054a Razer Leviathan V2 X": 2.007,
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse": 3.568,
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard": 3.568
+      }
+    },
+    {
+      "t": 53.9404,
+      "other_displays_after_s": [
+        0.053
+      ],
+      "devices_after_s": {
+        "0bda:1101 HID Device": 2.1,
+        "1532:054a Razer Leviathan V2 X": 2.1,
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse": 3.609,
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard": 3.609
+      }
+    },
+    {
+      "t": 67.4909,
+      "other_displays_after_s": [
+        0.054
+      ],
+      "devices_after_s": {
+        "0bda:1101 HID Device": 1.989,
+        "1532:054a Razer Leviathan V2 X": 1.989,
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse": 3.547,
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard": 3.547
+      }
+    },
+    {
+      "t": 84.2499,
+      "other_displays_after_s": [
+        0.055
+      ],
+      "devices_after_s": {
+        "0bda:1101 HID Device": 2.127,
+        "1532:054a Razer Leviathan V2 X": 2.127,
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse": 3.672,
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard": 3.672
+      }
+    },
+    {
+      "t": 99.2903,
+      "other_displays_after_s": [
+        0.111
+      ],
+      "devices_after_s": {
+        "0bda:1101 HID Device": 2.159,
+        "1532:054a Razer Leviathan V2 X": 2.159,
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse": 3.712,
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard": 3.713
+      }
+    },
+    {
+      "t": 254.429,
+      "other_displays_after_s": [
+        0.115
+      ],
+      "devices_after_s": {
+        "0bda:1101 HID Device": 2.03,
+        "1532:054a Razer Leviathan V2 X": 2.03,
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse": 4.328,
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard": 4.328
+      }
+    },
+    {
+      "t": 267.74,
+      "other_displays_after_s": [
+        0.054
+      ],
+      "devices_after_s": {
+        "0bda:1101 HID Device": 2.096,
+        "1532:054a Razer Leviathan V2 X": 2.096,
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse": 3.657,
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard": 3.657
+      }
+    }
+  ],
+  "arrival_medians_s": {
+    "other_displays": 0.055,
+    "0bda:1101 HID Device": 2.094,
+    "1532:054a Razer Leviathan V2 X": 2.094,
+    "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard": 3.617,
+    "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse": 3.617
+  },
+  "departures": [
+    {
+      "t": 5.462,
+      "usb_removed_after_s": 0.915
+    },
+    {
+      "t": 19.4225,
+      "usb_removed_after_s": 1.003
+    },
+    {
+      "t": 35.3668,
+      "usb_removed_after_s": 0.93
+    },
+    {
+      "t": 47.5118,
+      "usb_removed_after_s": 0.881
+    },
+    {
+      "t": 59.7928,
+      "usb_removed_after_s": 0.985
+    },
+    {
+      "t": 77.2418,
+      "usb_removed_after_s": 0.912
+    },
+    {
+      "t": 92.9926,
+      "usb_removed_after_s": 0.905
+    },
+    {
+      "t": 248.3852,
+      "usb_removed_after_s": 0.907
+    },
+    {
+      "t": 260.7124,
+      "usb_removed_after_s": 0.901
+    }
+  ],
+  "usb_episodes": [
+    {
+      "first": 6.377,
+      "last": 6.43,
+      "removed": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0610 USB2.1 Hub"
+      ],
+      "added": []
+    },
+    {
+      "first": 12.025,
+      "last": 12.025,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub"
+      ]
+    },
+    {
+      "first": 14.119,
+      "last": 14.119,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub"
+      ]
+    },
+    {
+      "first": 15.527,
+      "last": 15.611,
+      "removed": [],
+      "added": [
+        "0bda:5409 USB2.1 Hub",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub"
+      ]
+    },
+    {
+      "first": 20.425,
+      "last": 20.479,
+      "removed": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0610 USB2.1 Hub"
+      ],
+      "added": []
+    },
+    {
+      "first": 28.409,
+      "last": 28.409,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub"
+      ]
+    },
+    {
+      "first": 30.471,
+      "last": 30.471,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub"
+      ]
+    },
+    {
+      "first": 31.942,
+      "last": 32.026,
+      "removed": [],
+      "added": [
+        "0bda:5409 USB2.1 Hub",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub"
+      ]
+    },
+    {
+      "first": 36.296,
+      "last": 36.349,
+      "removed": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0610 USB2.1 Hub"
+      ],
+      "added": []
+    },
+    {
+      "first": 42.45,
+      "last": 42.45,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub"
+      ]
+    },
+    {
+      "first": 44.456,
+      "last": 44.456,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub"
+      ]
+    },
+    {
+      "first": 45.933,
+      "last": 46.017,
+      "removed": [],
+      "added": [
+        "0bda:5409 USB2.1 Hub",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub"
+      ]
+    },
+    {
+      "first": 48.392,
+      "last": 48.445,
+      "removed": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0610 USB2.1 Hub"
+      ],
+      "added": []
+    },
+    {
+      "first": 53.941,
+      "last": 53.941,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub"
+      ]
+    },
+    {
+      "first": 56.04,
+      "last": 57.549,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.0 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"
+      ]
+    },
+    {
+      "first": 60.778,
+      "last": 60.831,
+      "removed": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0610 USB2.1 Hub"
+      ],
+      "added": []
+    },
+    {
+      "first": 67.491,
+      "last": 67.491,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub"
+      ]
+    },
+    {
+      "first": 69.48,
+      "last": 69.48,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub"
+      ]
+    },
+    {
+      "first": 70.952,
+      "last": 71.038,
+      "removed": [],
+      "added": [
+        "0bda:5409 USB2.1 Hub",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub"
+      ]
+    },
+    {
+      "first": 78.154,
+      "last": 78.207,
+      "removed": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0610 USB2.1 Hub"
+      ],
+      "added": []
+    },
+    {
+      "first": 84.25,
+      "last": 84.25,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub"
+      ]
+    },
+    {
+      "first": 86.377,
+      "last": 86.377,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub"
+      ]
+    },
+    {
+      "first": 87.837,
+      "last": 87.922,
+      "removed": [],
+      "added": [
+        "0bda:5409 USB2.1 Hub",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub"
+      ]
+    },
+    {
+      "first": 93.898,
+      "last": 93.951,
+      "removed": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0610 USB2.1 Hub"
+      ],
+      "added": []
+    },
+    {
+      "first": 99.29,
+      "last": 99.29,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub"
+      ]
+    },
+    {
+      "first": 101.449,
+      "last": 103.003,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.0 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard"
+      ]
+    },
+    {
+      "first": 249.292,
+      "last": 249.346,
+      "removed": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0610 USB2.1 Hub"
+      ],
+      "added": []
+    },
+    {
+      "first": 254.429,
+      "last": 254.429,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub"
+      ]
+    },
+    {
+      "first": 256.459,
+      "last": 256.459,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub"
+      ]
+    },
+    {
+      "first": 258.671,
+      "last": 258.757,
+      "removed": [],
+      "added": [
+        "0bda:5409 USB2.1 Hub",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub"
+      ]
+    },
+    {
+      "first": 261.613,
+      "last": 261.667,
+      "removed": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "05e3:0610 USB2.1 Hub"
+      ],
+      "added": []
+    },
+    {
+      "first": 267.74,
+      "last": 267.74,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub"
+      ]
+    },
+    {
+      "first": 269.836,
+      "last": 269.836,
+      "removed": [],
+      "added": [
+        "05e3:0610 USB2.1 Hub",
+        "0bda:5409 USB2.1 Hub",
+        "0bda:1101 HID Device",
+        "1532:054a Razer Leviathan V2 X",
+        "05e3:0626 USB3.1 Hub"
+      ]
+    },
+    {
+      "first": 271.312,
+      "last": 271.397,
+      "removed": [],
+      "added": [
+        "0bda:5409 USB2.1 Hub",
+        "05e3:0610 USB2.1 Hub",
+        "05e3:0626 USB3.1 Hub",
+        "0bda:1101 HID Device",
+        "05e3:0610 USB2.0 Hub",
+        "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse",
+        "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+        "0bda:0409 USB3.2 Hub",
+        "0bda:0409 USB3.2 Hub",
+        "05e3:0626 USB3.1 Hub"
+      ]
+    }
+  ],
+  "usb_devices_detached_at_least_once": [
+    "05e3:0610 USB2.0 Hub",
+    "05e3:0610 USB2.1 Hub",
+    "05e3:0626 USB3.1 Hub",
+    "0bda:0409 USB3.2 Hub",
+    "0bda:1101 HID Device",
+    "0bda:5409 USB2.1 Hub",
+    "1532:054a Razer Leviathan V2 X",
+    "1b1c:1b49 CORSAIR K70 RGB MK.2 Mechanical Gaming Keyboard",
+    "1b1c:1b5c CORSAIR NIGHTSWORD RGB Gaming Mouse"
+  ],
+  "layout_snapshots": 20,
+  "distinct_layouts": [
+    {
+      "source": "kscreen-doctor",
+      "outputs": [
+        {
+          "connector": "DP-2",
+          "enabled": true,
+          "width": 2560,
+          "height": 1440,
+          "refresh_hz": 119.998,
+          "position": [
+            0,
+            0
+          ],
+          "scale": 1,
+          "rotation": 1,
+          "primary": false
+        },
+        {
+          "connector": "DP-1",
+          "enabled": true,
+          "width": 2560,
+          "height": 1440,
+          "refresh_hz": 119.998,
+          "position": [
+            2560,
+            0
+          ],
+          "scale": 1,
+          "rotation": 1,
+          "primary": true
+        }
+      ]
+    },
+    {
+      "unknown": "no kscreen-doctor/xrandr access from this environment; run from a terminal inside the graphical session"
+    }
+  ],
+  "final_layout_matches_initial": true
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=Farpoint: use a newer Farpoint installed over SSH instead of the firmware's
+# Before the desktop starts: the menu entry and the chooser come from whichever Farpoint wins.
+DefaultDependencies=no
+After=local-fs.target systemd-tmpfiles-setup.service
+Before=display-manager.service lightdm.service
+ConditionPathExists=/var/lib/farstation/farpoint-release/farpoint-bundle.json
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/farpoint/farpoint-release
+
+[Install]
+WantedBy=multi-user.target

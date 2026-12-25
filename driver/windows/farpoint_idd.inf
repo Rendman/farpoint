@@ -1,0 +1,71 @@
+; farpoint-idd: Farpoint virtual displays (Indirect Display driver, UMDF 2 / IddCx).
+; The device is a root-enumerated software device (hardware ID Root\FarpointIdd) created by the installer.
+; DriverVer and the UMDF version are filled in at build time (stampinf).
+
+[Version]
+PnpLockdown=1
+Signature="$Windows NT$"
+ClassGUID={4D36E968-E325-11CE-BFC1-08002BE10318}
+Class=Display
+ClassVer=2.0
+Provider=%ManufacturerName%
+CatalogFile=farpoint_idd.cat
+DriverVer=
+
+[Manufacturer]
+%ManufacturerName%=Standard,NT$ARCH$.10.0...19041
+
+[Standard.NT$ARCH$.10.0...19041]
+%DeviceName%=FarpointIdd_Install, Root\FarpointIdd
+
+[SourceDisksFiles]
+farpoint_idd.dll=1
+
+[SourceDisksNames]
+1=%DiskName%
+
+[DestinationDirs]
+FarpointIdd_Files=13
+
+[FarpointIdd_Files]
+farpoint_idd.dll
+
+[FarpointIdd_Install.NT]
+CopyFiles=FarpointIdd_Files
+
+[FarpointIdd_Install.NT.hw]
+AddReg=FarpointIdd_HardwareSettings
+
+[FarpointIdd_HardwareSettings]
+HKR,,"UpperFilters",%REG_MULTI_SZ%,"IndirectKmd"
+HKR,"WUDF","DeviceGroupId",%REG_SZ%,"FarpointIddGroup"
+; Only SYSTEM and Administrators may open the device (its control interface).
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)"
+
+[FarpointIdd_Install.NT.Services]
+AddService=WUDFRd,0x000001fa,WUDFRD_ServiceInstall
+
+[WUDFRD_ServiceInstall]
+DisplayName=%WudfRdDisplayName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\WUDFRd.sys
+
+[FarpointIdd_Install.NT.Wdf]
+UmdfService=FarpointIdd,FarpointIdd_UmdfService
+UmdfServiceOrder=FarpointIdd
+UmdfKernelModeClientPolicy=AllowKernelModeClients
+
+[FarpointIdd_UmdfService]
+UmdfLibraryVersion=$UMDFVERSION$
+ServiceBinary=%13%\farpoint_idd.dll
+UmdfExtensions=IddCx0102
+
+[Strings]
+ManufacturerName="Farpoint"
+DeviceName="Farpoint virtual display"
+DiskName="Farpoint virtual display driver"
+WudfRdDisplayName="Windows Driver Foundation - User-mode Driver Framework Reflector"
+REG_MULTI_SZ=0x00010000
+REG_SZ=0x00000000

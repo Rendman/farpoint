@@ -1,0 +1,60 @@
+{
+  "stored_fps": 29.97457499063808,
+  "taps": [
+    {
+      "audio_frame": 4.23,
+      "snr": 2.1,
+      "tap": 1
+    },
+    {
+      "audio_frame": 390.72,
+      "snr": 20.7,
+      "tap": 2
+    },
+    {
+      "audio_frame": 631.68,
+      "snr": 23.6,
+      "tap": 3
+    },
+    {
+      "audio_frame": 896.81,
+      "snr": 21.9,
+      "tap": 4
+    },
+    {
+      "audio_frame": 1161.01,
+      "snr": 47.2,
+      "tap": 5
+    },
+    {
+      "audio_frame": 1410.69,
+      "snr": 42.1,
+      "tap": 6
+    },
+    {
+      "audio_frame": 1693.2,
+      "snr": 48.8,
+      "tap": 7
+    },
+    {
+      "audio_frame": 1721.89,
+      "snr": 5.4,
+      "tap": 8
+    },
+    {
+      "audio_frame": 1752.37,
+      "snr": 3.8,
+      "tap": 9
+    },
+    {
+      "audio_frame": 1853.9,
+      "snr": 11.2,
+      "tap": 10
+    },
+    {
+      "audio_frame": 2288.47,
+      "snr": 21.4,
+      "tap": 11
+    }
+  ]
+}

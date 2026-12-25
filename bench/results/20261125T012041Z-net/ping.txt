@@ -1,0 +1,5 @@
+PING FARSTATION-ADDRESS (FARSTATION-ADDRESS) 56(84) bytes of data.
+
+--- FARSTATION-ADDRESS ping statistics ---
+100 packets transmitted, 100 received, 0% packet loss, time 20579ms
+rtt min/avg/max/mdev = 0.097/0.852/0.975/0.116 ms

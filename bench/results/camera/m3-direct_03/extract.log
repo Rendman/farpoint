@@ -1,0 +1,6 @@
+[rawvideo @ 0x55e66c1b4e80] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 3296 >= 3296
+[rawvideo @ 0x5615cb0a3e80] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 3296 >= 3296
+[rawvideo @ 0x55dd68b70e80] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 3296 >= 3296
+anchoring to the refresh clock's position (reference frame 3559, clock left/bottom (78, 1039))
+7118 frames, 20 patch onsets, levels {'dark': 30.3, 'lit': 252.9, 'threshold': 85.9}, shake dx 0..38 dy 0..0
+wrote m3-direct_03/analysis.json, m3-direct_03/latency.csv (press frames from the click sound; NOT yet corrected for the phone's audio/video offset (see the sync command)), m3-direct_03/frames.csv

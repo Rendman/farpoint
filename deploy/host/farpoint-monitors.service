@@ -1,0 +1,20 @@
+[Unit]
+Description=Farpoint: virtual monitors at boot, in the last Farstation layout
+# Before the login screen, so the desktop starts with monitors (a workstation without monitors of its
+# own: apps such as Steam can't create windows on a desktop without any). farpoint-host takes them over
+# when it starts, and removes them while a real monitor is connected.
+Before=display-manager.service
+After=systemd-modules-load.service
+ConditionPathExists=/var/lib/farpoint/monitors
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/farpoint/host.conf
+ExecStartPre=/usr/bin/modprobe farpoint_drm
+# Waits a moment for the GPU's own connectors, so a real monitor wins.
+ExecStartPre=-/usr/bin/udevadm settle --timeout=5
+ExecStart=/usr/local/bin/farpoint-host $FARPOINT_HOST_ARGS --restore-monitors
+SyslogIdentifier=farpoint-host
+
+[Install]
+WantedBy=graphical.target

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run by udev when usbip-host takes a USB device (70-farpoint-usbip.rules). Outside a Farpoint session
+# the device goes back to its own driver: unbind, then (still present) rebind, which is safe right
+# after usbip-host bound it. (Never unload usbip-host or "del" entries: see client/usb_forward.h.)
+id=$1
+case "$id" in *[!0-9.-]*|"") exit 0 ;; esac
+systemctl list-units --state=active --plain --no-legend 'farpoint-client@*' 2>/dev/null | grep -q . && exit 0
+stub=/sys/bus/usb/drivers/usbip-host
+[ -e "$stub/$id" ] || exit 0
+echo "$id" > "$stub/unbind" 2>/dev/null
+[ -e "/sys/bus/usb/devices/$id" ] && echo "$id" > "$stub/rebind" 2>/dev/null
+logger -t farpoint-usb-guard "gave $id back to its own driver (no Farpoint session)"
+exit 0

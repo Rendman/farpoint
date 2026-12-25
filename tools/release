@@ -1,0 +1,287 @@
+#!/usr/bin/env bash
+# Builds every Farpoint and FarStation package from the committed checkouts into one directory.
+#
+#   tools/release                       everything, into ~/Downloads/farpoint-release-YYYY-MM-DD
+#   tools/release --only deb,rpm        just some parts
+#   tools/release --skip windows        all but some parts
+#   tools/release --out DIR --allow-dirty
+#   tools/release --allow-untested-firmware   ship FarStation images even if their QEMU boot test fails
+#
+# Parts (in this order; the FarStation images build in the background meanwhile):
+#   client      Farstation's farpoint-client (Debian 13 container) and the Farstation bundle
+#   farstation  FarStation images: farstation-installer.img, farstation-update.img and the development pair
+#               (sudo, once at the start; ~/Projects/farstation or --farstation DIR)
+#   arch        Arch package (makepkg)
+#   deb         Debian 13 and Ubuntu 26.04 packages (containers)
+#   rpm         Fedora package (container)
+#   windows     Windows installer (the Windows build guest, with the EWDK attached for the drivers)
+#
+# Unattended: sudo asks once at the start (without a terminal it reads the password from standard
+# input: `tools/release < file` or a pipe). The development image needs the farpoint-dev SSH password
+# as a SHA-512 crypt hash in ~/.config/farpoint/dev-ssh-password.hash (--dev-password-hash FILE); run
+# once from a terminal, the script asks for the password and saves its hash there. Without it the
+# development images are skipped.
+#
+# Needs: docker (the user in group docker), makepkg, qemu/KVM and the provisioned Windows build guest
+# (tools/winguest), the EWDK ISO (--ewdk, default ~/Downloads/EWDK_28000.iso), both repositories
+# committed (versions are 0.2.<commits>; --allow-dirty builds anyway).
+set -uo pipefail
+
+ROOT=$(cd -- "$(dirname -- "$(realpath -- "$0")")/.." && pwd)
+FS=$(realpath -m -- "$ROOT/../farstation")
+OUT=$HOME/Downloads/farpoint-release-$(date +%F)
+EWDK=$HOME/Downloads/EWDK_28000.iso
+HASH=$HOME/.config/farpoint/dev-ssh-password.hash
+ALL=(client farstation arch deb rpm windows)
+PARTS=("${ALL[@]}")
+ALLOW_DIRTY=0
+DEB_IMAGES=(debian:13 ubuntu:26.04)
+RPM_IMAGES=(fedora:latest)
+CLIENT_IMAGE=debian:13
+
+die() { echo "release: $*" >&2; exit 1; }
+usage() { sed -n '2,/^set -uo/p' "$0" | sed '$d; s/^# \{0,1\}//'; exit "${1:-0}"; }
+want() { local p; for p in "${PARTS[@]}"; do [[ $p == "$1" ]] && return 0; done; return 1; }
+split() { tr ',' ' ' <<<"$1"; }
+
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        --out) OUT=$(realpath -m -- "${2:?}"); shift 2 ;;
+        --only) read -ra PARTS <<<"$(split "${2:?}")"; shift 2 ;;
+        --skip) skip=" $(split "${2:?}") "; PARTS=(); for p in "${ALL[@]}"; do [[ $skip == *" $p "* ]] || PARTS+=("$p"); done; shift 2 ;;
+        --farstation) FS=$(realpath -m -- "${2:?}"); shift 2 ;;
+        --ewdk) EWDK=$(realpath -m -- "${2:?}"); shift 2 ;;
+        --dev-password-hash) HASH=$(realpath -m -- "${2:?}"); shift 2 ;;
+        --allow-dirty) ALLOW_DIRTY=1; shift ;;
+        --allow-untested-firmware) UNTESTED_FIRMWARE=1; shift ;;
+        -h|--help) usage ;;
+        *) echo "unknown argument: $1" >&2; usage 2 ;;
+    esac
+done
+for p in "${PARTS[@]}"; do [[ " ${ALL[*]} " == *" $p "* ]] || die "unknown part: $p (parts: ${ALL[*]})"; done
+[[ $(id -u) != 0 ]] || die "run as your own user, not root (sudo is used only for the FarStation images)"
+
+# ---- checks -------------------------------------------------------------------------------------------
+clean() { [[ -z $(git -C "$1" status --porcelain) ]]; }
+clean "$ROOT" || [[ $ALLOW_DIRTY == 1 ]] || die "uncommitted changes in $ROOT (commit, or --allow-dirty)"
+VER=0.2.$(git -C "$ROOT" rev-list --count HEAD)
+COMMIT=$(git -C "$ROOT" rev-parse --short HEAD)
+if want farstation; then
+    [[ -x $FS/build ]] || die "FarStation checkout not found: $FS (--farstation DIR)"
+    clean "$FS" || [[ $ALLOW_DIRTY == 1 ]] || die "uncommitted changes in $FS (commit, or --allow-dirty)"
+    FSVER=0.2.$(git -C "$FS" rev-list --count HEAD)
+    FSCOMMIT=$(git -C "$FS" rev-parse --short HEAD)
+fi
+if want client || want deb || want rpm; then
+    docker info >/dev/null 2>&1 || die "docker is not usable (is the daemon running and are you in group docker?)"
+fi
+if want arch; then command -v makepkg >/dev/null || die "makepkg not found (Arch)"; fi
+if want windows; then [[ -f $EWDK ]] || die "EWDK ISO not found: $EWDK (--ewdk ISO)"; fi
+[[ -r /dev/kvm && -w /dev/kvm ]] || ! want windows || die "/dev/kvm is not usable: the Windows build guest needs KVM"
+
+STAGE=$OUT.partial
+LOG=$STAGE/logs
+{ rm -rf "$STAGE" && mkdir -p "$LOG"; } || die "cannot create $STAGE"
+FAILED=()
+echo "Farpoint $VER ($COMMIT)${FSVER:+, FarStation $FSVER ($FSCOMMIT)} -> $OUT"
+
+# ---- sudo and the FarStation images (background) ---------------------------------------------------------
+FS_PID=
+DEV_HASH=
+if want farstation; then
+    if [[ ! -f $HASH && -t 0 ]]; then
+        echo "The development image needs the farpoint-dev SSH password (only its hash is kept, in $HASH)."
+        read -rsp 'farpoint-dev SSH password (empty: no development image): ' pw; echo
+        if [[ -n $pw ]]; then
+            read -rsp 'again: ' pw2; echo
+            [[ $pw == "$pw2" ]] || die "passwords differ"
+            [[ ${#pw} -ge 12 ]] || die "use at least 12 characters"
+            (umask 077; mkdir -p "$(dirname "$HASH")"; openssl passwd -6 -stdin <<<"$pw" >"$HASH") || die "cannot save $HASH"
+        fi
+        unset pw pw2
+    fi
+    if [[ -f $HASH ]]; then DEV_HASH=$HASH; else echo "   (no $HASH: the development images are skipped)"; fi
+    if [[ -t 0 ]]; then sudo -v || die "sudo failed"; else sudo -S -p '' -v || die "sudo failed (password on standard input)"; fi
+fi
+exec </dev/null
+READY=$STAGE/.bundle-ready ABORT=$STAGE/.abort
+trap 'touch "$ABORT" 2>/dev/null' EXIT
+if want farstation; then
+    # Started right after sudo -v by this shell itself: without a terminal, sudo's cached authentication
+    # holds only for processes of the same parent. It waits until the client part has made the bundle.
+    # The log stays the user's file (SC2024 is the point); the script is single-quoted on purpose (SC2016).
+    # shellcheck disable=SC2016,SC2024
+    sudo -n env FS="$FS" DEV_HASH="$DEV_HASH" READY="$READY" ABORT="$ABORT" \
+        FARPOINT_BUNDLE="$ROOT/build/farstation-bundle/farpoint-farstation.tar" bash -c '
+        for _ in $(seq 10800); do
+            [ -e "$READY" ] && break
+            [ -e "$ABORT" ] && { echo "stopped: the Farpoint bundle was not built"; exit 3; }
+            sleep 1
+        done
+        [ -e "$READY" ] || { echo "timed out waiting for the Farpoint bundle"; exit 4; }
+        cd "$FS" || exit 5
+        echo "== farstation-installer.img, farstation-update.img"
+        ./build || exit 6
+        if [ -n "$DEV_HASH" ]; then
+            echo "== farstation-dev-installer.img, farstation-dev-update.img"
+            ./build --development --password-hash "$DEV_HASH" || exit 7
+        else
+            echo "development images skipped (no password hash)"
+        fi' >"$LOG/farstation.log" 2>&1 &
+    FS_PID=$!
+fi
+
+# ---- parts -------------------------------------------------------------------------------------------------
+step() {  # step NAME FUNCTION: runs it with its output in logs/NAME.log
+    local name=$1 start=$SECONDS
+    printf '== %-12s' "$name"
+    if "$2" >>"$LOG/$name.log" 2>&1; then
+        echo "ok ($((SECONDS - start)) s)"
+    else
+        echo "FAILED after $((SECONDS - start)) s: $LOG/$name.log"
+        FAILED+=("$name")
+        return 1
+    fi
+}
+
+build_image() {  # build_image BASE TAG: a local image with the build dependencies (cached by docker)
+    local deps
+    case $1 in
+        debian:*|ubuntu:*) deps='RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends g++ make pkg-config dpkg-dev ca-certificates libavcodec-dev libavutil-dev libswscale-dev libva-dev libdrm-dev libpipewire-0.3-dev libopus-dev libssl-dev libfreetype-dev libzstd-dev && rm -rf /var/lib/apt/lists/*' ;;
+        fedora:*) deps='RUN dnf -y install gcc-c++ make pkgconf-pkg-config rpm-build libavcodec-free-devel libavutil-free-devel libswscale-free-devel libva-devel libdrm-devel pipewire-devel opus-devel openssl-devel freetype-devel libzstd-devel && dnf clean all' ;;
+        *) echo "no recipe for $1"; return 1 ;;
+    esac
+    printf 'FROM %s\n%s\n' "$1" "$deps" | docker build -q -t "$2" - >/dev/null
+}
+
+in_container() {  # in_container BASE KIND OUTDIR
+    local tag=farpoint-build:${1//[:.]/-}
+    echo "-- $1: $2"
+    build_image "$1" "$tag" || return 1
+    mkdir -p "$3"
+    docker run --rm -e OWNER="$(id -u):$(id -g)" -v "$ROOT:/src:ro" -v "$3:/out" "$tag" \
+        sh /src/packaging/linux/build-in-container.sh "$2" "$VER"
+}
+
+part_client() {
+    in_container "$CLIENT_IMAGE" client "$STAGE/.client" || return 1
+    install -Dm755 "$STAGE/.client/farpoint-client" "$ROOT/build/m2/farpoint-client"
+    sha256sum "$ROOT/build/m2/farpoint-client"
+    local out bver
+    out=$(sh "$ROOT/deploy/farstation/make-bundle") || { echo "$out"; return 1; }
+    echo "$out"
+    bver=$(sed -n 's/.*(\(.*\))$/\1/p' <<<"$out" | tail -1)   # "... farpoint-farstation.tar  (0.1.71)"
+    [[ -n $bver ]] || return 1
+    cp "$ROOT/build/farstation-bundle/farpoint-farstation.tar" "$STAGE/farpoint-farstation-$bver.tar" || return 1
+    touch "$READY"
+}
+
+part_arch() {
+    (cd "$ROOT/packaging/arch" && makepkg -f --noconfirm)
+    local rc=$?
+    git -C "$ROOT" checkout -q packaging/arch/PKGBUILD   # makepkg rewrites pkgver
+    [[ $rc == 0 ]] || return 1
+    cp "$ROOT/packaging/arch/farpoint-host-$VER-1-x86_64.pkg.tar.zst" "$STAGE/"
+}
+
+part_deb() { local i; for i in "${DEB_IMAGES[@]}"; do in_container "$i" deb "$STAGE" || return 1; done; }
+part_rpm() { local i; for i in "${RPM_IMAGES[@]}"; do in_container "$i" rpm "$STAGE" || return 1; done; }
+
+part_windows() {
+    local wg=(python3 "$ROOT/tools/winguest/winguest.py") was_running=0 rc=0 s
+    "${wg[@]}" status | grep -q running && was_running=1
+    # The EWDK must be attached as a DVD, which only happens at start.
+    [[ $was_running == 0 ]] || "${wg[@]}" down
+    "${wg[@]}" up --dvd "$EWDK" || return 1
+    for s in build cam-build driver-build installer; do
+        echo "-- $s"
+        "${wg[@]}" "$s" || { rc=1; break; }
+    done
+    [[ $was_running == 1 ]] || "${wg[@]}" down
+    [[ $rc == 0 ]] || return 1
+    cp "$ROOT/build/windows-installer/Farpoint-Host-Setup-$VER.exe" "$STAGE/"
+}
+
+if want client; then step client part_client || touch "$ABORT"
+elif want farstation; then touch "$READY"   # the FarStation images use the bundle as it is
+fi
+for p in arch deb rpm windows; do
+    if want "$p"; then step "$p" "part_$p"; fi
+done
+
+if [[ -n $FS_PID ]]; then
+    printf '== %-12s' farstation
+    start=$SECONDS
+    if wait "$FS_PID"; then
+        echo "ok (waited $((SECONDS - start)) s)"
+        # Release gate: the update image boots in QEMU, 3 normal boots, and 0.1.30's kind of settings bug
+        # (a persisted folder missing from the image) must reach safe mode by itself. A failure withholds every
+        # FarStation image (farstation tests/qemu_boot_counter.py; serial logs in ~/.cache/farstation-boot-counter).
+        printf '== %-12s' boot-test
+        start=$SECONDS
+        if python3 -u "$FS/tests/qemu_boot_counter.py" "$FS/dist/farstation-update.img" \
+                --only normal_boots,settings_bug_reaches_safe_mode >"$LOG/farstation-boot-test.log" 2>&1; then
+            FS_TESTED=1
+            echo "ok ($((SECONDS - start)) s)"
+        elif [[ -n ${UNTESTED_FIRMWARE:-} ]]; then
+            FS_TESTED=1
+            echo "FAILED, shipped anyway (--allow-untested-firmware): $LOG/farstation-boot-test.log"
+        else
+            echo "FAILED: $LOG/farstation-boot-test.log (FarStation images withheld)"
+            FAILED+=(farstation-boot-test)
+        fi
+        if [[ -n ${FS_TESTED:-} ]]; then
+            for f in farstation-installer.img farstation-update.img farstation-dev-installer.img farstation-dev-update.img; do
+                [[ ! -f $FS/dist/$f ]] || [[ $f == *dev* && -z $DEV_HASH ]] || cp --reflink=auto "$FS/dist/$f" "$STAGE/"
+            done
+        fi
+    else
+        echo "FAILED: $LOG/farstation.log"
+        FAILED+=(farstation)
+    fi
+fi
+
+# ---- collect -----------------------------------------------------------------------------------------------
+rm -rf "$STAGE/.client" "$READY" "$ABORT"
+trap - EXIT
+describe() {
+    case $1 in
+        Farpoint-Host-Setup-*.exe) echo "Windows host (Windows 11 x64) | run it as administrator; it guides through Virtual Audio Cable" ;;
+        farpoint-host-*.pkg.tar.zst) echo "Linux host: Arch, CachyOS | \`sudo pacman -U $1\`" ;;
+        farpoint-host_*~deb*.deb) v=${1#*~deb}; echo "Linux host: Debian ${v%%_*} | \`sudo apt install ./$1\`" ;;
+        farpoint-host_*~ubuntu*.deb) v=${1#*~ubuntu}; echo "Linux host: Ubuntu ${v%%_*} | \`sudo apt install ./$1\`" ;;
+        farpoint-host-*.rpm) echo "Linux host: Fedora | \`sudo dnf install ./$1\` (H.264 encoding on AMD needs RPM Fusion's mesa-va-drivers-freeworld)" ;;
+        farpoint-farstation-*.tar) echo "Farstation: Farpoint client and chooser | in the firmware below; on a running Farstation: unpack, \`sudo sh install.sh\`" ;;
+        farstation-installer.img) echo "a new FarStation device | write to a USB stick (4 GB+), boot it (UEFI, Secure Boot off), Install FarStation" ;;
+        farstation-update.img) echo "FarStation firmware update (devices on FarStation 0.1.26 or later) | Settings > Firmware Update" ;;
+        farstation-dev-installer.img) echo "a new FarStation device, development image (SSH) | as farstation-installer.img" ;;
+        farstation-dev-update.img) echo "FarStation firmware update, development image | as farstation-update.img" ;;
+        *) echo " | " ;;
+    esac
+}
+(
+    cd "$STAGE" || exit 1
+    files=$(find . -maxdepth 1 -type f ! -name '*.md' ! -name SHA256SUMS -printf '%f\n' | sort)
+    {
+        echo "# Farpoint $VER${FSVER:+ and FarStation $FSVER} ($(date '+%Y-%m-%d %H:%M'))"
+        echo
+        echo "Farpoint commit $COMMIT${FSCOMMIT:+, FarStation commit $FSCOMMIT}. Built by \`tools/release\`; build logs in \`logs/\`."
+        echo
+        echo "| File | For | Install |"
+        echo "|---|---|---|"
+        for f in $files; do echo "| \`$f\` | $(describe "$f") |"; done
+        if [[ ${#FAILED[@]} -gt 0 ]]; then echo; echo "**Failed:** ${FAILED[*]} (see logs/)."; fi
+        echo
+        echo "Checksums: \`sha256sum -c SHA256SUMS\`."
+    } >README.md
+    # shellcheck disable=SC2086
+    sha256sum $files >SHA256SUMS
+)
+rm -rf "$OUT" && mv "$STAGE" "$OUT"
+echo
+sed 's/^[0-9a-f]* */   /' "$OUT/SHA256SUMS"
+if [[ ${#FAILED[@]} -gt 0 ]]; then
+    echo "release: FAILED: ${FAILED[*]} (logs in $OUT/logs)" >&2
+    exit 1
+fi
+echo "Done: $OUT"

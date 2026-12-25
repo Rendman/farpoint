@@ -1,0 +1,24 @@
+// Farpoint: the listed users (filled in by install.sh) and members of group "farpoint", at the local
+// active desktop, may start and stop the Farstation session services, one per machine (farpoint-client@ADDRESS)
+// without a password. Users are listed by name because polkit checks the calling process's groups,
+// and a desktop session started before the group existed (every boot, on Farstation's immutable
+// firmware) does not carry it.
+var farpointSessionUsers = [@USERS@];
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" &&
+        /^farpoint-client(@[^\/]+)?\.service$/.test(action.lookup("unit") || "") &&
+        ["start", "stop", "restart"].indexOf(action.lookup("verb")) >= 0 &&
+        subject.local && subject.active &&
+        (farpointSessionUsers.indexOf(subject.user) >= 0 || subject.isInGroup("farpoint"))) {
+        return polkit.Result.YES;
+    }
+});
+// The machine chooser changes Farstation's list of paired machines through this helper (root).
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.policykit.exec" &&
+        action.lookup("program") == "/usr/local/lib/farpoint/farpoint-hosts" &&
+        subject.local && subject.active &&
+        (farpointSessionUsers.indexOf(subject.user) >= 0 || subject.isInGroup("farpoint"))) {
+        return polkit.Result.YES;
+    }
+});

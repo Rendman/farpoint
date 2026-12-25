@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1060" viewBox="0 0 1640 1060" font-family="DejaVu Sans, Verdana, sans-serif"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#28252a"/></marker><marker id="arrow-l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#75557d"/></marker></defs><rect width="1640" height="1060" fill="#ffffff"/>
+<text x="30" y="44" font-size="26" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Linux host: how the virtual monitors work (farpoint-drm)</text>
+<text x="30" y="70" font-size="14" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">Tested with KDE Plasma on Wayland and an AMD Radeon GPU. The desktop thinks it has two real monitors; farpoint-drm hands each finished frame to farpoint-host, which streams it to Farstation.</text>
+<rect x="20" y="90" width="1290" height="360" rx="10" fill="#f6f3ee" stroke="#d9d4cc"/>
+<text x="32" y="112" font-size="13" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">USER SPACE</text>
+<rect x="20" y="465" width="1290" height="345" rx="10" fill="#eef0f6" stroke="#d9d4cc"/>
+<text x="32" y="487" font-size="13" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">KERNEL</text>
+<rect x="20" y="825" width="1290" height="220" rx="10" fill="#f1f5ee" stroke="#d9d4cc"/>
+<text x="32" y="847" font-size="13" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">HARDWARE</text>
+<rect x="1330" y="90" width="290" height="955" rx="10" fill="#f8eef0" stroke="#d9d4cc"/>
+<text x="1342" y="112" font-size="13" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">FARSTATION (office)</text>
+<rect x="45" y="130" width="190" height="110" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="55" y="151" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Apps and games</text>
+<text x="55" y="170" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">draw their windows</text>
+<text x="55" y="187" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">(Wayland clients)</text>
+<rect x="270" y="120" width="400" height="310" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="280" y="141" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">KWin (Wayland compositor)</text>
+<text x="280" y="160" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Sees two ordinary monitors, Virtual-1 and</text>
+<text x="280" y="177" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Virtual-2, named and sized like Farstation's</text>
+<text x="280" y="194" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">own monitors (e.g. AW2725DM, 2560×1440</text>
+<text x="280" y="211" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">@ 59.951 Hz), so it restores their layout</text>
+<text x="280" y="228" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">and window positions.</text>
+<text x="280" y="245" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve"></text>
+<text x="280" y="262" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Composes the desktop on the GPU (through</text>
+<text x="280" y="279" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">amdgpu), copies each frame into a farpoint</text>
+<text x="280" y="296" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">buffer (a linear "dumb" buffer in system</text>
+<text x="280" y="313" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">memory) and page-flips it onto the virtual</text>
+<text x="280" y="330" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">output, then waits for vblank: exactly as</text>
+<text x="280" y="347" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">with a real monitor.</text>
+<rect x="700" y="120" width="590" height="310" rx="7" fill="#ffffff" stroke="#75557d" stroke-width="2"/>
+<rect x="700" y="120" width="590" height="28" rx="7" fill="#A47DAB"/><rect x="700" y="140" width="590" height="8" fill="#A47DAB"/>
+<text x="710" y="139" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-host (systemd service, root)</text>
+<text x="710" y="166" font-size="12" fill="#75557d" font-weight="bold" text-anchor="start" xml:space="preserve">Frame path</text>
+<text x="710" y="183" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">poll() on /dev/farpoint-ctl, then GET_FRAME: a dma-buf fd of the frame</text>
+<text x="710" y="200" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">import it into VA-API (cached: the same buffers come back every few frames)</text>
+<text x="710" y="217" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">GPU video processor converts RGB → NV12, VCN encodes H.264</text>
+<text x="710" y="234" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">RELEASE the frame; encrypt (AES-GCM); send over UDP</text>
+<text x="710" y="251" font-size="12" fill="#75557d" font-weight="bold" text-anchor="start" xml:space="preserve">Control</text>
+<text x="710" y="268" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">SET_CONNECTED: plug a virtual monitor in or out (hotplug)</text>
+<text x="710" y="285" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">SET_IDENTITY + SET_MODE: the client monitor's EDID name and mode</text>
+<text x="710" y="302" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">ADJUST_PHASE: phase lock, from Farstation's timing reports</text>
+<text x="710" y="319" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">farpoint-monitors.service connects the monitors at boot; they stay</text>
+<text x="710" y="336" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">between sessions in the last layout, until a real monitor is plugged in.</text>
+<rect x="45" y="505" width="950" height="285" rx="7" fill="#ffffff" stroke="#75557d" stroke-width="2"/>
+<rect x="45" y="505" width="950" height="28" rx="7" fill="#A47DAB"/><rect x="45" y="525" width="950" height="8" fill="#A47DAB"/>
+<text x="55" y="524" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-drm  (kernel module; a "faux" DRM device: /dev/dri/card1)</text>
+<rect x="60" y="548" width="290" height="225" rx="7" fill="#efe6f1" stroke="#9a9298" stroke-width="1.2"/>
+<text x="70" y="566" font-size="12" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Output 0  (Virtual-1)</text>
+<text x="70" y="582" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">connector: EDID identity</text>
+<text x="70" y="597" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  (the client monitor's)</text>
+<text x="70" y="612" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">CRTC + primary plane:</text>
+<text x="70" y="627" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  KWin's page flips land here</text>
+<text x="70" y="642" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">vblank timer: an hrtimer at</text>
+<text x="70" y="657" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  the client monitor's refresh,</text>
+<text x="70" y="672" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  moved by ADJUST_PHASE</text>
+<text x="70" y="687" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  (≤ 0.5 ms per frame)</text>
+<text x="70" y="702" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">frame slot: the newest commit;</text>
+<text x="70" y="717" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  an older undelivered one is</text>
+<text x="70" y="732" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  replaced: KWin never waits</text>
+<rect x="365" y="548" width="290" height="225" rx="7" fill="#efe6f1" stroke="#9a9298" stroke-width="1.2"/>
+<text x="375" y="566" font-size="12" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Output 1  (Virtual-2)</text>
+<text x="375" y="582" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">connector: EDID identity</text>
+<text x="375" y="597" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  (the client monitor's)</text>
+<text x="375" y="612" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">CRTC + primary plane:</text>
+<text x="375" y="627" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  KWin's page flips land here</text>
+<text x="375" y="642" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">vblank timer: an hrtimer at</text>
+<text x="375" y="657" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  the client monitor's refresh,</text>
+<text x="375" y="672" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  moved by ADJUST_PHASE</text>
+<text x="375" y="687" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  (≤ 0.5 ms per frame)</text>
+<text x="375" y="702" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">frame slot: the newest commit;</text>
+<text x="375" y="717" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  an older undelivered one is</text>
+<text x="375" y="732" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  replaced: KWin never waits</text>
+<rect x="670" y="548" width="310" height="225" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="680" y="566" font-size="12" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">/dev/farpoint-ctl  (ioctls)</text>
+<text x="680" y="582" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">INFO           outputs, counters</text>
+<text x="680" y="597" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">SET_CONNECTED  hotplug</text>
+<text x="680" y="612" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">SET_MODE /</text>
+<text x="680" y="627" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">  SET_TIMING   the mode</text>
+<text x="680" y="642" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">SET_IDENTITY   EDID name, serial</text>
+<text x="680" y="657" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">GET_FRAME      dma-buf fd</text>
+<text x="680" y="672" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">RELEASE        buffer back</text>
+<text x="680" y="687" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">ADJUST_PHASE   move the vblank</text>
+<text x="680" y="702" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">when the host opens it, each</text>
+<text x="680" y="717" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">output's current frame is offered</text>
+<rect x="1025" y="505" width="265" height="285" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="1035" y="526" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">amdgpu (card0)</text>
+<text x="1035" y="545" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">driver of the real GPU:</text>
+<text x="1035" y="562" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">rendering for KWin,</text>
+<text x="1035" y="579" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">VA-API (video processor,</text>
+<text x="1035" y="596" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">encoder) for the host</text>
+<text x="1035" y="613" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve"></text>
+<text x="1035" y="630" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Real monitor outputs</text>
+<text x="1035" y="647" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">(DP, HDMI): nothing</text>
+<text x="1035" y="664" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">connected (headless)</text>
+<rect x="45" y="865" width="960" height="160" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="55" y="886" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">AMD Radeon GPU (can be the only GPU)</text>
+<rect x="65" y="900" width="290" height="105" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="75" y="918" font-size="12" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">3D engine</text>
+<text x="75" y="934" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">KWin composes</text>
+<text x="75" y="949" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">the desktop</text>
+<rect x="380" y="900" width="290" height="105" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="390" y="918" font-size="12" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Video processor</text>
+<text x="390" y="934" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">RGB → NV12</text>
+<text x="390" y="949" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">(host, VA-API)</text>
+<rect x="695" y="900" width="290" height="105" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="705" y="918" font-size="12" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">VCN encoder</text>
+<text x="705" y="934" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">H.264 (host,</text>
+<text x="705" y="949" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">h264_vaapi)</text>
+<rect x="1035" y="885" width="255" height="125" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="1045" y="906" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Ethernet (1 Gb/s)</text>
+<text x="1045" y="925" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">to the office switch</text>
+<text x="1045" y="942" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">video, audio, USB, input</text>
+<rect x="1350" y="130" width="250" height="280" rx="7" fill="#ffffff" stroke="#75557d" stroke-width="2"/>
+<rect x="1350" y="130" width="250" height="28" rx="7" fill="#A47DAB"/><rect x="1350" y="150" width="250" height="8" fill="#A47DAB"/>
+<text x="1360" y="149" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="start" xml:space="preserve">farpoint-client</text>
+<text x="1360" y="176" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">receives the stream,</text>
+<text x="1360" y="193" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">decodes (VA-API) and</text>
+<text x="1360" y="210" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">page-flips each frame</text>
+<text x="1360" y="227" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">onto the real monitor</text>
+<text x="1360" y="244" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">just before its refresh</text>
+<text x="1360" y="261" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve"></text>
+<text x="1360" y="278" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">reports how early or</text>
+<text x="1360" y="295" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">late frames arrive</text>
+<text x="1360" y="312" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">(PHASE) every second</text>
+<rect x="1350" y="440" width="250" height="110" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="1360" y="461" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Real monitors</text>
+<text x="1360" y="480" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">the monitors on</text>
+<text x="1360" y="497" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Farstation's desk</text>
+<rect x="1350" y="580" width="250" height="160" rx="7" fill="#ffffff" stroke="#9a9298" stroke-width="1.2"/>
+<text x="1360" y="601" font-size="14" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Back to the host</text>
+<text x="1360" y="620" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">keyboard and mouse</text>
+<text x="1360" y="637" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">microphone, webcam</text>
+<text x="1360" y="654" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">remote USB devices</text>
+<text x="1360" y="671" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">(into uinput, PipeWire,</text>
+<text x="1360" y="688" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">v4l2loopback, USB/IP)</text>
+<path d="M235,185 L268,185" fill="none" stroke="#28252a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M330,432 L330,546" fill="none" stroke="#75557d" stroke-width="2.4" marker-end="url(#arrow-l)"/>
+<text x="342" y="470" font-size="12" fill="#75557d" font-weight="normal" text-anchor="start" xml:space="preserve">atomic commit</text>
+<text x="342" y="485" font-size="12" fill="#75557d" font-weight="normal" text-anchor="start" xml:space="preserve">(farpoint buffer)</text>
+<circle cx="318" cy="455" r="11" fill="#75557d"/>
+<text x="318" y="459.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">1</text>
+<path d="M600,546 L600,432" fill="none" stroke="#28252a" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="588" y="470" font-size="12" fill="#28252a" font-weight="normal" text-anchor="end" xml:space="preserve">vblank /</text>
+<text x="588" y="485" font-size="12" fill="#28252a" font-weight="normal" text-anchor="end" xml:space="preserve">flip done</text>
+<path d="M760,432 L760,546" fill="none" stroke="#28252a" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="772" y="492" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">ioctls</text>
+<path d="M900,546 L900,432" fill="none" stroke="#75557d" stroke-width="2.4" marker-end="url(#arrow-l)"/>
+<text x="888" y="470" font-size="12" fill="#75557d" font-weight="normal" text-anchor="end" xml:space="preserve">GET_FRAME →</text>
+<text x="888" y="485" font-size="12" fill="#75557d" font-weight="normal" text-anchor="end" xml:space="preserve">dma-buf fd</text>
+<circle cx="912" cy="455" r="11" fill="#75557d"/>
+<text x="912" y="459.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">2</text>
+<path d="M1150,432 L1150,503" fill="none" stroke="#75557d" stroke-width="2.4" marker-end="url(#arrow-l)"/>
+<text x="1162" y="472" font-size="12" fill="#75557d" font-weight="normal" text-anchor="start" xml:space="preserve">VA-API</text>
+<circle cx="1138" cy="455" r="11" fill="#75557d"/>
+<text x="1138" y="459.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">3</text>
+<path d="M1060,792 L1060,845 L840,845 L840,898" fill="none" stroke="#75557d" stroke-width="2.4" marker-end="url(#arrow-l)"/>
+<text x="1072" y="832" font-size="12" fill="#75557d" font-weight="normal" text-anchor="start" xml:space="preserve">convert + encode</text>
+<path d="M1290,300 L1316,300 L1316,870 L1200,870 L1200,883" fill="none" stroke="#75557d" stroke-width="2.4" marker-end="url(#arrow-l)"/>
+<path d="M1290,960 L1348,960 L1348,412" fill="none" stroke="#75557d" stroke-width="2.4" marker-end="url(#arrow-l)"/>
+<text x="1354" y="990" font-size="12" fill="#75557d" font-weight="normal" text-anchor="start" xml:space="preserve">UDP</text>
+<text x="1354" y="1005" font-size="12" fill="#75557d" font-weight="normal" text-anchor="start" xml:space="preserve">H.264</text>
+<circle cx="1320" cy="940" r="11" fill="#75557d"/>
+<text x="1320" y="944.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">4</text>
+<path d="M1475,410 L1475,438" fill="none" stroke="#28252a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M1600,300 L1612,300 L1612,1032 L1160,1032 L1160,1012" fill="none" stroke="#28252a" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="1605" y="1052" font-size="12" fill="#28252a" font-weight="normal" text-anchor="end" xml:space="preserve">PHASE reports, input, audio, USB</text>
+<circle cx="1361" cy="778" r="11" fill="#75557d"/>
+<text x="1361" y="782.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">1</text>
+<text x="1380" y="782" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">KWin flips a frame</text>
+<circle cx="1361" cy="800" r="11" fill="#75557d"/>
+<text x="1361" y="804.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">2</text>
+<text x="1380" y="804" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">host takes it (dma-buf)</text>
+<circle cx="1361" cy="822" r="11" fill="#75557d"/>
+<text x="1361" y="826.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">3</text>
+<text x="1380" y="826" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">GPU converts + encodes</text>
+<circle cx="1361" cy="844" r="11" fill="#75557d"/>
+<text x="1361" y="848.5" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" xml:space="preserve">4</text>
+<text x="1380" y="848" font-size="12.5" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">sent to Farstation</text>
+<text x="1350" y="885" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">Typical: ~16–19 ms from</text>
+<text x="1350" y="901" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">KWin's commit to the screen.</text></svg>

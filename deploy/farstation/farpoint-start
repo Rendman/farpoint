@@ -1,0 +1,56 @@
+#!/bin/sh
+# farpoint-start [ADDRESS]: starts a session with that machine (farpoint-client@ADDRESS.service; default
+# FARPOINT_HOST from /etc/farpoint/client.conf) and reports problems as a desktop notification. Used
+# by the machine chooser. Runs as the desktop user; a polkit rule lets group "farpoint" start the
+# service without a password. Any other machine's session ends first (one session at a time).
+notify() {
+    # A notification if the desktop has a notification service, else a small dialog (Farstation's
+    # appliance desktop has none), else stderr.
+    if command -v notify-send >/dev/null 2>&1 && notify-send -a Farpoint -i farpoint "Farpoint" "$1" 2>/dev/null; then
+        return
+    fi
+    if python3 - "$1" 2>/dev/null <<'PY'
+import sys
+import gi
+gi.require_version('Gtk', '3.0')
+from gi.repository import Gtk
+dialog = Gtk.MessageDialog(message_type=Gtk.MessageType.INFO, buttons=Gtk.ButtonsType.OK, text='Farpoint')
+dialog.format_secondary_text(sys.argv[1])
+dialog.set_keep_above(True)
+dialog.run()
+PY
+    then
+        return
+    fi
+    echo "Farpoint: $1" >&2
+}
+
+HOST=${1:-$(sed -n 's/^FARPOINT_HOST=//p' /etc/farpoint/client.conf 2>/dev/null)}
+[ -n "$HOST" ] || { notify "Which machine? Choose one in Farpoint."; exit 2; }
+unit="farpoint-client@$(systemd-escape "$HOST").service"
+
+if systemctl is-active --quiet "$unit"; then
+    notify "A session with $HOST is already running. Press Ctrl+Alt+F2 to return to it."
+    exit 0
+fi
+for other in $(systemctl list-units --state=active --plain --no-legend 'farpoint-client@*' | awk '{print $1}'); do
+    systemctl stop "$other" 2>/dev/null || true
+done
+if ! out=$(systemctl start "$unit" 2>&1); then
+    notify "Could not start the session: $out"
+    exit 1
+fi
+id=$(systemctl show -p InvocationID --value "$unit")
+
+# Wait until this session is running or has failed (up to 20 s: monitors + connection).
+i=0
+while [ "$i" -lt 100 ]; do
+    line=$(cat /run/farpoint/status 2>/dev/null)
+    case "$line" in
+    "$id running"* | "$id waking"* | "$id ended"*) exit 0 ;;
+    "$id error: "*) notify "${line#"$id error: "}"; exit 1 ;;
+    esac
+    i=$((i + 1))
+    sleep 0.2
+done
+systemctl is-active --quiet "$unit" || notify "The session did not start (see /var/log/farpoint)."

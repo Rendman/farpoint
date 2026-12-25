@@ -1,0 +1,36 @@
+[Unit]
+Description=Farpoint host: virtual monitors streamed to Farstation
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=-/etc/farpoint/host.conf
+# Load farpoint-drm (outputs start disconnected: /etc/modprobe.d/farpoint-drm.conf). "+" runs it
+# outside the sandbox below.
+ExecStartPre=+/usr/bin/modprobe farpoint_drm
+# Virtual USB ports for Farstation's devices (remote USB).
+ExecStartPre=-+/usr/bin/modprobe vhci-hcd
+# Virtual camera for Farstation's webcam (created per session through v4l2loopback's control device).
+ExecStartPre=-+/usr/bin/modprobe v4l2loopback devices=0
+# Events go to the journal; every line, the per-second stats too, to compressed daily files in
+# /var/log/farpoint (host-*.jsonl.zst, 30 days; read them with zstdcat).
+ExecStart=/usr/local/bin/farpoint-host --log-dir /var/log/farpoint $FARPOINT_HOST_ARGS
+# The recovery console port (--console-port in host.conf) back to normal however the host ended, a
+# crash included: the desktop then moves onto it. Without the setting it does nothing.
+ExecStopPost=-+/usr/local/bin/farpoint-host --release-console $FARPOINT_HOST_ARGS
+Restart=on-failure
+RestartSec=3
+SyslogIdentifier=farpoint-host
+# Root for /dev/farpoint-ctl, /dev/uinput and the render node. /run/user stays visible (read-only)
+# for the desktop user's PipeWire socket: session audio.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+LogsDirectory=farpoint
+# Host key, pairing code and paired clients (/var/lib/farpoint, root only).
+StateDirectory=farpoint
+StateDirectoryMode=0700
+
+[Install]
+WantedBy=multi-user.target

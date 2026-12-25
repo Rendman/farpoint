@@ -1,0 +1,14 @@
+# After the dkms hook (70-dkms-install) has built farpoint-drm: report the kernels it is built for, and
+# (re)start farpoint-host if enabled.
+# A running session drops for a few seconds and Farstation reconnects.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/bin/farpoint-host
+Target = usr/src/farpoint-drm-*/dkms.conf
+
+[Action]
+Description = Checking farpoint-drm and restarting farpoint-host...
+When = PostTransaction
+Exec = /bin/sh -c '/usr/bin/farpoint-host-setup --driver; systemctl is-enabled --quiet farpoint-host.service && systemctl restart farpoint-host.service || true'

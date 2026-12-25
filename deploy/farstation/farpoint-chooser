@@ -1,0 +1,723 @@
+#!/usr/bin/python3 -I
+"""Farpoint machine chooser: the "Farpoint" menu entry on Farstation.
+
+One icon per paired machine, with whether it's available (discovery on the LAN). Double-click (or
+Connect) starts a session with it, waking it first if it's off; Ctrl+Alt+Shift+Esc in the session ends it
+and comes back here. Add Machine pairs a new one with its pairing code (shown on the machine by
+`sudo farpoint-host --pair-code`). Laid out like the Omnissa Horizon client, in Farstation's theme.
+
+Changes to the machine list go through /usr/local/lib/farpoint/farpoint-hosts (root, via pkexec): the
+desktop session can't write Farpoint's state itself.
+"""
+import json
+import os
+import re
+import socket
+import subprocess
+import sys
+import threading
+import time
+
+import gi
+
+gi.require_version("Gtk", "3.0")
+from gi.repository import GLib, Gtk, Gdk  # noqa: E402
+
+APP_ID = "dev.farpoint.Chooser"
+PORT = int(os.environ.get("FARPOINT_PORT", "47100"))   # (env: tests)
+HELPER = "/usr/local/lib/farpoint/farpoint-hosts"
+SEEN_FOR = 7.0          # seconds a discovery answer counts
+MANIFEST = "/usr/local/lib/farpoint/farpoint-bundle.json"   # the installed bundle (install.sh)
+ABOUTBOX_DIR = "/usr/local/lib/farstation"                  # FarStation's about box (firmware)
+ICON = "/usr/share/icons/hicolor/scalable/apps/farpoint.svg"
+MAC_RE = re.compile(r"^([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$")
+STATUS_FILE = "/run/farpoint/status"   # "<invocation id> <state>", written by farpoint-session and the client
+
+CSS = b"""
+.machine-tile { padding: 12px 8px; }
+.machine-name { font-weight: bold; }
+.machine-status { font-size: smaller; opacity: 0.8; }
+.empty-hint { opacity: 0.7; }
+flowboxchild { border-radius: 0; }
+flowboxchild:hover { background-color: alpha(@theme_selected_bg_color, 0.18); }
+flowboxchild:selected { background-color: @theme_selected_bg_color; color: @theme_selected_fg_color; }
+"""
+
+
+def state_dir():
+    if os.environ.get("FARPOINT_STATE"):   # tests
+        return os.environ["FARPOINT_STATE"]
+    try:
+        with open("/etc/farpoint/client.conf") as f:
+            for line in f:
+                if line.startswith("FARPOINT_STATE="):
+                    return line.split("=", 1)[1].strip() or "/var/lib/farstation/farpoint"
+    except OSError:
+        pass
+    return "/var/lib/farstation/farpoint"
+
+
+def load_hosts():
+    hosts = []
+    try:
+        with open(os.path.join(state_dir(), "hosts")) as f:
+            for line in f:
+                if not line.strip() or line.startswith("#"):
+                    continue
+                parts = line.rstrip("\n").split(" ", 3)
+                if len(parts) < 3:
+                    continue
+                if len(parts) == 3:
+                    addr, key, mac, name = parts[0], parts[1], "-", parts[2]
+                elif MAC_RE.match(parts[2]) or parts[2] == "-":
+                    addr, key, mac, name = parts
+                else:
+                    addr, key, mac, name = parts[0], parts[1], "-", parts[2] + " " + parts[3]
+                hosts.append({"addr": addr, "key": key, "mac": mac, "name": name})
+    except OSError:
+        pass
+    return hosts
+
+
+def helper(*args, stdin=None):
+    """Runs farpoint-hosts as root; returns its JSON answer."""
+    try:
+        p = subprocess.run(["pkexec", HELPER, *args], input=stdin, capture_output=True, text=True, timeout=45)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return {"ok": False, "what": str(e)}
+    for line in reversed(p.stdout.splitlines()):
+        try:
+            return json.loads(line)
+        except ValueError:
+            continue
+    err = p.stderr.strip().splitlines()
+    return {"ok": False, "what": err[-1] if err else "not allowed (is this user set up for Farpoint?)"}
+
+
+def send_magic(mac):
+    payload = b"\xff" * 6 + bytes.fromhex(mac.replace(":", "")) * 16
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+        s.sendto(payload, ("255.255.255.255", 9))
+
+
+class Discovery(threading.Thread):
+    """Asks the LAN (and each paired address) who's there, every 3 s. found: key -> answer."""
+
+    def __init__(self, on_change):
+        super().__init__(daemon=True)
+        self.on_change = on_change
+        self.found = {}
+        self.seen = {}            # (key, address) -> last answer
+        self.lock = threading.Lock()
+        self.extra = []
+
+    def run(self):
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+        s.settimeout(0.3)
+        while True:
+            for dest in ["255.255.255.255"] + list(self.extra):
+                try:
+                    s.sendto(b"FARPOINT_DISCOVER v=2", (dest, PORT))
+                except OSError:
+                    pass
+            end = time.time() + 3
+            while time.time() < end:
+                try:
+                    data, (addr, _) = s.recvfrom(1024)
+                except socket.timeout:
+                    continue
+                except OSError:
+                    time.sleep(0.5)
+                    continue
+                fields = data.decode("utf-8", "replace").split()
+                if not fields or fields[0] != "FARPOINT_HOST":
+                    continue
+                kv = dict(f.split("=", 1) for f in fields[1:] if "=" in f)
+                if not re.match(r"^[0-9a-f]{64}$", kv.get("key", "")):
+                    continue
+                kv["addr"] = addr
+                kv["seen"] = time.time()
+                with self.lock:
+                    self.found[kv["key"]] = kv
+                    self.seen[(kv["key"], addr)] = kv["seen"]
+                GLib.idle_add(self.on_change)
+
+    def get(self, key):
+        with self.lock:
+            a = self.found.get(key)
+        return a if a and time.time() - a["seen"] < SEEN_FOR else None
+
+    def answers_at(self, key, addr):
+        with self.lock:
+            return time.time() - self.seen.get((key, addr), 0) < 2 * SEEN_FOR
+
+    def unpaired(self, paired_keys):
+        with self.lock:
+            return [a for k, a in self.found.items() if k not in paired_keys and time.time() - a["seen"] < SEEN_FOR]
+
+
+class AddDialog(Gtk.Dialog):
+    def __init__(self, parent, discovery, paired_keys):
+        super().__init__(title="Add Machine", transient_for=parent, modal=True)
+        self.discovery, self.paired_keys = discovery, paired_keys
+        self.set_default_size(460, -1)
+        self.add_button("Cancel", Gtk.ResponseType.CANCEL)
+        self.pair_button = self.add_button("Pair", Gtk.ResponseType.OK)
+        self.pair_button.set_sensitive(False)
+        box = self.get_content_area()
+        box.set_border_width(12)
+        box.set_spacing(8)
+
+        box.pack_start(Gtk.Label(label="Machines on the network", xalign=0), False, False, 0)
+        self.listbox = Gtk.ListBox()
+        self.listbox.set_selection_mode(Gtk.SelectionMode.SINGLE)
+        self.listbox.connect("row-selected", self.on_row)
+        frame = Gtk.Frame()
+        frame.add(self.listbox)
+        box.pack_start(frame, False, False, 0)
+
+        grid = Gtk.Grid(column_spacing=8, row_spacing=6)
+        grid.attach(Gtk.Label(label="Address", xalign=0), 0, 0, 1, 1)
+        self.address = Gtk.Entry(hexpand=True, placeholder_text="e.g. 192.168.1.10")
+        self.address.connect("changed", self.validate)
+        grid.attach(self.address, 1, 0, 1, 1)
+        grid.attach(Gtk.Label(label="Pairing code", xalign=0), 0, 1, 1, 1)
+        self.code = Gtk.Entry(hexpand=True, placeholder_text="XXXX-XXXX-XXXX-XXXX", activates_default=True)
+        self.code.connect("changed", self.validate)
+        grid.attach(self.code, 1, 1, 1, 1)
+        box.pack_start(grid, False, False, 4)
+        hint = Gtk.Label(xalign=0, wrap=True)
+        hint.set_markup("<small>Show the code on that machine with: <tt>sudo farpoint-host --pair-code</tt></small>")
+        box.pack_start(hint, False, False, 0)
+        self.error = Gtk.Label(xalign=0, wrap=True)
+        box.pack_start(self.error, False, False, 0)
+        self.spinner = Gtk.Spinner()
+        box.pack_start(self.spinner, False, False, 0)
+        self.set_default_response(Gtk.ResponseType.OK)
+        self.shown = None          # the machines listed now: rebuilt only when that changes
+        self.refreshing = False
+        self.refresh_list()
+        self.timer = GLib.timeout_add_seconds(2, self.refresh_list)
+        self.connect("destroy", lambda *_: GLib.source_remove(self.timer))
+        self.show_all()
+        self.spinner.hide()
+
+    def refresh_list(self):
+        found = sorted(self.discovery.unpaired(self.paired_keys), key=lambda a: a.get("name", ""))
+        listing = [(a.get("name", "?"), a["addr"]) for a in found]
+        if listing == self.shown:   # nothing new: leave the list (and the entries' focus) alone
+            return True
+        self.shown = listing
+        self.refreshing = True
+        selected = self.listbox.get_selected_row()
+        sel_addr = selected.addr if selected else None
+        for row in self.listbox.get_children():
+            self.listbox.remove(row)
+        if not found:
+            row = Gtk.ListBoxRow(selectable=False, activatable=False)
+            row.addr = None
+            row.add(Gtk.Label(label="Looking for machines... (or type an address below)", xalign=0, margin=6))
+            self.listbox.add(row)
+        for a in found:
+            row = Gtk.ListBoxRow()
+            row.addr = a["addr"]
+            row.add(Gtk.Label(label="%s   (%s)" % (a.get("name", "?"), a["addr"]), xalign=0, margin=6))
+            self.listbox.add(row)
+            if a["addr"] == sel_addr:
+                self.listbox.select_row(row)
+        self.listbox.show_all()
+        self.refreshing = False
+        return True
+
+    def on_row(self, _lb, row):
+        if self.refreshing:        # a refresh re-selecting the row: not the user
+            return
+        if row is not None and getattr(row, "addr", None):
+            self.address.set_text(row.addr)
+            self.code.grab_focus()
+
+    def validate(self, *_):
+        code = re.sub(r"[^0-9A-Za-z]", "", self.code.get_text())
+        self.pair_button.set_sensitive(bool(self.address.get_text().strip()) and len(code) == 16)
+
+    def pair(self, done):
+        addr = self.address.get_text().strip()
+        code = self.code.get_text().strip()
+        self.error.set_text("")
+        self.pair_button.set_sensitive(False)
+        self.spinner.show()
+        self.spinner.start()
+
+        def work():
+            r = helper("pair", addr, socket.gethostname(), stdin=code + "\n")
+            GLib.idle_add(finish, r)
+
+        def finish(r):
+            self.spinner.stop()
+            self.spinner.hide()
+            if r.get("ok"):
+                done(r)
+                self.destroy()
+            else:
+                self.error.set_markup("<b>Not paired:</b> " + GLib.markup_escape_text(r.get("what", "failed")))
+                self.validate()
+            return False
+
+        threading.Thread(target=work, daemon=True).start()
+
+
+def session_text(name, active, state):
+    """The status bar for the session with NAME: ACTIVE is its unit's ActiveState, STATE what it last wrote
+    to STATUS_FILE ("" when nothing yet from this run). Returns (text, finished)."""
+    if state.startswith("error: "):
+        return "The session with %s ended: %s" % (name, state[len("error: "):]), True
+    if active in ("active", "activating", "reloading"):
+        return {
+            "waking": "Waking %s; connecting once it has started..." % name,
+            "running": "In a session with %s (Ctrl+Alt+Shift+Esc in the session ends it)." % name,
+            "reconnecting": "The connection to %s was lost; reconnecting..." % name,
+            "ended": "The session with %s ended." % name,
+        }.get(state, "Connecting to %s... (Ctrl+Alt+Shift+Esc in the session comes back here)" % name), False
+    if active == "failed":
+        return "The session with %s failed (see /var/log/farpoint)." % name, True
+    return "The session with %s ended." % name, True
+
+
+def unit_for(addr):
+    """farpoint-client@ADDRESS.service, escaped as systemd does (farpoint-start uses systemd-escape)."""
+    try:
+        r = subprocess.run(["systemd-escape", addr], capture_output=True, text=True, timeout=3)
+        if r.returncode == 0 and r.stdout.strip():
+            return "farpoint-client@%s.service" % r.stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return "farpoint-client@%s.service" % addr
+
+
+class Chooser(Gtk.ApplicationWindow):
+    def __init__(self, app):
+        super().__init__(application=app, title="Farpoint")
+        self.set_default_size(760, 480)
+        self.set_icon_name("farpoint")
+        self.hosts = []
+        self.discovery = Discovery(self.refresh_status)
+        self.discovery.start()
+        self.busy_until = {}       # addr -> time: "Connecting..." shown until then
+        self.move_tried = set()    # keys whose new address was already written (or failed)
+        self.name_tried = set()    # keys whose announced name was already offered to farpoint-hosts
+        self.code_mtime = self.own_mtime()   # (an update replaces this file: see periodic)
+        self.session = None        # the session the status bar follows: {"name", "addr", "unit"}
+        self.session_shown = None  # the session text last put in the status bar
+
+        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.add(outer)
+        bar = Gtk.Box(spacing=6, margin=6)
+        self.add_btn = self.tool_button("list-add", "Add Machine", self.on_add)
+        self.connect_btn = self.tool_button("media-playback-start", "Connect", lambda *_: self.connect_selected())
+        self.wake_btn = self.tool_button("system-shutdown", "Wake", lambda *_: self.wake_selected())
+        self.forget_btn = self.tool_button("edit-delete", "Forget", lambda *_: self.forget_selected())
+        for b in (self.add_btn, self.connect_btn, self.wake_btn, self.forget_btn):
+            bar.pack_start(b, False, False, 0)
+        bar.pack_end(self.tool_button("help-about", "About", lambda *_: self.show_about()), False, False, 0)
+        outer.pack_start(bar, False, False, 0)
+        outer.pack_start(Gtk.Separator(), False, False, 0)
+
+        self.stack = Gtk.Stack()
+        self.flow = Gtk.FlowBox(valign=Gtk.Align.START, max_children_per_line=8, min_children_per_line=1,
+                                selection_mode=Gtk.SelectionMode.SINGLE, activate_on_single_click=False,
+                                homogeneous=True, column_spacing=12, row_spacing=12, margin=18)
+        self.flow.connect("child-activated", lambda _f, child: self.connect_host(child.host))
+        self.flow.connect("selected-children-changed", lambda *_: self.update_buttons())
+        self.flow.connect("button-press-event", self.on_click)
+        scroll = Gtk.ScrolledWindow()
+        scroll.add(self.flow)
+        self.stack.add_named(scroll, "machines")
+        empty = Gtk.Label(justify=Gtk.Justification.CENTER)
+        empty.get_style_context().add_class("empty-hint")
+        empty.set_markup("No machines yet.\n\nClick <b>Add Machine</b> to pair one with its pairing code.")
+        self.stack.add_named(empty, "empty")
+        outer.pack_start(self.stack, True, True, 0)
+
+        self.status = Gtk.Label(xalign=0, margin=6)
+        outer.pack_start(Gtk.Separator(), False, False, 0)
+        outer.pack_start(self.status, False, False, 0)
+
+        self.reload()
+        self.find_running_session()
+        GLib.timeout_add_seconds(1, self.periodic)
+        self.show_all()
+
+    def show_about(self):
+        """About Farpoint: FarStation's about box (aboutbox, in the firmware) or GTK's own on older firmware."""
+        manifest = {}
+        try:
+            with open(MANIFEST) as f:
+                manifest = json.load(f)
+        except (OSError, ValueError):
+            pass
+        version = manifest.get("version", "unknown")
+        built = time.strftime("%Y-%m-%d", time.localtime(manifest["built"])) if manifest.get("built") else "unknown"
+        build = "%s, %s" % ((manifest.get("commit") or "unknown")[:7], built)
+        firmware = "unknown"
+        try:   # the FarStation firmware's version (its image build writes it)
+            with open("/etc/farstation-release") as f:
+                firmware = dict(line.strip().split("=", 1) for line in f if "=" in line).get("VERSION", firmware)
+        except OSError:
+            pass
+        details = [("Version", version), ("Build", build), ("FarStation", firmware),
+                   ("Paired machines", str(len(self.hosts))), ("This Farstation", socket.gethostname())]
+        components = [
+            ("Part", "Farstation and Linux host", "Windows host"),
+            ("Monitors", "farpoint-drm (KMS driver)", "IddCx display driver"),
+            ("Video", "FFmpeg: VA-API encode and decode", "FFmpeg: NVENC / AMF encode"),
+            ("Sound", "PipeWire, Opus", "WASAPI loopback, Opus"),
+            ("Microphone", "PipeWire virtual source", "Virtual Audio Cable"),
+            ("Webcam", "v4l2loopback", "Media Foundation virtual camera"),
+            ("Remote USB", "USB/IP (Linux kernel)", "usbip-win2"),
+            ("Security", "OpenSSL: TLS, AES-GCM", "OpenSSL: TLS, AES-GCM"),
+            ("Installer", "install.sh, Arch package", "NSIS setup"),
+            ("This window", "GTK %d.%d" % (Gtk.get_major_version(), Gtk.get_minor_version()), ""),
+        ]
+        note = "Your workstations on Farstation's monitors, with their sound, microphone, webcam and USB devices."
+        try:
+            import sys
+            if ABOUTBOX_DIR not in sys.path:
+                sys.path.insert(0, ABOUTBOX_DIR)
+            import aboutbox
+            aboutbox.show(self, "Farpoint", "Remote workstations", details, components, icon=ICON, note=note)
+        except ImportError:
+            d = Gtk.AboutDialog(transient_for=self, modal=True, program_name="Farpoint", version=version,
+                                comments=note, authors=["JD Steffen", "Claude (Anthropic)"], logo_icon_name="farpoint")
+            d.run()
+            d.destroy()
+
+    def tool_button(self, icon, label, cb):
+        b = Gtk.Button(label=label, always_show_image=True)
+        b.set_image(Gtk.Image.new_from_icon_name(icon, Gtk.IconSize.BUTTON))
+        b.connect("clicked", cb)
+        return b
+
+    # ---- machine list
+    def reload(self):
+        selected = self.selected()
+        sel_key = selected["key"] if selected else None
+        self.hosts = load_hosts()
+        self.discovery.extra = [h["addr"] for h in self.hosts]
+        for child in self.flow.get_children():
+            self.flow.remove(child)
+        for h in sorted(self.hosts, key=lambda h: h["name"].lower()):
+            child = Gtk.FlowBoxChild()
+            child.host = h
+            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+            box.get_style_context().add_class("machine-tile")
+            img = Gtk.Image.new_from_icon_name("computer", Gtk.IconSize.DIALOG)
+            img.set_pixel_size(80)
+            name = Gtk.Label(label=h["name"], ellipsize=3, max_width_chars=18)
+            name.get_style_context().add_class("machine-name")
+            status = Gtk.Label()
+            status.get_style_context().add_class("machine-status")
+            child.status_label = status
+            box.pack_start(img, False, False, 0)
+            box.pack_start(name, False, False, 0)
+            box.pack_start(status, False, False, 0)
+            child.add(box)
+            child.set_tooltip_text("%s\n%s" % (h["name"], h["addr"]))
+            self.flow.add(child)
+            if h["key"] == sel_key:
+                self.flow.select_child(child)
+        self.stack.set_visible_child_name("machines" if self.hosts else "empty")
+        self.flow.show_all()
+        self.refresh_status()
+        self.update_buttons()
+
+    def state_of(self, h):
+        a = self.discovery.get(h["key"])
+        if time.time() < self.busy_until.get(h["addr"], 0):
+            return "connecting", "Connecting..."
+        if a is None:
+            return "off", "Off or asleep" + (" (double-click wakes it)" if h["mac"] != "-" else "")
+        if a.get("state") == "busy":
+            return "busy", "In use"
+        return "on", "Available"
+
+    def refresh_status(self):
+        for child in self.flow.get_children():
+            h = child.host
+            a = self.discovery.get(h["key"])
+            # Same machine (same key) at a new address (DHCP), the old one silent: follow it, once.
+            if (a and a["addr"] != h["addr"] and h["key"] not in self.move_tried and
+                    not self.discovery.answers_at(h["key"], h["addr"])):
+                self.move_tried.add(h["key"])
+                if helper("move", h["key"], a["addr"]).get("ok"):
+                    GLib.idle_add(self.reload)
+                    return False
+            # The machine announces another name (its computer name changed): take it, unless it was
+            # renamed here (farpoint-hosts keeps those). Once per machine while the chooser runs.
+            if (a and a.get("name") and a["name"] != h["name"] and h["key"] not in self.name_tried):
+                self.name_tried.add(h["key"])
+                if helper("refresh-name", h["key"], a["name"]).get("changed"):
+                    GLib.idle_add(self.reload)
+                    return False
+            _, text = self.state_of(h)
+            child.status_label.set_text(text)
+        self.update_buttons()
+        return False
+
+    @staticmethod
+    def own_mtime():
+        try:
+            return os.stat(os.path.abspath(sys.argv[0])).st_mtime
+        except OSError:
+            return None
+
+    def periodic(self):
+        # A Farpoint update replaced this program: run the new one (left open, the chooser kept the old
+        # code for the rest of the day), once nothing else of it is open (a dialog, a connection starting).
+        mtime = self.own_mtime()
+        if (mtime and self.code_mtime and mtime != self.code_mtime and
+                not any(t > time.time() for t in self.busy_until.values()) and
+                not any(w is not self and w.get_visible() and w.get_window_type() == Gtk.WindowType.TOPLEVEL
+                        for w in Gtk.Window.list_toplevels())):   # (a dialog; tooltips and menus are popups)
+            os.execv(sys.executable, [sys.executable, "-I", os.path.abspath(sys.argv[0])] + sys.argv[1:])
+        self.refresh_status()
+        self.follow_session()
+        return True
+
+    # ---- the status bar follows the session
+    def find_running_session(self):
+        """A session already running when the chooser opens (started earlier, or by the menu)."""
+        try:
+            out = subprocess.run(["systemctl", "list-units", "--state=active,activating", "--plain", "--no-legend",
+                                  "farpoint-client@*.service"], capture_output=True, text=True, timeout=3).stdout
+        except (OSError, subprocess.SubprocessError):
+            return
+        for line in out.splitlines():
+            unit = line.split()[0] if line.split() else ""
+            m = re.match(r"^farpoint-client@(.+)\.service$", unit)
+            if not m:
+                continue
+            try:
+                addr = subprocess.run(["systemd-escape", "--unescape", m.group(1)], capture_output=True,
+                                      text=True, timeout=3).stdout.strip() or m.group(1)
+            except (OSError, subprocess.SubprocessError):
+                addr = m.group(1)
+            name = next((h["name"] for h in self.hosts if h["addr"] == addr), addr)
+            self.session = {"name": name, "addr": addr, "unit": unit}
+            self.follow_session()
+            return
+
+    def follow_session(self):
+        s = self.session
+        if not s:
+            return
+        props = {}
+        try:
+            out = subprocess.run(["systemctl", "show", "-p", "ActiveState", "-p", "InvocationID", s["unit"]],
+                                 capture_output=True, text=True, timeout=3).stdout
+            props = dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
+        except (OSError, subprocess.SubprocessError):
+            return
+        active, inv = props.get("ActiveState", ""), props.get("InvocationID", "")
+        state = ""
+        try:
+            with open(STATUS_FILE) as f:
+                line = f.read().strip()
+            if inv and line.startswith(inv + " "):
+                state = line[len(inv) + 1:]
+            elif not inv and s.get("inv") and line.startswith(s["inv"] + " "):
+                state = line[len(s["inv"]) + 1:]   # the unit is gone: its last word still counts
+        except OSError:
+            pass
+        if inv:
+            s["inv"] = inv
+        text, finished = session_text(s["name"], active, state)
+        if active == "inactive" and not s.get("inv") and time.time() < s.get("started", 0) + 5:
+            return   # just clicked: the unit isn't up yet
+        if text != self.session_shown:
+            self.session_shown = text
+            self.status.set_text(text)
+        if finished:
+            self.busy_until.pop(s["addr"], None)   # the tile shows the machine as it is again
+            self.session = None
+            self.refresh_status()
+
+    def selected(self):
+        sel = self.flow.get_selected_children()
+        return sel[0].host if sel else None
+
+    def update_buttons(self):
+        h = self.selected()
+        self.connect_btn.set_sensitive(h is not None)
+        self.forget_btn.set_sensitive(h is not None)
+        self.wake_btn.set_sensitive(h is not None and h["mac"] != "-" and self.state_of(h)[0] == "off")
+
+    # ---- actions
+    def connect_host(self, h):
+        self.busy_until[h["addr"]] = time.time() + 6
+        self.session = {"name": h["name"], "addr": h["addr"], "unit": unit_for(h["addr"]), "started": time.time()}
+        self.session_shown = "Connecting to %s... (Ctrl+Alt+Shift+Esc in the session comes back here)" % h["name"]
+        self.status.set_text(self.session_shown)
+        self.refresh_status()
+        try:
+            subprocess.Popen(["farpoint-start", h["addr"]], start_new_session=True)
+        except OSError as e:
+            self.session = None
+            self.status.set_text("Could not start the session: %s" % e)
+
+    def connect_selected(self):
+        h = self.selected()
+        if h:
+            self.connect_host(h)
+
+    def wake_selected(self):
+        h = self.selected()
+        if h and h["mac"] != "-":
+            try:
+                send_magic(h["mac"])
+                self.status.set_text("Sent a wake-up to %s. It shows as Available once it has started." % h["name"])
+            except OSError as e:
+                self.status.set_text("Could not send the wake-up: %s" % e)
+
+    def forget_selected(self):
+        h = self.selected()
+        if not h:
+            return
+        d = Gtk.MessageDialog(transient_for=self, modal=True, message_type=Gtk.MessageType.QUESTION,
+                              buttons=Gtk.ButtonsType.OK_CANCEL, text="Forget %s?" % h["name"])
+        d.format_secondary_text("Connecting to it again will need its pairing code. (The machine keeps this "
+                                "Farstation in its own list; remove it there with: sudo farpoint-host --unpair NAME)")
+        if d.run() == Gtk.ResponseType.OK:
+            r = helper("forget", h["addr"])
+            self.status.set_text("Forgot %s." % h["name"] if r.get("ok") else "Not forgotten: %s" % r.get("what"))
+            self.reload()
+        d.destroy()
+
+    def rename_selected(self):
+        h = self.selected()
+        if not h:
+            return
+        d = Gtk.Dialog(title="Rename", transient_for=self, modal=True)
+        d.add_button("Cancel", Gtk.ResponseType.CANCEL)
+        d.add_button("Rename", Gtk.ResponseType.OK)
+        d.set_default_response(Gtk.ResponseType.OK)
+        e = Gtk.Entry(text=h["name"], activates_default=True, margin=12)
+        d.get_content_area().add(e)
+        d.show_all()
+        if d.run() == Gtk.ResponseType.OK and e.get_text().strip():
+            r = helper("rename", h["addr"], e.get_text().strip())
+            if not r.get("ok"):
+                self.status.set_text("Not renamed: %s" % r.get("what"))
+            self.reload()
+        d.destroy()
+
+    def power_selected(self, action):
+        """Shut down or restart the selected machine (no session): asks first; if an application on it
+        blocks shutting down, says which and offers to go ahead anyway."""
+        h = self.selected()
+        if not h:
+            return
+        verb = "Shut down" if action == "shutdown" else "Restart"
+        state, _ = self.state_of(h)
+        detail = ("Someone is using it right now: that session ends. " if state == "busy" else "") + \
+            "Unsaved work in its open applications may be lost."
+        if not self.confirm("%s %s?" % (verb, h["name"]), detail, verb):
+            return
+        self.status.set_text("%s %s..." % ("Shutting down" if action == "shutdown" else "Restarting", h["name"]))
+
+        def work(force=False):
+            r = helper("command", h["addr"], action, *(["force"] if force else []))
+            GLib.idle_add(done, r, force)
+
+        def done(r, force):
+            if r.get("ok"):
+                self.status.set_text("%s %s." % ("Shutting down" if action == "shutdown" else "Restarting", h["name"]) +
+                                     (" Double-click it to wake it again." if action == "shutdown" and h["mac"] != "-" else ""))
+            elif r.get("blocked") and not force:
+                if self.confirm("%s %s anyway?" % (verb, h["name"]),
+                                "Something on it is holding off shutting down: %s" % r.get("what", "?"), verb + " Anyway"):
+                    threading.Thread(target=work, args=(True,), daemon=True).start()
+                else:
+                    self.status.set_text("%s cancelled." % verb)
+            else:
+                self.status.set_text("Could not %s %s: %s" % (verb.lower(), h["name"], r.get("what", "failed")))
+            return False
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def confirm(self, text, detail, button):
+        d = Gtk.MessageDialog(transient_for=self, modal=True, message_type=Gtk.MessageType.QUESTION,
+                              buttons=Gtk.ButtonsType.NONE, text=text)
+        d.format_secondary_text(detail)
+        d.add_button("Cancel", Gtk.ResponseType.CANCEL)
+        d.add_button(button, Gtk.ResponseType.OK)
+        d.set_default_response(Gtk.ResponseType.CANCEL)
+        ok = d.run() == Gtk.ResponseType.OK
+        d.destroy()
+        return ok
+
+    def on_add(self, *_):
+        d = AddDialog(self, self.discovery, {h["key"] for h in self.hosts})
+
+        def done(r):
+            self.status.set_text("Paired with %s." % r.get("name", r.get("address")))
+            self.reload()
+
+        def response(dialog, resp):
+            if resp == Gtk.ResponseType.OK:
+                dialog.pair(done)
+            else:
+                dialog.destroy()
+
+        d.connect("response", response)
+
+    def on_click(self, flow, event):
+        if event.button != 3:
+            return False
+        child = flow.get_child_at_pos(int(event.x), int(event.y))
+        if child is None:
+            return False
+        flow.select_child(child)
+        h = child.host
+        menu = Gtk.Menu()
+        on = self.state_of(h)[0] in ("on", "busy")
+        for label, cb, ok in (("Connect", self.connect_selected, True),
+                              ("Wake", self.wake_selected, h["mac"] != "-" and not on),
+                              (None, None, None),
+                              ("Shut Down...", lambda: self.power_selected("shutdown"), on),
+                              ("Restart...", lambda: self.power_selected("restart"), on),
+                              (None, None, None),
+                              ("Rename...", self.rename_selected, True),
+                              ("Forget...", self.forget_selected, True)):
+            if label is None:
+                menu.append(Gtk.SeparatorMenuItem())
+                continue
+            item = Gtk.MenuItem(label=label)
+            item.set_sensitive(ok)
+            item.connect("activate", lambda _i, f=cb: f())
+            menu.append(item)
+        menu.show_all()
+        menu.attach_to_widget(flow)
+        menu.popup_at_pointer(event)
+        return True
+
+
+class App(Gtk.Application):
+    def __init__(self):
+        super().__init__(application_id=APP_ID)
+        self.window = None
+
+    def do_activate(self):
+        if self.window is None:
+            provider = Gtk.CssProvider()
+            provider.load_from_data(CSS)
+            Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), provider,
+                                                     Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+            self.window = Chooser(self)
+        self.window.reload()
+        self.window.present()
+
+
+if __name__ == "__main__":
+    App().run(None)

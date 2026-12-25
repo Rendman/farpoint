@@ -1,0 +1,98 @@
+#!/bin/sh
+# Install and removal steps of the Debian and RPM farpoint-host packages (the Arch package does the same
+# with farpoint-host.install and its pacman hooks). Installed as /usr/lib/farpoint/package-scripts.
+#   package-scripts configure 1   after a fresh install
+#   package-scripts configure 0   after an upgrade
+#   package-scripts remove        before the package is removed (not on upgrade)
+# Never fails the package transaction: problems are reported, with the command to run again.
+set -u
+VER=@VERSION@
+SETUP=/usr/bin/farpoint-host-setup
+
+owned() {  # is this path owned by a package (ours), not left by deploy/host/install.sh?
+    if command -v dpkg-query >/dev/null 2>&1; then dpkg-query -S "$1" >/dev/null 2>&1; return; fi
+    if command -v rpm >/dev/null 2>&1; then rpm -qf "$1" >/dev/null 2>&1; return; fi
+    return 1
+}
+
+# An earlier install by deploy/host/install.sh: its units in /etc/systemd/system would override the
+# package's, and its binary would be the one they start.
+remove_manual_install() {
+    found=
+    for u in farpoint-host farpoint-monitors; do
+        if [ -f /etc/systemd/system/$u.service ] && grep -q '^SyslogIdentifier=farpoint-host' /etc/systemd/system/$u.service; then
+            rm -f /etc/systemd/system/$u.service /etc/systemd/system/*.target.wants/$u.service
+            found=y
+        fi
+    done
+    if [ -e /usr/local/bin/farpoint-host ]; then rm -f /usr/local/bin/farpoint-host /usr/local/bin/farpoint-host-setup; found=y; fi
+    if [ -f /etc/modprobe.d/farpoint-drm.conf ]; then rm -f /etc/modprobe.d/farpoint-drm.conf; found=y; fi
+    for s in /usr/src/farpoint-drm-*; do
+        [ -d "$s" ] || continue
+        owned "$s/dkms.conf" && continue
+        dkms remove "farpoint-drm/${s##*/farpoint-drm-}" --all >/dev/null 2>&1 || true
+        rm -rf "$s"
+        found=y
+    done
+    [ -n "$found" ] && echo "farpoint-host: replaced the earlier install.sh install (settings and pairings kept)"
+    return 0
+}
+
+# farpoint-drm with DKMS, for every installed kernel with headers; DKMS builds it for new kernels itself.
+build_driver() {
+    command -v dkms >/dev/null 2>&1 || { echo "farpoint-host: dkms is missing; farpoint-drm is not built"; return 0; }
+    for v in $(dkms status farpoint-drm 2>/dev/null | sed -n 's|^farpoint-drm/\([^,:]*\).*|\1|p' | sort -u); do
+        [ "$v" = "$VER" ] && continue
+        dkms remove "farpoint-drm/$v" --all >/dev/null 2>&1 || true
+        rm -rf "/var/lib/dkms/farpoint-drm/$v"
+    done
+    dkms status "farpoint-drm/$VER" 2>/dev/null | grep -q . || dkms add "farpoint-drm/$VER" >/dev/null
+    built=
+    for b in /usr/lib/modules/*/build /lib/modules/*/build; do
+        [ -d "$b" ] || continue
+        k=$(basename "$(dirname "$b")")
+        case " $built " in *" $k "*) continue ;; esac
+        built="$built $k"
+        dkms install "farpoint-drm/$VER" -k "$k" >/dev/null 2>&1 ||
+            echo "farpoint-host: could not build farpoint-drm for kernel $k (see: dkms build farpoint-drm/$VER -k $k)"
+    done
+    [ -n "$built" ] || echo "farpoint-host: no kernel headers installed; install them, and DKMS builds farpoint-drm"
+}
+
+case "${1:-}" in
+configure)
+    remove_manual_install
+    systemctl daemon-reload >/dev/null 2>&1 || true
+    build_driver
+    if [ "${2:-0}" = 1 ]; then
+        systemctl enable farpoint-host.service farpoint-monitors.service >/dev/null 2>&1 || true
+        FARPOINT_SETUP_SKIP_DRIVER=1 FARPOINT_SETUP_SKIP_PAIRING=1 "$SETUP" ||
+            echo "farpoint-host-setup reported a problem; run it again: sudo farpoint-host-setup"
+    else
+        FARPOINT_SETUP_SKIP_DRIVER=1 FARPOINT_SETUP_SKIP_PAIRING=1 "$SETUP" >/dev/null 2>&1 ||
+            echo "farpoint-host-setup reported a problem; run it: sudo farpoint-host-setup"
+    fi
+    "$SETUP" --driver || true
+    # A running session drops for a few seconds and Farstation reconnects. The loaded farpoint-drm keeps
+    # running until the next reboot (the desktop holds it); the service works with either build.
+    if systemctl is-enabled --quiet farpoint-host.service 2>/dev/null; then
+        systemctl restart farpoint-host.service || echo "farpoint-host did not start: journalctl -u farpoint-host"
+    fi
+    if [ "${2:-0}" = 1 ]; then "$SETUP" --pairing || true; fi
+    ;;
+remove)
+    systemctl disable --now farpoint-host.service farpoint-monitors.service >/dev/null 2>&1 || true
+    # The virtual monitors it keeps between sessions: disconnected before the binary goes.
+    /usr/bin/farpoint-host --release-monitors >/dev/null 2>&1 || true
+    dkms remove "farpoint-drm/$VER" --all >/dev/null 2>&1 || true
+    rm -rf "/var/lib/dkms/farpoint-drm/$VER"
+    "$SETUP" --remove >/dev/null 2>&1 || true
+    echo "farpoint-host removed. Kept: /var/lib/farpoint (host key, pairings), SSH access and Wake-on-LAN."
+    echo "farpoint-drm stays loaded until the next reboot."
+    ;;
+*)
+    echo "usage: $0 configure 1|0 | remove" >&2
+    exit 2
+    ;;
+esac
+exit 0

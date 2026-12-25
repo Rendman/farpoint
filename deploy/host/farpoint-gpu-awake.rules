@@ -1,0 +1,7 @@
+# Farpoint host: keep AMD GPUs awake (installed as 80-farpoint-gpu-awake.rules; farpoint-host-setup also
+# applies it at once, and --remove undoes it). A headless host's GPU has no real monitor, so amdgpu's
+# runtime power management powers it down after 5 s without drawing, even between frames of a still
+# screen; a failed wake-up (Navi 21, "PSP load kdb failed", 2026-12-06) froze the desktop until a power
+# cycle. Awake it idles at 6-7 W (RX 6800). Display-class only: a laptop's second, render-only GPU
+# (class 0x0380) may still sleep.
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{class}=="0x030000", ATTR{power/control}="on"

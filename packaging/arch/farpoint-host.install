@@ -1,0 +1,72 @@
+# pacman scriptlets for farpoint-host. The dkms hook builds farpoint-drm after these run.
+
+# An earlier install by deploy/host/install.sh: its units in /etc/systemd/system would override the
+# package's, and its binary would be the one they start. Its own DKMS source is replaced by ours.
+_remove_manual_install() {
+    local found=
+    for u in farpoint-host farpoint-monitors; do
+        if [ -f /etc/systemd/system/$u.service ] && grep -q '^SyslogIdentifier=farpoint-host' /etc/systemd/system/$u.service; then
+            rm -f /etc/systemd/system/$u.service
+            rm -f /etc/systemd/system/*.target.wants/$u.service
+            found=y
+        fi
+    done
+    [ -e /usr/local/bin/farpoint-host ] && rm -f /usr/local/bin/farpoint-host /usr/local/bin/farpoint-host-setup && found=y
+    [ -f /etc/modprobe.d/farpoint-drm.conf ] && rm -f /etc/modprobe.d/farpoint-drm.conf && found=y
+    for s in /usr/src/farpoint-drm-*; do
+        [ -d "$s" ] || continue
+        pacman -Qoq "$s/dkms.conf" >/dev/null 2>&1 && continue   # ours
+        dkms remove "farpoint-drm/${s##*/farpoint-drm-}" --all >/dev/null 2>&1 || true
+        rm -rf "$s"
+        found=y
+    done
+    [ -n "$found" ] && echo ":: farpoint-host: replaced the earlier install.sh install (settings and pairings kept)"
+    return 0
+}
+
+post_install() {
+    _remove_manual_install
+    systemctl daemon-reload
+    systemctl enable farpoint-host.service farpoint-monitors.service >/dev/null 2>&1
+    # The driver report comes from 90-farpoint-host.hook, once DKMS has built it, and the pairing code
+    # from 95-farpoint-host-pairing.hook, last.
+    FARPOINT_SETUP_SKIP_DRIVER=1 FARPOINT_SETUP_SKIP_PAIRING=1 farpoint-host-setup ||
+        echo ":: farpoint-host-setup reported a problem; run it again: sudo farpoint-host-setup"
+    # farpoint-host is started by 90-farpoint-host.hook, after the dkms hook has built farpoint-drm.
+}
+
+post_upgrade() {
+    _remove_manual_install
+    systemctl daemon-reload
+    FARPOINT_SETUP_SKIP_DRIVER=1 FARPOINT_SETUP_SKIP_PAIRING=1 farpoint-host-setup >/dev/null 2>&1 || echo ":: farpoint-host-setup reported a problem; run it: sudo farpoint-host-setup"
+    # 90-farpoint-host.hook restarts the service after the dkms hook. The loaded farpoint-drm keeps
+    # running until the next reboot (the desktop holds it); the service works with either build.
+}
+
+pre_remove() {
+    systemctl disable --now farpoint-host.service farpoint-monitors.service >/dev/null 2>&1 || true
+    # The virtual monitors it keeps between sessions: disconnected before the binary goes.
+    /usr/bin/farpoint-host --release-monitors >/dev/null 2>&1 || true
+}
+
+post_remove() {
+    systemctl daemon-reload
+    if command -v ufw >/dev/null 2>&1; then
+        ufw delete allow 47100/tcp >/dev/null 2>&1 || true
+        ufw delete allow 47100/udp >/dev/null 2>&1 || true
+    fi
+    if command -v firewall-cmd >/dev/null 2>&1 && firewall-cmd --state >/dev/null 2>&1; then
+        firewall-cmd --quiet --permanent --remove-port=47100/tcp --remove-port=47100/udp 2>/dev/null || true
+        firewall-cmd --quiet --reload || true
+    fi
+    # AMD GPUs may power down again (the rule file went with the package), unless a rule of the user's
+    # keeps them awake too (as farpoint-host-setup --remove).
+    if ! grep -lsE 'power/control\}?=+"on"' /etc/udev/rules.d/*.rules 2>/dev/null | grep -vq '80-farpoint-gpu-awake.rules$'; then
+        for g in /sys/bus/pci/devices/*; do
+            [ "$(cat "$g/vendor" 2>/dev/null)" = 0x1002 ] && [ "$(cat "$g/class" 2>/dev/null)" = 0x030000 ] &&
+                echo auto > "$g/power/control" 2>/dev/null
+        done
+    fi
+    echo ":: farpoint-host removed. Kept: /var/lib/farpoint (host key, pairings), SSH access and Wake-on-LAN."
+    echo "   farpoint-drm stays loaded until the next reboot."
+}

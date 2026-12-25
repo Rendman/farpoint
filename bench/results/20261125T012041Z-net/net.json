@@ -1,0 +1,86 @@
+{
+  "schema": "farpoint.bench.net/1",
+  "started_unix": 1795569663.7,
+  "client": "dev",
+  "server": {
+    "host": "farstation",
+    "python": "3.13.5"
+  },
+  "note": "Python stand-in for iperf3; see the sent_mbit_s of each stream",
+  "udp_rtt": {
+    "count": 1000,
+    "lost": 0,
+    "median_ms": 1.011,
+    "p95_ms": 1.052,
+    "p99_ms": 1.07,
+    "max_ms": 1.134,
+    "min_ms": 0.121,
+    "stdev_ms": 0.257
+  },
+  "tcp_up": {
+    "bytes": 625000000,
+    "seconds": 5.312,
+    "mbit_s": 941.322
+  },
+  "tcp_down": {
+    "bytes": 590348312,
+    "seconds": 5.019,
+    "mbit_s": 941.055
+  },
+  "udp_stream_20mbit": {
+    "expected": 10416,
+    "received": 10416,
+    "unique": 10416,
+    "lost": 0,
+    "loss_pct": 0.0,
+    "duplicates": 0,
+    "reordered": 0,
+    "jitter_ms": 0.099,
+    "max_gap_ms": 6.786,
+    "target_mbit_s": 20,
+    "sent_mbit_s": 20.002,
+    "datagram_bytes": 1200
+  },
+  "udp_stream_50mbit": {
+    "expected": 26041,
+    "received": 26041,
+    "unique": 26041,
+    "lost": 0,
+    "loss_pct": 0.0,
+    "duplicates": 0,
+    "reordered": 0,
+    "jitter_ms": 0.005,
+    "max_gap_ms": 0.726,
+    "target_mbit_s": 50,
+    "sent_mbit_s": 50.002,
+    "datagram_bytes": 1200
+  },
+  "udp_stream_100mbit": {
+    "expected": 52083,
+    "received": 52083,
+    "unique": 52083,
+    "lost": 0,
+    "loss_pct": 0.0,
+    "duplicates": 0,
+    "reordered": 0,
+    "jitter_ms": 0.016,
+    "max_gap_ms": 0.578,
+    "target_mbit_s": 100,
+    "sent_mbit_s": 100.002,
+    "datagram_bytes": 1200
+  },
+  "udp_stream_200mbit": {
+    "expected": 104166,
+    "received": 104166,
+    "unique": 104166,
+    "lost": 0,
+    "loss_pct": 0.0,
+    "duplicates": 0,
+    "reordered": 0,
+    "jitter_ms": 0.001,
+    "max_gap_ms": 0.559,
+    "target_mbit_s": 200,
+    "sent_mbit_s": 200.002,
+    "datagram_bytes": 1200
+  }
+}

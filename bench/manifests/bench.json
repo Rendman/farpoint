@@ -1,0 +1,259 @@
+{
+  "schema": "farpoint.bench.manifest/1",
+  "updated": "2026-11-24",
+  "note": "Curated bench description. Machine facts come from the inventory files named here; everything else is either cited to its source or marked {\"unknown\": ...}. Identifiers are digests (see bench/inventory.py).",
+  "machines": {
+    "dev": {
+      "inventory": "dev-20261124.json",
+      "summary": {
+        "cpu": "AMD Ryzen 9 5900X (24 threads), 31.2 GiB",
+        "os": "CachyOS rolling, kernel 7.3.4-1-cachyos, glibc 2.44",
+        "gpu": "AMD Radeon RX 6800 (Navi 21, 1002:73bf), amdgpu, Mesa 26.2.6 (radeonsi / RADV)",
+        "vaapi_encode": [
+          "H264 CB/Main/High",
+          "HEVC Main/Main10"
+        ],
+        "vaapi_decode": [
+          "H264",
+          "HEVC Main/Main10",
+          "VP9 0/2",
+          "AV1 Profile0",
+          "MPEG2",
+          "VC1",
+          "JPEG"
+        ],
+        "desktop": "KDE Plasma, KWin Wayland (+Xwayland)",
+        "nic": "eno1 r8169, 1000 Mb/s full duplex, MTU 1500 (wlan0 also up; bench traffic must use eno1)"
+      }
+    },
+    "client": {
+      "inventory": "client-20261124.json",
+      "historical": {
+        "source": "the earlier prototype's physical LAN preflight (2026-10-18; not in this repository)",
+        "observed": "2026-10-18",
+        "hardware": "Dell OptiPlex 3000 thin client (per farstation/PLAN.md; chassis unverified), Intel Celeron N5105, ~8 GB",
+        "os": "Farstation Debian 13.7, kernel 6.12.113+deb13-amd64, X11/MATE/LightDM",
+        "gpu": "Intel Jasper Lake UHD, iHD 25.2.3 (bundled with the old client, not in the image)",
+        "vaapi_decode": [
+          "H264 CB/Main/High",
+          "HEVC Main/Main10/422_10/444/444_10",
+          "VP9 0-3",
+          "VP8",
+          "MPEG2",
+          "JPEG"
+        ],
+        "vaapi_decode_av1": {
+          "unknown": "not listed by iHD on this device in 2026-10-18 probe"
+        },
+        "nic": "Realtek Gigabit, 1000 Mb/s full duplex (MTU 1500 confirmed 2026-11-24)",
+        "displays": "DP-1 and DP-2 at 2560x1440 60 Hz, side by side (the earlier prototype's display inventory)"
+      },
+      "summary": {
+        "collected": "2026-11-24T23:43Z over SSH as farpoint-dev, with the KVM switched to Farstation",
+        "cpu": "Intel Celeron N5105 (4 threads), 7.5 GiB",
+        "os": "Debian 13 (trixie), kernel 6.12.113+deb13-amd64, glibc 2.41, Python 3.13.5",
+        "gpu": "Intel Jasper Lake UHD (8086:4e61), i915",
+        "desktop": "Xorg + Marco (MATE) under LightDM",
+        "connectors": "DP-1 and DP-2 connected (AW2725DM pair, full EDID incl. 2 extension blocks, modes up to 2560x1440); DP-3, HDMI-A-1..3 unused",
+        "nic": "enp1s0 r8169, 1000 Mb/s full duplex, MTU 1500 (Wi-Fi down)",
+        "usb_hid": "KVM-switched USB tree arrives at 1-3 (USB2) and 2-1 (USB3). Logitech 046d:c31c 'USB Keyboard' at 1-5 is attached directly to Farstation (present with the KVM on either side).",
+        "vaapi": {
+          "system_driver": "none: no *_drv_video.so under /usr/lib/x86_64-linux-gnu/dri",
+          "bundled_driver": "iHD_drv_video.so in ~farpoint-dev/farpoint/current/lib/dri (old client release)",
+          "probe": {
+            "unknown": "farpoint-dev is not in the render/video groups and cannot open /dev/dri/renderD128 over SSH; decode must be verified inside the seated desktop session"
+          }
+        },
+        "gl": {
+          "unknown": "farpoint-dev has no X display access over SSH"
+        },
+        "active_layout": {
+          "unknown": "farpoint-dev has no X display access over SSH"
+        },
+        "tools_missing": [
+          "vulkaninfo",
+          "edid-decode",
+          "modetest",
+          "ethtool",
+          "ffmpeg",
+          "iperf3",
+          "compilers"
+        ]
+      }
+    }
+  },
+  "monitors": {
+    "count": 2,
+    "model": "Dell AW2725DM (identical pair; distinguished by EDID serial digest)",
+    "edid": {
+      "manufacturer": "DEL",
+      "product_code": 53663,
+      "preferred_timing": "2560x1440 @ 59.951 Hz",
+      "range_limits": "48-180 Hz",
+      "1440p_rates_hz": [
+        59.95,
+        120.0,
+        143.97,
+        164.96,
+        179.85
+      ],
+      "1080p_rates_hz": [
+        50,
+        59.94,
+        60,
+        119.88,
+        120
+      ]
+    },
+    "dev_connection": [
+      {
+        "connector": "DP-2",
+        "edid_serial_digest": "4ce9c9da92f1",
+        "position": [
+          0,
+          0
+        ],
+        "role": "left",
+        "current_mode": "2560x1440@119.998",
+        "scene_display_index": 0
+      },
+      {
+        "connector": "DP-1",
+        "edid_serial_digest": "71a6eb9f3481",
+        "position": [
+          2560,
+          0
+        ],
+        "role": "right, primary",
+        "current_mode": "2560x1440@119.998",
+        "scene_display_index": 1
+      }
+    ],
+    "vrr": "off (KWin vrrPolicy 0)",
+    "hdr": "off",
+    "client_connection": [
+      {
+        "connector": "DP-1",
+        "edid_serial_digest": "4ce9c9da92f1",
+        "same_monitor_as_dev": "DP-2 (left)"
+      },
+      {
+        "connector": "DP-2",
+        "edid_serial_digest": "71a6eb9f3481",
+        "same_monitor_as_dev": "DP-1 (right, primary)"
+      }
+    ],
+    "client_max_mode": {
+      "unknown": "whether Farstation (Jasper Lake) drives 1440p above 60 Hz through the KVM"
+    },
+    "connector_names_crossed": "Connector names are swapped between the machines: each monitor appears as DP-1 on one machine and DP-2 on the other. Identify displays by EDID serial, never by connector name."
+  },
+  "kvm": {
+    "model": "VPFET VP-SW223 (reported by user 2026-11-24; firmware unknown)",
+    "ports": {
+      "1": "dev machine",
+      "2": "Farstation",
+      "cabling": {
+        "unknown": "cable types/lengths per port not recorded"
+      }
+    },
+    "behavior_known": "Disconnecting KVM in both directions: the dev machine's DP-1/DP-2 disconnect when switched away (the earlier prototype's ADR 0021), and all Farstation connectors read disconnected while the KVM is on the dev machine (2026-11-24 inventory).",
+    "edid_retention": "Retained on every reconnect on both machines (9/9 each); same EDIDs on both machines (passthrough). On Farstation the mode list fills in shortly after the connector reports connected.",
+    "usb_detach": "The whole hub tree detaches and reattaches with the switch (keyboard, mouse, soundbar, monitor hubs, two Realtek HID devices).",
+    "mode_after_return": "Dev: KWin restored the same layout every time (DP-2 0,0 and DP-1 2560,0, 2560x1440@119.998, scale 1). Farstation: not observable over SSH.",
+    "usb_paths": {
+      "dev": "3-2 (USB2), 4-2 (USB3)",
+      "farstation": "1-3 (USB2), 2-1 (USB3)"
+    },
+    "observation": {
+      "results": [
+        "bench/results/20261124T234559Z-kvm-dev",
+        "bench/results/20261124T234559Z-kvm-client"
+      ],
+      "cycles": 9,
+      "method": "bench/kvm_observe.py on both machines at once, 50 ms sysfs polling, 300 s"
+    },
+    "switch_timing": {
+      "note": "Seconds after the first monitor reports connected on the newly selected machine (medians over 9 arrivals).",
+      "dev": {
+        "second_monitor": 0.055,
+        "soundbar": 2.09,
+        "keyboard_and_mouse": 3.62,
+        "keyboard_max": 4.33,
+        "outlier": "one arrival: second monitor 11.5 s after the first"
+      },
+      "farstation": {
+        "second_monitor": 1.41,
+        "soundbar": 2.19,
+        "keyboard_and_mouse": 3.93
+      },
+      "departure": "Farstation: monitors and USB drop together. Dev: DP-2 drops ~0.9 s before DP-1 and the USB tree."
+    },
+    "implication": "After a switch, keyboard/mouse input is unavailable for ~3.6-4 s; the Farstation client cannot capture input until then. Display hotplug comes first, so connector state is the earliest sign of a switch."
+  },
+  "network": {
+    "dev": "1000 Mb/s full duplex, MTU 1500",
+    "client": "1000 Mb/s full duplex, MTU 1500 (2026-11-24)",
+    "path": {
+      "route": "dev machine -> Farstation, same subnet (wired)",
+      "switch": {
+        "unknown": "switch model and hop count not recorded"
+      }
+    },
+    "throughput_rtt": {
+      "results": "bench/results/20261125T012041Z-net",
+      "tool": "bench/netbench.py (Python stand-in for iperf3), server on Farstation",
+      "tcp_mbit_s": {
+        "dev_to_farstation": 941.3,
+        "farstation_to_dev": 941.1
+      },
+      "udp_rtt_ms": {
+        "median": 1.011,
+        "p95": 1.052,
+        "p99": 1.07,
+        "min": 0.121,
+        "max": 1.134,
+        "lost": "0/1000"
+      },
+      "icmp_rtt_ms": {
+        "min": 0.097,
+        "avg": 0.852,
+        "max": 0.975,
+        "lost": "0/100"
+      },
+      "udp_streams_dev_to_farstation": "20/50/100/200 Mb/s paced, 1200-byte datagrams: 0 loss, 0 reordering, jitter 0.001-0.099 ms, max gap 0.56-6.8 ms",
+      "note": "RTT is bimodal (min ~0.1 ms, typical ~1.0 ms): likely an idle-wakeup delay (CPU power states or NIC interrupt moderation) when packets are sparse. Sparse input events may pay ~0.9 ms; continuous streams do not."
+    }
+  },
+  "measurement_equipment": {
+    "camera": "Google Pixel slow motion: 240 fps mode (verified from the scene's refresh clock); 120 fps in another mode. Video lags audio by ~21.8 ms (estimated)."
+  },
+  "direct_baseline": {
+    "date": "2026-11-24/25",
+    "results": [
+      "bench/results/20261124T235351Z-direct-dual-1080p60",
+      "bench/results/20261125T000035Z-direct-1440p120-plus-60",
+      "bench/results/20261125T000707Z-direct-dual-1440p60"
+    ],
+    "summary": "36 display-runs (3 conditions x 2 loads x 3 runs x 2 displays, 60 s each): every run vsync-locked at the mode's refresh, 0 missed refreshes, p95 frame interval within 0.5% of nominal.",
+    "notes": [
+      "SDL display index order changed after a mode switch (index 0 was DP-1 in condition B); results are labelled by EDID serial.",
+      "With identical work, DP-1's scene often shows higher GPU time than DP-2's (e.g. 1.81 vs 1.45 ms loaded at 1080p60). Likely shared-GPU scheduling or clocks; not a pacing problem.",
+      "Load 450 costs ~1.5-1.8 ms GPU per display at 1080p and ~2.6-2.9 ms at 1440p on the RX 6800."
+    ],
+    "camera_latency": {
+      "status": "done; audio/video offset estimated (5.22 frames at 240 fps) from pen-tap motion and click-aligned hand motion",
+      "results": "bench/results/camera/direct-2",
+      "click_to_photon_ms": {
+        "median": 33.1,
+        "p95": 37.5,
+        "min": 28.7,
+        "max": 38.7,
+        "trials": 34
+      },
+      "conditions": "DP-1 2560x1440@120, flash square bottom-left, Corsair Nightsword via KVM USB, KWin Wayland, phone propped",
+      "superseded": "bench/results/camera/direct-1 (120 fps, handheld, uncorrected 51.6 ms median)"
+    }
+  },
+  "audio_note": "The Razer Leviathan V2 X soundbar is USB and switches with the KVM, so host audio playback on Farstation depends on it re-enumerating there (cf. farpoint-old docs/farstation-audio-hotplug.md)."
+}

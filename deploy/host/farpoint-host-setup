@@ -1,0 +1,218 @@
+#!/bin/sh
+# Make this machine a ready Farpoint target on the network. Safe to run again at any time.
+#   sudo farpoint-host-setup             configure (the Arch package and install.sh run it)
+#   sudo farpoint-host-setup --remove    close Farpoint's firewall ports again (SSH is left alone) and let
+#                                        AMD GPUs power down again
+#   sudo farpoint-host-setup --driver    only the farpoint-drm report (the package runs it after DKMS)
+#   sudo farpoint-host-setup --pairing   only the pairing code (the package prints it last, on install)
+#
+# What it does:
+#   firewall    TCP 47100 (control, TLS; only paired clients get in) and UDP 47100 (discovery), and
+#               SSH (TCP 22) from the local networks only: a way in when Farpoint itself is down.
+#               UFW or firewalld, whichever is active. A rule already there for a port is left as it is.
+#   sshd        enabled and started (openssh), so the machine can be reached without a screen.
+#   Wake-on-LAN armed on the wired NetworkManager connections (magic packet), so Farstation can wake it.
+#               The BIOS must allow it too (ErP off, Wake on LAN on; see docs/install.md).
+#   GPU power   AMD GPUs kept awake now (80-farpoint-gpu-awake.rules keeps them so from boot): runtime power
+#               management powered a headless host's GPU down between frames, and a failed wake-up froze it.
+#   report      the kernels farpoint-drm is built for (each needs its headers), and the pairing code.
+# Video and audio go out to the client: nothing else needs opening.
+set -eu
+[ "$(id -u)" -eq 0 ] || { echo "run with sudo"; exit 1; }
+HOST_BIN=${FARPOINT_HOST_BIN:-$(command -v farpoint-host || echo /usr/bin/farpoint-host)}
+MODE=${1:-}
+
+# UFW's own setting, not `ufw status` output (which came back empty inside pacman's install scriptlet).
+ufw_active() {
+    command -v ufw >/dev/null 2>&1 && grep -qs '^ENABLED=yes' /etc/ufw/ufw.conf &&
+        systemctl is-active --quiet ufw.service
+}
+firewalld_active() { command -v firewall-cmd >/dev/null 2>&1 && firewall-cmd --state >/dev/null 2>&1; }
+
+# IPv4 networks this machine is directly on, without container and VM bridges ("192.168.1.0/24").
+lan_networks() {
+    ip -4 -o route show scope link proto kernel 2>/dev/null |
+        awk '$3 !~ /^(docker|br-|virbr|veth|lo|tun|tap|wg)/ {print $1}' | sort -u
+}
+
+# AMD display-class GPUs (what 80-farpoint-gpu-awake.rules matches): their sysfs directories.
+amd_gpus() {
+    for g in /sys/bus/pci/devices/*; do
+        [ "$(cat "$g/vendor" 2>/dev/null)" = 0x1002 ] && [ "$(cat "$g/class" 2>/dev/null)" = 0x030000 ] && echo "$g"
+    done
+}
+gpu_awake() {
+    echo "== GPU power"
+    found=
+    for g in $(amd_gpus); do
+        found=y
+        if echo on > "$g/power/control" 2>/dev/null; then echo "   ${g##*/}: kept awake (no runtime power-down)"
+        else echo "   WARNING: ${g##*/}: could not keep it awake ($g/power/control)"; fi
+    done
+    [ -n "$found" ] || echo "   no AMD GPU: nothing to do"
+}
+# Back to the kernel's default, unless another rule of the user's keeps the GPU awake too.
+gpu_release() {
+    if grep -lsE 'power/control\}?=+"on"' /etc/udev/rules.d/*.rules 2>/dev/null | grep -vq '80-farpoint-gpu-awake.rules$'; then
+        return 0
+    fi
+    for g in $(amd_gpus); do echo auto > "$g/power/control" 2>/dev/null || true; done
+}
+
+driver_report() {
+    echo "== farpoint-drm"
+    if command -v dkms >/dev/null 2>&1; then
+        for k in /usr/lib/modules/*; do
+            k=${k##*/}
+            if dkms status farpoint-drm -k "$k" 2>/dev/null | grep -q 'installed'; then
+                echo "   built for $k"
+            elif [ -d "/usr/lib/modules/$k/build" ]; then
+                echo "   WARNING: not built for $k (dkms autoinstall -k $k; see its make.log)"
+            elif [ -d "/usr/lib/modules/$k/kernel" ]; then
+                echo "   WARNING: kernel $k has no headers, so no farpoint-drm: install its -headers package"
+            fi
+        done
+    else
+        echo "   dkms not installed: farpoint-drm is only rebuilt by running the installer again"
+    fi
+}
+
+# The pairing code in a coloured box, to stand out at the end of the install output. NO_COLOR=1: plain.
+pairing() {
+    [ -x "$HOST_BIN" ] || return 0
+    out=$("$HOST_BIN" --pair-code 2>/dev/null) || out=
+    # "Pairing code for myhost:  S0B9-K4WV-ZAER-Q7EM" and "(host key d637:1d0c:dd8e:ad9a)"
+    name=$(printf '%s\n' "$out" | sed -n 's/^Pairing code for \(.*\): *[A-Z0-9-]*$/\1/p')
+    code=$(printf '%s\n' "$out" | sed -n 's/^Pairing code for .*: *\([A-Z0-9-]*\)$/\1/p')
+    key=$(printf '%s\n' "$out" | sed -n 's/^(host key \(.*\))$/\1/p')
+    if [ -z "$code" ]; then
+        echo "== pairing"
+        if [ -n "$out" ]; then printf '%s\n' "$out" | sed 's/^/   /'
+        else echo "   could not read the pairing code; show it with: sudo farpoint-host --pair-code"; fi
+        return 0
+    fi
+    if [ -z "${NO_COLOR:-}" ]; then
+        e=$(printf '\033'); frame="$e[1;36m" title="$e[1;97m" hi="$e[1;30;103m" dim="$e[2m" off="$e[0m"
+    else
+        frame= title= hi= dim= off=
+    fi
+    w=58
+    rule=$(printf '%*s' "$w" '' | sed 's/ /═/g')
+    # row PLAIN [STYLE]: PLAIN padded to the box width, then drawn in STYLE.
+    row() {
+        pad=$((w - ${#1})); [ "$pad" -lt 0 ] && pad=0
+        printf '   %s║%s%s%s%*s%s║%s\n' "$frame" "$off" "${2:-}" "$1" "$pad" '' "$frame" "$off"
+    }
+    lead=$(( (w - ${#code} - 4) / 2 ))
+    printf '\n   %s╔%s╗%s\n' "$frame" "$rule" "$off"
+    row ''
+    row "  FARPOINT PAIRING CODE - ${name:-this host}" "$title"
+    row ''
+    # The code itself, highlighted, centred.
+    printf '   %s║%s%*s%s  %s  %s%*s%s║%s\n' "$frame" "$off" "$lead" '' "$hi" "$code" "$off" \
+        "$((w - lead - ${#code} - 4))" '' "$frame" "$off"
+    row ''
+    row "  Enter this code on Farstation to pair it with ${name:-this host}."
+    [ -n "$key" ] && row "  Host key $key" "$dim"
+    row "  Show it again any time: sudo farpoint-host --pair-code" "$dim"
+    row ''
+    printf '   %s╚%s╝%s\n\n' "$frame" "$rule" "$off"
+}
+
+if [ "$MODE" = "--driver" ]; then driver_report; exit 0; fi
+if [ "$MODE" = "--pairing" ]; then pairing; exit 0; fi
+
+if [ "$MODE" = "--remove" ]; then
+    if ufw_active || command -v ufw >/dev/null 2>&1; then
+        ufw delete allow 47100/tcp >/dev/null 2>&1 || true
+        ufw delete allow 47100/udp >/dev/null 2>&1 || true
+    fi
+    if firewalld_active; then
+        firewall-cmd --quiet --permanent --remove-port=47100/tcp --remove-port=47100/udp 2>/dev/null || true
+        firewall-cmd --quiet --reload || true
+    fi
+    gpu_release
+    echo "Farpoint's firewall ports are closed and AMD GPUs may power down again. SSH access was left as it is."
+    exit 0
+fi
+
+echo "== firewall"
+if ufw_active; then
+    for p in tcp udp; do
+        what=$([ $p = tcp ] && echo control || echo discovery)
+        if ufw status | grep -Eq "^47100/$p[[:space:]]"; then
+            echo "   UFW: 47100/$p ($what) already has a rule; left as it is"
+        else
+            if out=$(ufw allow 47100/$p comment "Farpoint $what" 2>&1); then
+                echo "   UFW: allowed 47100/$p ($what)"
+            else
+                echo "   UFW: WARNING: could not allow 47100/$p: $out"
+            fi
+        fi
+    done
+    nets=$(lan_networks)
+    if ufw status | grep -Eq '^(22|22/tcp|OpenSSH)[[:space:]]+ALLOW[[:space:]]+(IN[[:space:]]+)?Anywhere'; then
+        echo "   UFW: SSH is already allowed from anywhere; left as it is"
+    elif [ -z "$nets" ]; then
+        echo "   UFW: WARNING: no local network found, SSH not opened (run this again once the network is up)"
+    else
+        for n in $nets; do
+            if ufw status | grep -Eq "^22/tcp[[:space:]]+ALLOW[[:space:]]+(IN[[:space:]]+)?$n"; then
+                echo "   UFW: SSH from $n already allowed"
+            else
+                if out=$(ufw allow from "$n" to any port 22 proto tcp comment 'SSH from LAN (Farpoint)' 2>&1); then
+                    echo "   UFW: allowed SSH from $n"
+                else
+                    echo "   UFW: WARNING: could not allow SSH from $n: $out"
+                fi
+            fi
+        done
+    fi
+elif firewalld_active; then
+    firewall-cmd --quiet --permanent --add-port=47100/tcp --add-port=47100/udp --add-service=ssh
+    firewall-cmd --quiet --reload
+    echo "   firewalld: opened 47100/tcp (control), 47100/udp (discovery) and ssh in the default zone"
+else
+    echo "   no active UFW or firewalld: nothing to open (other firewalls: allow TCP+UDP 47100 and SSH)"
+fi
+
+echo "== ssh"
+# sshd.service on Arch and Fedora; ssh.service on Debian and Ubuntu (where sshd.service is only an alias,
+# which systemctl refuses to enable).
+ssh_unit=
+for u in sshd ssh; do
+    if systemctl list-unit-files --no-legend "$u.service" 2>/dev/null | awk '$2 != "alias"' | grep -q .; then
+        ssh_unit=$u; break
+    fi
+done
+if [ -n "$ssh_unit" ]; then
+    systemctl enable --now "$ssh_unit.service" >/dev/null 2>&1 && echo "   $ssh_unit enabled and running" ||
+        echo "   WARNING: could not start $ssh_unit (journalctl -u $ssh_unit)"
+else
+    echo "   WARNING: sshd is not installed (install openssh): no way in when Farpoint is down"
+fi
+
+echo "== wake-on-LAN"
+if command -v nmcli >/dev/null 2>&1 && systemctl is-active --quiet NetworkManager; then
+    nmcli -t -f NAME,TYPE,DEVICE connection show --active 2>/dev/null | while IFS=: read -r name type dev; do
+        [ "$type" = "802-3-ethernet" ] || continue
+        if [ "$(nmcli -g 802-3-ethernet.wake-on-lan connection show "$name" 2>/dev/null)" = "magic" ]; then
+            echo "   $dev ($name): already armed (magic packet)"
+        else
+            nmcli connection modify "$name" 802-3-ethernet.wake-on-lan magic &&
+                nmcli device reapply "$dev" >/dev/null 2>&1 || true
+            echo "   $dev ($name): armed (magic packet)"
+        fi
+    done
+    nmcli -t -f TYPE connection show --active 2>/dev/null | grep -q '^802-3-ethernet$' ||
+        echo "   no active wired connection: Farstation can only wake this machine over a cable"
+else
+    echo "   NetworkManager not running: arm it yourself (ethtool -s <nic> wol g, made permanent)"
+fi
+echo "   (the BIOS must allow it too: ErP off, Wake on LAN on)"
+
+gpu_awake
+
+if [ "${FARPOINT_SETUP_SKIP_DRIVER:-}" != 1 ]; then driver_report; fi
+
+if [ "${FARPOINT_SETUP_SKIP_PAIRING:-}" != 1 ]; then pairing; fi

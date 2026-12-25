@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1296" viewBox="0 0 1640 1296" font-family="DejaVu Sans, Verdana, sans-serif"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#28252a"/></marker><marker id="arrow-l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#75557d"/></marker></defs><rect width="1640" height="1296" fill="#ffffff"/>
+<text x="30" y="44" font-size="26" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Farpoint network bandwidth: estimates by use</text>
+<text x="30" y="70" font-size="14" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">Per Farstation, on the wire (Ethernet, including Farpoint's and the network's packet overhead, about 8% for video). 60 Hz monitors, default settings (--bitrate 40 for 1920×1080, scaled by pixel count).</text>
+<rect x="20" y="92" width="1600" height="520" rx="10" fill="#f3f3f5" stroke="#d9d4cc"/>
+<text x="32" y="114" font-size="13" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">WHAT EACH STREAM COSTS</text>
+<text x="44" y="140" font-size="12.5" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">Stream</text>
+<text x="420" y="140" font-size="12.5" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">Direction</text>
+<text x="560" y="140" font-size="12.5" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">On the wire</text>
+<text x="760" y="140" font-size="12.5" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">When, and why</text>
+<line x1="40" y1="148" x2="1600" y2="148" stroke="#d9d4cc"/>
+<rect x="44" y="161" width="10" height="13" fill="#A47DAB"/>
+<text x="62" y="172" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Video, 1920×1080</text>
+<text x="420" y="172" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">↓ down</text>
+<text x="560" y="172" font-size="13" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">43 Mb/s</text>
+<text x="760" y="172" font-size="12.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">per monitor while its picture changes (40 Mb/s H.264)</text>
+<rect x="44" y="192" width="10" height="13" fill="#A47DAB"/>
+<text x="62" y="203" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Video, 2560×1440</text>
+<text x="420" y="203" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">↓ down</text>
+<text x="560" y="203" font-size="13" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">77 Mb/s</text>
+<text x="760" y="203" font-size="12.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">per monitor while its picture changes (71 Mb/s)</text>
+<rect x="44" y="223" width="10" height="13" fill="#A47DAB"/>
+<text x="62" y="234" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Video, 3440×1440 (ultrawide)</text>
+<text x="420" y="234" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">↓ down</text>
+<text x="560" y="234" font-size="13" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">104 Mb/s</text>
+<text x="760" y="234" font-size="12.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">per monitor (96 Mb/s)</text>
+<rect x="44" y="254" width="10" height="13" fill="#A47DAB"/>
+<text x="62" y="265" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Video, 3840×2160 (4K)</text>
+<text x="420" y="265" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">↓ down</text>
+<text x="560" y="265" font-size="13" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">173 Mb/s</text>
+<text x="760" y="265" font-size="12.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">per monitor (160 Mb/s)</text>
+<rect x="44" y="285" width="10" height="13" fill="#A47DAB"/>
+<text x="62" y="296" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Video, still picture</text>
+<text x="420" y="296" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">↓ down</text>
+<text x="560" y="296" font-size="13" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">~0–1 Mb/s</text>
+<text x="760" y="296" font-size="12.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">Linux host: frames only when the desktop changes; Windows: NVENC stays under the same caps, usually below them</text>
+<rect x="44" y="316" width="10" height="13" fill="#4f86b5"/>
+<text x="62" y="327" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Desktop sound</text>
+<text x="420" y="327" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">↓ down</text>
+<text x="560" y="327" font-size="13" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">0.3 Mb/s</text>
+<text x="760" y="327" font-size="12.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">Opus 128 kb/s in 5 ms packets (200 a second), whenever the PC plays sound</text>
+<rect x="44" y="347" width="10" height="13" fill="#4f86b5"/>
+<text x="62" y="358" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Microphone</text>
+<text x="420" y="358" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">↑ up</text>
+<text x="560" y="358" font-size="13" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">0.15 Mb/s</text>
+<text x="760" y="358" font-size="12.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">Opus 64 kb/s in 10 ms packets, only while an application has it open</text>
+<rect x="44" y="378" width="10" height="13" fill="#d08a32"/>
+<text x="62" y="389" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Webcam</text>
+<text x="420" y="389" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">↑ up</text>
+<text x="560" y="389" font-size="13" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">15–30 Mb/s *</text>
+<text x="760" y="389" font-size="12.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">the camera's MJPEG at 1280×720, 30 fps; depends on the camera and the scene; only while in use</text>
+<rect x="44" y="409" width="10" height="13" fill="#8d868c"/>
+<text x="62" y="420" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Keyboard, mouse, clock, stats</text>
+<text x="420" y="420" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">↑ up</text>
+<text x="560" y="420" font-size="13" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">&lt; 0.1 Mb/s</text>
+<text x="760" y="420" font-size="12.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">about 1 Mb/s * while a 1000 Hz gaming mouse moves</text>
+<rect x="44" y="440" width="10" height="13" fill="#5c9c5c"/>
+<text x="62" y="451" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">USB drive, copying</text>
+<text x="420" y="451" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">↕ either</text>
+<text x="560" y="451" font-size="13" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">up to ~420 Mb/s</text>
+<text x="760" y="451" font-size="12.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">measured 52 MB/s (USB 3 flash drive); only during the copy; takes what the link has left</text>
+<rect x="44" y="471" width="10" height="13" fill="#5c9c5c"/>
+<text x="62" y="482" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">USB audio (headset, USB mic)</text>
+<text x="420" y="482" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">↕ either</text>
+<text x="560" y="482" font-size="13" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">~2–3 Mb/s *</text>
+<text x="760" y="482" font-size="12.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">48 kHz isochronous audio over USB/IP, while in use</text>
+<rect x="44" y="502" width="10" height="13" fill="#5c9c5c"/>
+<text x="62" y="513" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">USB controller, receiver dongle</text>
+<text x="420" y="513" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">↕ either</text>
+<text x="560" y="513" font-size="13" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">&lt; 0.1 Mb/s</text>
+<text x="760" y="513" font-size="12.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">small reports; idle devices cost nothing</text>
+<rect x="44" y="533" width="10" height="13" fill="#8d868c"/>
+<text x="62" y="544" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">Discovery, Wake-on-LAN</text>
+<text x="420" y="544" font-size="13" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">—</text>
+<text x="560" y="544" font-size="13" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">negligible</text>
+<text x="760" y="544" font-size="12.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">a few small packets while the machine list is open</text>
+<text x="44" y="588" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve" font-style="italic">* estimates (not measured in Farpoint). Down = host → Farstation, up = Farstation → host. Video at 120 Hz costs the same per second: the bitrate is per second, frames get smaller.</text>
+<rect x="20" y="640" width="1600" height="604" rx="10" fill="#f3f3f5" stroke="#d9d4cc"/>
+<text x="32" y="662" font-size="13" fill="#5f5862" font-weight="bold" text-anchor="start" xml:space="preserve">TYPICAL USE (two 2560×1440 monitors unless noted)</text>
+<line x1="560.0" y1="692" x2="560.0" y2="1212" stroke="#e3dfe6"/>
+<text x="560.0" y="686" font-size="11" fill="#5f5862" font-weight="normal" text-anchor="middle" xml:space="preserve">0</text>
+<line x1="660.0" y1="692" x2="660.0" y2="1212" stroke="#e3dfe6"/>
+<text x="660.0" y="686" font-size="11" fill="#5f5862" font-weight="normal" text-anchor="middle" xml:space="preserve">100</text>
+<line x1="760.0" y1="692" x2="760.0" y2="1212" stroke="#e3dfe6"/>
+<text x="760.0" y="686" font-size="11" fill="#5f5862" font-weight="normal" text-anchor="middle" xml:space="preserve">200</text>
+<line x1="860.0" y1="692" x2="860.0" y2="1212" stroke="#e3dfe6"/>
+<text x="860.0" y="686" font-size="11" fill="#5f5862" font-weight="normal" text-anchor="middle" xml:space="preserve">300</text>
+<line x1="960.0" y1="692" x2="960.0" y2="1212" stroke="#e3dfe6"/>
+<text x="960.0" y="686" font-size="11" fill="#5f5862" font-weight="normal" text-anchor="middle" xml:space="preserve">400</text>
+<line x1="1060.0" y1="692" x2="1060.0" y2="1212" stroke="#e3dfe6"/>
+<text x="1060.0" y="686" font-size="11" fill="#5f5862" font-weight="normal" text-anchor="middle" xml:space="preserve">500</text>
+<line x1="1160.0" y1="692" x2="1160.0" y2="1212" stroke="#e3dfe6"/>
+<text x="1160.0" y="686" font-size="11" fill="#5f5862" font-weight="normal" text-anchor="middle" xml:space="preserve">600</text>
+<line x1="1260.0" y1="692" x2="1260.0" y2="1212" stroke="#e3dfe6"/>
+<text x="1260.0" y="686" font-size="11" fill="#5f5862" font-weight="normal" text-anchor="middle" xml:space="preserve">700</text>
+<line x1="1360.0" y1="692" x2="1360.0" y2="1212" stroke="#e3dfe6"/>
+<text x="1360.0" y="686" font-size="11" fill="#5f5862" font-weight="normal" text-anchor="middle" xml:space="preserve">800</text>
+<line x1="1460.0" y1="692" x2="1460.0" y2="1212" stroke="#e3dfe6"/>
+<text x="1460.0" y="686" font-size="11" fill="#5f5862" font-weight="normal" text-anchor="middle" xml:space="preserve">900</text>
+<line x1="1560.0" y1="692" x2="1560.0" y2="1212" stroke="#e3dfe6"/>
+<text x="1560.0" y="686" font-size="11" fill="#5f5862" font-weight="normal" text-anchor="middle" xml:space="preserve">1000</text>
+<text x="550" y="686" font-size="11" fill="#5f5862" font-weight="normal" text-anchor="end" xml:space="preserve">Mb/s</text>
+<line x1="1500.0" y1="692" x2="1500.0" y2="1212" stroke="#b5433a" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1494.0" y="1228" font-size="12" fill="#b5433a" font-weight="bold" text-anchor="end" xml:space="preserve">gigabit Ethernet: ~940 Mb/s usable</text>
+<text x="44" y="724" font-size="13.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Idle desktop, reading</text>
+<text x="44" y="742" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">nothing moving on either monitor</text>
+<rect x="560" y="710" width="1.5" height="20" fill="#A47DAB"/>
+<text x="569.5" y="725" font-size="12.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">↓ ~1 Mb/s</text>
+<rect x="560" y="734" width="1.5" height="10" fill="#8d868c" opacity="0.75"/>
+<text x="569.5" y="744" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">↑ &lt; 0.1 Mb/s</text>
+<text x="44" y="779" font-size="13.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Office work</text>
+<text x="44" y="797" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">typing, scrolling: one monitor changing at a time</text>
+<rect x="560" y="765" width="77.0" height="20" fill="#A47DAB"/>
+<rect x="637.0" y="765" width="1.5" height="20" fill="#4f86b5"/>
+<text x="646.5" y="780" font-size="12.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">↓ up to 77 Mb/s (bursts)</text>
+<rect x="560" y="789" width="1.5" height="10" fill="#8d868c" opacity="0.75"/>
+<text x="569.5" y="799" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">↑ &lt; 0.1 Mb/s</text>
+<text x="44" y="834" font-size="13.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Watching a video</text>
+<text x="44" y="852" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">full screen on one monitor, with sound</text>
+<rect x="560" y="820" width="77.0" height="20" fill="#A47DAB"/>
+<rect x="637.0" y="820" width="1.5" height="20" fill="#4f86b5"/>
+<text x="646.5" y="835" font-size="12.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">↓ 77 Mb/s</text>
+<rect x="560" y="844" width="1.5" height="10" fill="#8d868c" opacity="0.75"/>
+<text x="569.5" y="854" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">↑ &lt; 0.1 Mb/s</text>
+<text x="44" y="889" font-size="13.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Gaming</text>
+<text x="44" y="907" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">both monitors moving, sound, mic for voice chat</text>
+<rect x="560" y="875" width="154.0" height="20" fill="#A47DAB"/>
+<rect x="714.0" y="875" width="1.5" height="20" fill="#4f86b5"/>
+<text x="723.5" y="890" font-size="12.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">↓ 155 Mb/s</text>
+<rect x="560" y="899" width="1.5" height="10" fill="#4f86b5" opacity="0.75"/>
+<rect x="561.5" y="899" width="1.5" height="10" fill="#8d868c" opacity="0.75"/>
+<text x="571.0" y="909" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">↑ ~1 Mb/s</text>
+<text x="44" y="944" font-size="13.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Gaming + video call</text>
+<text x="44" y="962" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">as above, plus the webcam</text>
+<rect x="560" y="930" width="154.0" height="20" fill="#A47DAB"/>
+<rect x="714.0" y="930" width="1.5" height="20" fill="#4f86b5"/>
+<text x="723.5" y="945" font-size="12.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">↓ 155 Mb/s</text>
+<rect x="560" y="954" width="25.0" height="10" fill="#d08a32" opacity="0.75"/>
+<rect x="585.0" y="954" width="1.5" height="10" fill="#4f86b5" opacity="0.75"/>
+<rect x="586.5" y="954" width="1.5" height="10" fill="#8d868c" opacity="0.75"/>
+<text x="596.0" y="964" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">↑ ~26 Mb/s</text>
+<text x="44" y="999" font-size="13.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Office work + copying to a USB drive</text>
+<text x="44" y="1017" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">files from the PC onto a stick at Farstation</text>
+<rect x="560" y="985" width="77.0" height="20" fill="#A47DAB"/>
+<rect x="637.0" y="985" width="1.5" height="20" fill="#4f86b5"/>
+<rect x="638.5" y="985" width="420.0" height="20" fill="#5c9c5c"/>
+<text x="1066.5" y="1000" font-size="12.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">↓ up to ~500 Mb/s</text>
+<rect x="560" y="1009" width="1.5" height="10" fill="#8d868c" opacity="0.75"/>
+<text x="569.5" y="1019" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">↑ &lt; 0.1 Mb/s (+ TCP ACKs)</text>
+<text x="44" y="1054" font-size="13.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Two 4K monitors, full motion</text>
+<text x="44" y="1072" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">3840×2160 each, gaming or video</text>
+<rect x="560" y="1040" width="346.0" height="20" fill="#A47DAB"/>
+<rect x="906.0" y="1040" width="1.5" height="20" fill="#4f86b5"/>
+<text x="915.5" y="1055" font-size="12.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">↓ 346 Mb/s</text>
+<rect x="560" y="1064" width="1.5" height="10" fill="#4f86b5" opacity="0.75"/>
+<rect x="561.5" y="1064" width="1.5" height="10" fill="#8d868c" opacity="0.75"/>
+<text x="571.0" y="1074" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">↑ ~1 Mb/s</text>
+<text x="44" y="1109" font-size="13.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Two Farstations, one uplink</text>
+<text x="44" y="1127" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">two desks, both gaming at 2560×1440, through one switch port</text>
+<rect x="560" y="1095" width="308.0" height="20" fill="#A47DAB"/>
+<rect x="868.0" y="1095" width="1.5" height="20" fill="#4f86b5"/>
+<text x="877.5" y="1110" font-size="12.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">↓ 309 Mb/s</text>
+<rect x="560" y="1119" width="1.5" height="10" fill="#4f86b5" opacity="0.75"/>
+<rect x="561.5" y="1119" width="2.0" height="10" fill="#8d868c" opacity="0.75"/>
+<text x="571.5" y="1129" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">↑ ~2 Mb/s</text>
+<text x="44" y="1164" font-size="13.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">Two Farstations + a USB copy</text>
+<text x="44" y="1182" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">the busiest realistic case on one gigabit link</text>
+<rect x="560" y="1150" width="308.0" height="20" fill="#A47DAB"/>
+<rect x="868.0" y="1150" width="1.5" height="20" fill="#4f86b5"/>
+<rect x="869.5" y="1150" width="420.0" height="20" fill="#5c9c5c"/>
+<text x="1297.5" y="1165" font-size="12.5" fill="#28252a" font-weight="bold" text-anchor="start" xml:space="preserve">↓ ~730 Mb/s</text>
+<rect x="560" y="1174" width="2.0" height="10" fill="#8d868c" opacity="0.75"/>
+<text x="570.0" y="1184" font-size="11.5" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">↑ ~2 Mb/s</text>
+<rect x="44" y="1218" width="18" height="10" fill="#A47DAB"/>
+<text x="68" y="1228" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">video</text>
+<rect x="127.0" y="1218" width="18" height="10" fill="#4f86b5"/>
+<text x="151.0" y="1228" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">sound, microphone</text>
+<rect x="298.8" y="1218" width="18" height="10" fill="#d08a32"/>
+<text x="322.8" y="1228" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">webcam</text>
+<rect x="389.20000000000005" y="1218" width="18" height="10" fill="#5c9c5c"/>
+<text x="413.20000000000005" y="1228" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">remote USB</text>
+<rect x="509.20000000000005" y="1218" width="18" height="10" fill="#8d868c"/>
+<text x="533.2" y="1228" font-size="12" fill="#28252a" font-weight="normal" text-anchor="start" xml:space="preserve">input, control</text>
+<text x="44" y="1272" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">Averages hide bursts: each frame leaves at line rate (a 2560×1440 frame is ~150 KB, ~1.2 ms at 1 Gb/s) and both monitors' frames leave together. A switch with shallow buffers can drop</text>
+<text x="44" y="1288" font-size="12" fill="#5f5862" font-weight="normal" text-anchor="start" xml:space="preserve">packets in those moments even far below the line; Farstation's 16 MB receive buffer absorbs its side. Pacing the packets on the host is the fix if loss shows up.</text></svg>

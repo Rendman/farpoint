@@ -1,0 +1,737 @@
+{
+  "schema": "farpoint.bench.baseline/1",
+  "condition": "direct-1440p120-plus-60",
+  "started_utc": "20261125T000035Z",
+  "parameters": {
+    "displays": [
+      0,
+      1
+    ],
+    "runs": 3,
+    "duration_s": 60.0,
+    "loads": [
+      0,
+      450
+    ],
+    "vsync": 1,
+    "speed_px_per_frame": 8,
+    "set_mode": [
+      "DP-1=2560x1440@120",
+      "DP-2=2560x1440@60"
+    ]
+  },
+  "runs": [
+    {
+      "load": 0,
+      "run": 1,
+      "displays": [
+        {
+          "display_index": 0,
+          "connector": "DP-1",
+          "csv": "load0-run1-d0.csv",
+          "display": "Dell Inc. AW2725DM #71a6eb9f3481",
+          "mode": {
+            "w": 2560,
+            "h": 1440,
+            "refresh_hz": 120
+          },
+          "drawable": {
+            "w": 2560,
+            "h": 1440
+          },
+          "fullscreen": true,
+          "vsync_actual": 1,
+          "video_driver": "wayland",
+          "gl_renderer": "AMD Radeon RX 6800 (radeonsi, navi21, ACO, DRM 3.64, 7.3.4-1-cachyos)",
+          "frames_total": 7239,
+          "frames_steady": 6961,
+          "warmup_s": 2.0,
+          "steady_span_s": 58.001,
+          "nominal_refresh_hz": 120.0,
+          "mean_fps": 119.997,
+          "interval_ms": {
+            "median": 8.333,
+            "p95": 8.373,
+            "p99": 8.398,
+            "max": 9.314,
+            "stdev": 0.03
+          },
+          "low_1pct_fps": 118.504,
+          "low_0_1pct_fps": 115.183,
+          "gpu_ms": {
+            "median": 0.037,
+            "p95": 0.0373,
+            "samples": 6954
+          },
+          "cpu_submit_ms": {
+            "median": 0.0013,
+            "p95": 0.002
+          },
+          "input_transitions": 0,
+          "late_intervals": 0,
+          "estimated_missed_refreshes": 0,
+          "early_intervals": 0,
+          "interval_p95_vs_nominal": 1.005
+        },
+        {
+          "display_index": 1,
+          "connector": "DP-2",
+          "csv": "load0-run1-d1.csv",
+          "display": "Dell Inc. AW2725DM #4ce9c9da92f1",
+          "mode": {
+            "w": 2560,
+            "h": 1440,
+            "refresh_hz": 60
+          },
+          "drawable": {
+            "w": 2560,
+            "h": 1440
+          },
+          "fullscreen": true,
+          "vsync_actual": 1,
+          "video_driver": "wayland",
+          "gl_renderer": "AMD Radeon RX 6800 (radeonsi, navi21, ACO, DRM 3.64, 7.3.4-1-cachyos)",
+          "frames_total": 3645,
+          "frames_steady": 3478,
+          "warmup_s": 2.0,
+          "steady_span_s": 57.999,
+          "nominal_refresh_hz": 60.0,
+          "mean_fps": 59.949,
+          "interval_ms": {
+            "median": 16.681,
+            "p95": 16.712,
+            "p99": 16.743,
+            "max": 17.344,
+            "stdev": 0.026
+          },
+          "low_1pct_fps": 59.536,
+          "low_0_1pct_fps": 58.581,
+          "gpu_ms": {
+            "median": 0.0371,
+            "p95": 0.1116,
+            "samples": 3471
+          },
+          "cpu_submit_ms": {
+            "median": 0.0018,
+            "p95": 0.0028
+          },
+          "input_transitions": 0,
+          "late_intervals": 0,
+          "estimated_missed_refreshes": 0,
+          "early_intervals": 0,
+          "interval_p95_vs_nominal": 1.003
+        }
+      ]
+    },
+    {
+      "load": 0,
+      "run": 2,
+      "displays": [
+        {
+          "display_index": 0,
+          "connector": "DP-1",
+          "csv": "load0-run2-d0.csv",
+          "display": "Dell Inc. AW2725DM #71a6eb9f3481",
+          "mode": {
+            "w": 2560,
+            "h": 1440,
+            "refresh_hz": 120
+          },
+          "drawable": {
+            "w": 2560,
+            "h": 1440
+          },
+          "fullscreen": true,
+          "vsync_actual": 1,
+          "video_driver": "wayland",
+          "gl_renderer": "AMD Radeon RX 6800 (radeonsi, navi21, ACO, DRM 3.64, 7.3.4-1-cachyos)",
+          "frames_total": 7210,
+          "frames_steady": 6961,
+          "warmup_s": 2.0,
+          "steady_span_s": 58.001,
+          "nominal_refresh_hz": 120.0,
+          "mean_fps": 119.997,
+          "interval_ms": {
+            "median": 8.333,
+            "p95": 8.371,
+            "p99": 8.399,
+            "max": 8.751,
+            "stdev": 0.027
+          },
+          "low_1pct_fps": 118.43,
+          "low_0_1pct_fps": 115.616,
+          "gpu_ms": {
+            "median": 0.037,
+            "p95": 0.0373,
+            "samples": 6954
+          },
+          "cpu_submit_ms": {
+            "median": 0.0013,
+            "p95": 0.0022
+          },
+          "input_transitions": 0,
+          "late_intervals": 0,
+          "estimated_missed_refreshes": 0,
+          "early_intervals": 0,
+          "interval_p95_vs_nominal": 1.005
+        },
+        {
+          "display_index": 1,
+          "connector": "DP-2",
+          "csv": "load0-run2-d1.csv",
+          "display": "Dell Inc. AW2725DM #4ce9c9da92f1",
+          "mode": {
+            "w": 2560,
+            "h": 1440,
+            "refresh_hz": 60
+          },
+          "drawable": {
+            "w": 2560,
+            "h": 1440
+          },
+          "fullscreen": true,
+          "vsync_actual": 1,
+          "video_driver": "wayland",
+          "gl_renderer": "AMD Radeon RX 6800 (radeonsi, navi21, ACO, DRM 3.64, 7.3.4-1-cachyos)",
+          "frames_total": 3601,
+          "frames_steady": 3478,
+          "warmup_s": 2.0,
+          "steady_span_s": 57.998,
+          "nominal_refresh_hz": 60.0,
+          "mean_fps": 59.95,
+          "interval_ms": {
+            "median": 16.68,
+            "p95": 16.711,
+            "p99": 16.745,
+            "max": 17.403,
+            "stdev": 0.029
+          },
+          "low_1pct_fps": 59.515,
+          "low_0_1pct_fps": 58.603,
+          "gpu_ms": {
+            "median": 0.0371,
+            "p95": 0.1122,
+            "samples": 3471
+          },
+          "cpu_submit_ms": {
+            "median": 0.0017,
+            "p95": 0.0026
+          },
+          "input_transitions": 0,
+          "late_intervals": 0,
+          "estimated_missed_refreshes": 0,
+          "early_intervals": 0,
+          "interval_p95_vs_nominal": 1.003
+        }
+      ]
+    },
+    {
+      "load": 0,
+      "run": 3,
+      "displays": [
+        {
+          "display_index": 0,
+          "connector": "DP-1",
+          "csv": "load0-run3-d0.csv",
+          "display": "Dell Inc. AW2725DM #71a6eb9f3481",
+          "mode": {
+            "w": 2560,
+            "h": 1440,
+            "refresh_hz": 120
+          },
+          "drawable": {
+            "w": 2560,
+            "h": 1440
+          },
+          "fullscreen": true,
+          "vsync_actual": 1,
+          "video_driver": "wayland",
+          "gl_renderer": "AMD Radeon RX 6800 (radeonsi, navi21, ACO, DRM 3.64, 7.3.4-1-cachyos)",
+          "frames_total": 7243,
+          "frames_steady": 6960,
+          "warmup_s": 2.0,
+          "steady_span_s": 57.994,
+          "nominal_refresh_hz": 120.0,
+          "mean_fps": 119.996,
+          "interval_ms": {
+            "median": 8.333,
+            "p95": 8.363,
+            "p99": 8.384,
+            "max": 8.649,
+            "stdev": 0.02
+          },
+          "low_1pct_fps": 118.869,
+          "low_0_1pct_fps": 117.379,
+          "gpu_ms": {
+            "median": 0.1124,
+            "p95": 0.1129,
+            "samples": 6953
+          },
+          "cpu_submit_ms": {
+            "median": 0.0012,
+            "p95": 0.0016
+          },
+          "input_transitions": 0,
+          "late_intervals": 0,
+          "estimated_missed_refreshes": 0,
+          "early_intervals": 0,
+          "interval_p95_vs_nominal": 1.004
+        },
+        {
+          "display_index": 1,
+          "connector": "DP-2",
+          "csv": "load0-run3-d1.csv",
+          "display": "Dell Inc. AW2725DM #4ce9c9da92f1",
+          "mode": {
+            "w": 2560,
+            "h": 1440,
+            "refresh_hz": 60
+          },
+          "drawable": {
+            "w": 2560,
+            "h": 1440
+          },
+          "fullscreen": true,
+          "vsync_actual": 1,
+          "video_driver": "wayland",
+          "gl_renderer": "AMD Radeon RX 6800 (radeonsi, navi21, ACO, DRM 3.64, 7.3.4-1-cachyos)",
+          "frames_total": 3657,
+          "frames_steady": 3478,
+          "warmup_s": 2.0,
+          "steady_span_s": 57.999,
+          "nominal_refresh_hz": 60.0,
+          "mean_fps": 59.949,
+          "interval_ms": {
+            "median": 16.68,
+            "p95": 16.708,
+            "p99": 16.749,
+            "max": 17.642,
+            "stdev": 0.028
+          },
+          "low_1pct_fps": 59.448,
+          "low_0_1pct_fps": 58.179,
+          "gpu_ms": {
+            "median": 0.0372,
+            "p95": 0.1128,
+            "samples": 3471
+          },
+          "cpu_submit_ms": {
+            "median": 0.0013,
+            "p95": 0.0023
+          },
+          "input_transitions": 0,
+          "late_intervals": 0,
+          "estimated_missed_refreshes": 0,
+          "early_intervals": 0,
+          "interval_p95_vs_nominal": 1.002
+        }
+      ]
+    },
+    {
+      "load": 450,
+      "run": 1,
+      "displays": [
+        {
+          "display_index": 0,
+          "connector": "DP-1",
+          "csv": "load450-run1-d0.csv",
+          "display": "Dell Inc. AW2725DM #71a6eb9f3481",
+          "mode": {
+            "w": 2560,
+            "h": 1440,
+            "refresh_hz": 120
+          },
+          "drawable": {
+            "w": 2560,
+            "h": 1440
+          },
+          "fullscreen": true,
+          "vsync_actual": 1,
+          "video_driver": "wayland",
+          "gl_renderer": "AMD Radeon RX 6800 (radeonsi, navi21, ACO, DRM 3.64, 7.3.4-1-cachyos)",
+          "frames_total": 7199,
+          "frames_steady": 6960,
+          "warmup_s": 2.0,
+          "steady_span_s": 57.999,
+          "nominal_refresh_hz": 120.0,
+          "mean_fps": 119.985,
+          "interval_ms": {
+            "median": 8.334,
+            "p95": 8.366,
+            "p99": 8.394,
+            "max": 8.915,
+            "stdev": 0.026
+          },
+          "low_1pct_fps": 118.287,
+          "low_0_1pct_fps": 115.16,
+          "gpu_ms": {
+            "median": 2.5661,
+            "p95": 3.1995,
+            "samples": 6953
+          },
+          "cpu_submit_ms": {
+            "median": 0.0013,
+            "p95": 0.0019
+          },
+          "input_transitions": 0,
+          "late_intervals": 0,
+          "estimated_missed_refreshes": 0,
+          "early_intervals": 0,
+          "interval_p95_vs_nominal": 1.004
+        },
+        {
+          "display_index": 1,
+          "connector": "DP-2",
+          "csv": "load450-run1-d1.csv",
+          "display": "Dell Inc. AW2725DM #4ce9c9da92f1",
+          "mode": {
+            "w": 2560,
+            "h": 1440,
+            "refresh_hz": 60
+          },
+          "drawable": {
+            "w": 2560,
+            "h": 1440
+          },
+          "fullscreen": true,
+          "vsync_actual": 1,
+          "video_driver": "wayland",
+          "gl_renderer": "AMD Radeon RX 6800 (radeonsi, navi21, ACO, DRM 3.64, 7.3.4-1-cachyos)",
+          "frames_total": 3598,
+          "frames_steady": 3477,
+          "warmup_s": 2.0,
+          "steady_span_s": 57.992,
+          "nominal_refresh_hz": 60.0,
+          "mean_fps": 59.939,
+          "interval_ms": {
+            "median": 16.682,
+            "p95": 16.717,
+            "p99": 16.755,
+            "max": 17.101,
+            "stdev": 0.026
+          },
+          "low_1pct_fps": 59.485,
+          "low_0_1pct_fps": 58.829,
+          "gpu_ms": {
+            "median": 2.5649,
+            "p95": 3.0446,
+            "samples": 3470
+          },
+          "cpu_submit_ms": {
+            "median": 0.0016,
+            "p95": 0.0027
+          },
+          "input_transitions": 0,
+          "late_intervals": 0,
+          "estimated_missed_refreshes": 0,
+          "early_intervals": 0,
+          "interval_p95_vs_nominal": 1.003
+        }
+      ]
+    },
+    {
+      "load": 450,
+      "run": 2,
+      "displays": [
+        {
+          "display_index": 0,
+          "connector": "DP-1",
+          "csv": "load450-run2-d0.csv",
+          "display": "Dell Inc. AW2725DM #71a6eb9f3481",
+          "mode": {
+            "w": 2560,
+            "h": 1440,
+            "refresh_hz": 120
+          },
+          "drawable": {
+            "w": 2560,
+            "h": 1440
+          },
+          "fullscreen": true,
+          "vsync_actual": 1,
+          "video_driver": "wayland",
+          "gl_renderer": "AMD Radeon RX 6800 (radeonsi, navi21, ACO, DRM 3.64, 7.3.4-1-cachyos)",
+          "frames_total": 7196,
+          "frames_steady": 6960,
+          "warmup_s": 2.0,
+          "steady_span_s": 58.003,
+          "nominal_refresh_hz": 120.0,
+          "mean_fps": 119.976,
+          "interval_ms": {
+            "median": 8.334,
+            "p95": 8.369,
+            "p99": 8.392,
+            "max": 8.782,
+            "stdev": 0.025
+          },
+          "low_1pct_fps": 118.331,
+          "low_0_1pct_fps": 115.521,
+          "gpu_ms": {
+            "median": 2.565,
+            "p95": 3.1872,
+            "samples": 6953
+          },
+          "cpu_submit_ms": {
+            "median": 0.0014,
+            "p95": 0.0019
+          },
+          "input_transitions": 0,
+          "late_intervals": 0,
+          "estimated_missed_refreshes": 0,
+          "early_intervals": 0,
+          "interval_p95_vs_nominal": 1.004
+        },
+        {
+          "display_index": 1,
+          "connector": "DP-2",
+          "csv": "load450-run2-d1.csv",
+          "display": "Dell Inc. AW2725DM #4ce9c9da92f1",
+          "mode": {
+            "w": 2560,
+            "h": 1440,
+            "refresh_hz": 60
+          },
+          "drawable": {
+            "w": 2560,
+            "h": 1440
+          },
+          "fullscreen": true,
+          "vsync_actual": 1,
+          "video_driver": "wayland",
+          "gl_renderer": "AMD Radeon RX 6800 (radeonsi, navi21, ACO, DRM 3.64, 7.3.4-1-cachyos)",
+          "frames_total": 3599,
+          "frames_steady": 3478,
+          "warmup_s": 2.0,
+          "steady_span_s": 57.999,
+          "nominal_refresh_hz": 60.0,
+          "mean_fps": 59.949,
+          "interval_ms": {
+            "median": 16.68,
+            "p95": 16.712,
+            "p99": 16.752,
+            "max": 16.931,
+            "stdev": 0.024
+          },
+          "low_1pct_fps": 59.525,
+          "low_0_1pct_fps": 59.156,
+          "gpu_ms": {
+            "median": 2.5639,
+            "p95": 3.0488,
+            "samples": 3471
+          },
+          "cpu_submit_ms": {
+            "median": 0.0017,
+            "p95": 0.0027
+          },
+          "input_transitions": 0,
+          "late_intervals": 0,
+          "estimated_missed_refreshes": 0,
+          "early_intervals": 0,
+          "interval_p95_vs_nominal": 1.003
+        }
+      ]
+    },
+    {
+      "load": 450,
+      "run": 3,
+      "displays": [
+        {
+          "display_index": 0,
+          "connector": "DP-1",
+          "csv": "load450-run3-d0.csv",
+          "display": "Dell Inc. AW2725DM #71a6eb9f3481",
+          "mode": {
+            "w": 2560,
+            "h": 1440,
+            "refresh_hz": 120
+          },
+          "drawable": {
+            "w": 2560,
+            "h": 1440
+          },
+          "fullscreen": true,
+          "vsync_actual": 1,
+          "video_driver": "wayland",
+          "gl_renderer": "AMD Radeon RX 6800 (radeonsi, navi21, ACO, DRM 3.64, 7.3.4-1-cachyos)",
+          "frames_total": 7199,
+          "frames_steady": 6959,
+          "warmup_s": 2.0,
+          "steady_span_s": 57.996,
+          "nominal_refresh_hz": 120.0,
+          "mean_fps": 119.974,
+          "interval_ms": {
+            "median": 8.334,
+            "p95": 8.364,
+            "p99": 8.388,
+            "max": 8.778,
+            "stdev": 0.023
+          },
+          "low_1pct_fps": 118.509,
+          "low_0_1pct_fps": 115.767,
+          "gpu_ms": {
+            "median": 2.5639,
+            "p95": 3.1894,
+            "samples": 6952
+          },
+          "cpu_submit_ms": {
+            "median": 0.0013,
+            "p95": 0.0019
+          },
+          "input_transitions": 0,
+          "late_intervals": 0,
+          "estimated_missed_refreshes": 0,
+          "early_intervals": 0,
+          "interval_p95_vs_nominal": 1.004
+        },
+        {
+          "display_index": 1,
+          "connector": "DP-2",
+          "csv": "load450-run3-d1.csv",
+          "display": "Dell Inc. AW2725DM #4ce9c9da92f1",
+          "mode": {
+            "w": 2560,
+            "h": 1440,
+            "refresh_hz": 60
+          },
+          "drawable": {
+            "w": 2560,
+            "h": 1440
+          },
+          "fullscreen": true,
+          "vsync_actual": 1,
+          "video_driver": "wayland",
+          "gl_renderer": "AMD Radeon RX 6800 (radeonsi, navi21, ACO, DRM 3.64, 7.3.4-1-cachyos)",
+          "frames_total": 3597,
+          "frames_steady": 3478,
+          "warmup_s": 2.0,
+          "steady_span_s": 58.01,
+          "nominal_refresh_hz": 60.0,
+          "mean_fps": 59.938,
+          "interval_ms": {
+            "median": 16.683,
+            "p95": 16.716,
+            "p99": 16.751,
+            "max": 17.719,
+            "stdev": 0.031
+          },
+          "low_1pct_fps": 59.413,
+          "low_0_1pct_fps": 57.885,
+          "gpu_ms": {
+            "median": 2.5628,
+            "p95": 3.0482,
+            "samples": 3471
+          },
+          "cpu_submit_ms": {
+            "median": 0.0013,
+            "p95": 0.002
+          },
+          "input_transitions": 0,
+          "late_intervals": 0,
+          "estimated_missed_refreshes": 0,
+          "early_intervals": 0,
+          "interval_p95_vs_nominal": 1.003
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "by_load_and_display": [
+      {
+        "load": 0,
+        "display_index": 0,
+        "connector": "DP-1",
+        "display": "Dell Inc. AW2725DM #71a6eb9f3481",
+        "runs": 3,
+        "mode": {
+          "w": 2560,
+          "h": 1440,
+          "refresh_hz": 120
+        },
+        "mean_fps": 119.997,
+        "interval_median_ms": 8.333,
+        "interval_p95_ms": 8.371,
+        "interval_p99_ms": 8.398,
+        "low_1pct_fps": 118.504,
+        "gpu_median_ms": 0.037,
+        "gpu_p95_ms": 0.0373,
+        "missed_refreshes_per_run": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "load": 0,
+        "display_index": 1,
+        "connector": "DP-2",
+        "display": "Dell Inc. AW2725DM #4ce9c9da92f1",
+        "runs": 3,
+        "mode": {
+          "w": 2560,
+          "h": 1440,
+          "refresh_hz": 60
+        },
+        "mean_fps": 59.949,
+        "interval_median_ms": 16.68,
+        "interval_p95_ms": 16.711,
+        "interval_p99_ms": 16.745,
+        "low_1pct_fps": 59.515,
+        "gpu_median_ms": 0.0371,
+        "gpu_p95_ms": 0.1122,
+        "missed_refreshes_per_run": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "load": 450,
+        "display_index": 0,
+        "connector": "DP-1",
+        "display": "Dell Inc. AW2725DM #71a6eb9f3481",
+        "runs": 3,
+        "mode": {
+          "w": 2560,
+          "h": 1440,
+          "refresh_hz": 120
+        },
+        "mean_fps": 119.976,
+        "interval_median_ms": 8.334,
+        "interval_p95_ms": 8.366,
+        "interval_p99_ms": 8.392,
+        "low_1pct_fps": 118.331,
+        "gpu_median_ms": 2.565,
+        "gpu_p95_ms": 3.1894,
+        "missed_refreshes_per_run": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "load": 450,
+        "display_index": 1,
+        "connector": "DP-2",
+        "display": "Dell Inc. AW2725DM #4ce9c9da92f1",
+        "runs": 3,
+        "mode": {
+          "w": 2560,
+          "h": 1440,
+          "refresh_hz": 60
+        },
+        "mean_fps": 59.939,
+        "interval_median_ms": 16.682,
+        "interval_p95_ms": 16.716,
+        "interval_p99_ms": 16.752,
+        "low_1pct_fps": 59.485,
+        "gpu_median_ms": 2.5639,
+        "gpu_p95_ms": 3.0482,
+        "missed_refreshes_per_run": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

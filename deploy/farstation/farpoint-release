@@ -1,0 +1,54 @@
+#!/usr/bin/python3 -I
+"""At boot (farpoint-release.service): a Farpoint bundle installed over SSH (kept in persistent
+storage by install.sh) replaces the firmware's Farpoint when it is newer. It runs as root, so it must
+be root's alone and intact: owned by root, writable by nobody else, every file matching its manifest.
+Otherwise the firmware's Farpoint stays, and the reason is logged."""
+import hashlib
+import json
+import os
+import stat
+import subprocess
+import sys
+
+RELEASE = "/var/lib/farstation/farpoint-release"
+BASE = "/usr/lib/farpoint/bundle/farpoint-bundle.json"
+
+
+def safe(path):
+    st = os.lstat(path)
+    return st.st_uid == 0 and not (st.st_mode & (stat.S_IWGRP | stat.S_IWOTH)) and not stat.S_ISLNK(st.st_mode)
+
+
+def main():
+    manifest = os.path.join(RELEASE, "farpoint-bundle.json")
+    if not os.path.exists(manifest):
+        return 0
+    with open(BASE) as f:
+        base = json.load(f)
+    if not all(safe(p) for p in ("/var/lib/farstation", RELEASE, manifest)):
+        print("farpoint-release: %s is not root's alone; ignored" % RELEASE)
+        return 0
+    with open(manifest) as f:
+        rel = json.load(f)
+    if rel.get("format") != 2 or rel.get("target") != base.get("target"):
+        print("farpoint-release: %s is not a bundle for this firmware; ignored" % RELEASE)
+        return 0
+    if int(rel.get("built", 0)) <= int(base.get("built", 0)):
+        print("farpoint-release: firmware Farpoint %s is as new as %s or newer; using the firmware's"
+              % (base.get("version"), rel.get("version")))
+        return 0
+    for name, digest in rel.get("files", {}).items():
+        path = os.path.join(RELEASE, name)
+        if os.path.normpath(path) != path or not path.startswith(RELEASE + "/") or not safe(path):
+            print("farpoint-release: %s: unsafe; ignored" % name)
+            return 0
+        with open(path, "rb") as f:
+            if hashlib.sha256(f.read()).hexdigest() != digest:
+                print("farpoint-release: %s does not match the manifest; ignored" % name)
+                return 0
+    print("farpoint-release: applying Farpoint %s over the firmware's %s" % (rel.get("version"), base.get("version")))
+    return subprocess.run(["sh", os.path.join(RELEASE, "install.sh"), "--boot"]).returncode
+
+
+if __name__ == "__main__":
+    sys.exit(main())

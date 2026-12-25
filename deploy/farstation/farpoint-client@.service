@@ -1,0 +1,18 @@
+[Unit]
+Description=Farpoint session with %I on these monitors
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/farpoint/client.conf
+# Persistent settings (Farstation's /etc belongs to the firmware) override it.
+EnvironmentFile=-/var/lib/farstation/farpoint/client.conf
+# Takes over the monitors on its own VT; Ctrl+Alt+Shift+Esc ends the session and returns to the desktop.
+# One instance per machine, named by its address (farpoint-client@192.168.1.10.service); the machine
+# chooser and farpoint-start pick it. Only one runs at a time (farpoint-start stops the others).
+ExecStart=/usr/local/lib/farpoint/farpoint-session %I
+RuntimeDirectory=farpoint
+RuntimeDirectoryPreserve=yes
+Restart=no
+SyslogIdentifier=farpoint-client

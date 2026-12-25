@@ -1,0 +1,12 @@
+build/
+__pycache__/
+*.pyc
+bench/results/camera/*.mp4
+bench/results/camera/*/sheets/
+bench/results/camera/*/sync/
+bench/results/camera/*/*.png
+dist/
+
+# Local only: connection list for the test machines (home addresses, logins); never committed
+bench/connect.sh
+bench/local.env

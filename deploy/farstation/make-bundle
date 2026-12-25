@@ -1,0 +1,38 @@
+#!/bin/sh
+# Packs the Farstation side of Farpoint into one versioned bundle:
+#   build/farstation-bundle/farpoint-farstation.tar   (and a copy named by version)
+# containing deploy/farstation/* (installer, chooser, units, ...), farpoint-client (built in the
+# Debian 13 guest: build/m2/farpoint-client) and farpoint-bundle.json:
+#   {"format": 2, "target": "debian13-amd64", "version": "0.2.<commits>[-dirty]", "built": <epoch>, "commit": ...}
+# (0.2.<commits>: the same numbering as the hosts' packages and FarStation's firmware; the commit is its own field)
+# "built" orders bundles: Farstation applies a persistent (SSH-installed) bundle over the firmware's
+# only if it is newer. The Farstation image build installs this tarball (FARPOINT_BUNDLE in its
+# config/build.conf); bench/farstation.sh install-deploy copies it to a running Farstation.
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
+HERE="$ROOT/deploy/farstation"
+BIN="$ROOT/build/m2/farpoint-client"
+OUT="$ROOT/build/farstation-bundle"
+[ -x "$BIN" ] || { echo "$BIN missing: build it in the Debian 13 guest (docs/m2-session.md)"; exit 1; }
+if ! file "$BIN" 2>/dev/null | grep -q 'ELF 64-bit.*x86-64'; then echo "$BIN is not an x86-64 binary"; exit 1; fi
+count=$(git -C "$ROOT" rev-list --count HEAD)
+dirty=$(git -C "$ROOT" status --porcelain -- client common deploy/farstation | grep -q . && echo -dirty || true)
+version="0.2.$count$dirty"
+built=$(date +%s)
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+mkdir "$stage/farpoint"
+for f in "$HERE"/*; do
+    case "$(basename "$f")" in make-bundle|__pycache__) continue ;; esac
+    cp -a "$f" "$stage/farpoint/"
+done
+cp -a "$BIN" "$stage/farpoint/farpoint-client"
+sums=$(cd "$stage/farpoint" && find . -type f ! -name farpoint-bundle.json | sort | xargs sha256sum |
+       awk '{printf "%s\"%s\": \"%s\"", (NR>1?", ":""), substr($2,3), $1}')
+cat > "$stage/farpoint/farpoint-bundle.json" <<JSON
+{"format": 2, "target": "debian13-amd64", "version": "$version", "built": $built, "commit": "$(git -C "$ROOT" rev-parse HEAD)", "files": {$sums}}
+JSON
+mkdir -p "$OUT"
+tar -C "$stage" --owner=0 --group=0 -cf "$OUT/farpoint-farstation-$version.tar" farpoint
+cp "$OUT/farpoint-farstation-$version.tar" "$OUT/farpoint-farstation.tar"
+echo "$OUT/farpoint-farstation.tar  ($version)"

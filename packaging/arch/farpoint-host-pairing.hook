@@ -1,0 +1,10 @@
+# Fresh install only: the pairing code, as the last thing pacman prints, for entering on Farstation.
+[Trigger]
+Operation = Install
+Type = Path
+Target = usr/bin/farpoint-host
+
+[Action]
+Description = Farpoint pairing code...
+When = PostTransaction
+Exec = /usr/bin/farpoint-host-setup --pairing

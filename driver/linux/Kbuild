@@ -1,0 +1,4 @@
+obj-m := farpoint_drm.o
+# Newer kernels renamed struct drm_atomic_state to struct drm_atomic_commit. Kernels that still have the old
+# name (the 6.x LTS kept as a fallback) build with it.
+ccflags-y += $(if $(shell grep -s 'struct drm_atomic_commit {' $(srctree)/include/drm/drm_atomic.h),,-DFP_OLD_ATOMIC_STATE)
